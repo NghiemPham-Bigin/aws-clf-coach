@@ -6,15 +6,18 @@ The skill's `--design-system` search for "education learning platform certificat
 
 ## Tokens
 
-| Token | Light | Dark |
+Light is the default, as in the template; dark appears only when the learner picks it with the toggle (the choice wins over the theme the claude.ai viewer sets).
+
+| Token | Light (default) | Dark (neutral charcoal, green only on components) |
 |---|---|---|
-| `--bg` | #fafaf5 cream | #0d1f17 |
-| `--bg-alt` (alternate bands) | #f3f4e6 | #11281d |
-| `--card` | #ffffff | #16301f |
-| `--ink` | #1b4332 forest | #e4efe7 |
-| `--mute` | #4f6f63 | #a8c2b5 |
+| `--bg` | #ffffff white | #121413 |
+| `--bg-alt` (alternate bands) | #f6f8f6 | #181b1a |
+| `--card` | #ffffff | #1d2120 |
+| `--ink` | #1b4332 forest | #eef2ef |
+| `--mute` | #4f6f63 | #a9b2ad |
+| `--line` | #e3e8e4 | #2d3330 |
 | `--primary` → `--primary-2` (gradient) | #1f7a1f → #3fa34d | #5cc46b → #7fd48b |
-| `--tint` (badges, selected) | #e3f0de | #1d3d2a |
+| `--tint` (badges, selected) | #e9f4e7 | #203026 |
 
 Domain colours: Cloud Concepts #3d8fc4, Security #c2502a, Technology #2f8f3a, Billing #c98a00, Review #7a8f84, Exam #1b4332.
 
@@ -22,7 +25,7 @@ Type: **Fraunces** 600/700 for headings, **DM Sans** 400/500/700 for body (16px,
 
 ## Layout (from the template)
 
-1. Sticky blurred nav: logo, section links, light/dark toggle (sun/moon, remembered in the browser; follows the system until clicked), language pill toggle, primary CTA.
+1. Sticky blurred nav: logo, section links, light/dark toggle (sun/moon; light by default, the choice is remembered in the browser), language pill toggle, primary CTA.
 2. Hero, two columns: badge, serif headline with a gradient phrase, lead, two CTAs, three check items; right: "live" progress card (ring + per-domain bars) with two floating stat cards.
 3. Alternate band: centred section header (badge, title, lead), legend, 90-day grid.
 4. Lesson area: search + day list card, lesson card with pill tabs, quiz with right/wrong marks and explanations.

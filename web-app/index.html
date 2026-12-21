@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AWS Cloud Practitioner 90 ngày</title>
 <meta name="claude:search" content="A bilingual (English / Vietnamese) study app for the AWS Certified Cloud Practitioner CLF-C02 exam, following a 90-day plan. A hero card shows progress as a ring and per-domain bars; a grid of 90 day cells opens each day's theory, hands-on lab, step-by-step answers, summary, review notes and an interactive quiz with explanations. Light cream and forest-green look with serif headings, also called a study planner, course tracker or quiz reviewer.">
-<script>try{const t=localStorage.getItem('clf-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>/* light by default, like the template; dark only when chosen with the toggle */
+{let t='light';try{const v=localStorage.getItem('clf-theme');if(v==='dark')t='dark'}catch(e){}document.documentElement.dataset.theme=t;window.__clfTheme=t}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 /* Design tokens: EcoTrack-style template (cream + forest green, Fraunces + DM Sans) */
 :root{color-scheme:light dark;
-  --bg:light-dark(#fafaf5,#0d1f17);--bg-alt:light-dark(#f3f4e6,#11281d);--card:light-dark(#ffffff,#16301f);
-  --ink:light-dark(#1b4332,#e4efe7);--mute:light-dark(#4f6f63,#a8c2b5);--line:light-dark(#dfe7dc,#2a4a38);
-  --primary:light-dark(#1f7a1f,#5cc46b);--primary-2:light-dark(#3fa34d,#7fd48b);--on-primary:light-dark(#ffffff,#0d1f17);
-  --tint:light-dark(#e3f0de,#1d3d2a);--ring:light-dark(#1f7a1f,#7fd48b);--bad:light-dark(#b3261e,#ff8a80);
+  --bg:light-dark(#ffffff,#121413);--bg-alt:light-dark(#f6f8f6,#181b1a);--card:light-dark(#ffffff,#1d2120);
+  --ink:light-dark(#1b4332,#eef2ef);--mute:light-dark(#4f6f63,#a9b2ad);--line:light-dark(#e3e8e4,#2d3330);
+  --primary:light-dark(#1f7a1f,#5cc46b);--primary-2:light-dark(#3fa34d,#7fd48b);--on-primary:light-dark(#ffffff,#0f1a12);
+  --tint:light-dark(#e9f4e7,#203026);--ring:light-dark(#1f7a1f,#7fd48b);--bad:light-dark(#b3261e,#ff8a80);
+  --code:light-dark(#1b2420,#0b0d0c);--foot:light-dark(#1b4332,#0b0d0c);
   --shadow:0 1px 2px rgb(27 67 50/.06),0 12px 32px -12px rgb(27 67 50/.18);
   --r:20px;--pill:999px;--t:200ms cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -147,7 +149,7 @@ article h2.t{font-size:clamp(28px,3.4vw,40px);margin:12px 0 22px}
 .md h3{font-size:24px;margin:30px 0 10px}.md h4{font-size:19px;margin:22px 0 8px}
 .md > :first-child{margin-top:0}
 .md code{background:var(--tint);padding:1px 6px;border-radius:6px;font-size:.92em}
-.md pre{background:#0f2a1f;color:#e4efe7;padding:16px;border-radius:14px;font-size:14px;line-height:1.55;position:relative}
+.md pre{background:var(--code);color:#e8eeea;padding:16px;border-radius:14px;font-size:14px;line-height:1.55;position:relative}
 .md pre code{background:none;padding:0}
 .md blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid var(--primary);background:var(--tint);border-radius:0 14px 14px 0}
 .md table{border-collapse:separate;border-spacing:0;margin:14px 0;font-size:15px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -155,7 +157,7 @@ article h2.t{font-size:clamp(28px,3.4vw,40px);margin:12px 0 22px}
 .md th{background:var(--bg-alt)}
 .md tr:last-child td{border-bottom:0}
 .md a{color:var(--primary);font-weight:500}
-.copy{position:absolute;top:8px;right:8px;border:1px solid #2a4a38;background:#16301f;color:#e4efe7;border-radius:var(--pill);font-size:13px;padding:6px 12px;min-height:32px}
+.copy{position:absolute;top:8px;right:8px;border:1px solid #3a423e;background:#262c29;color:#e8eeea;border-radius:var(--pill);font-size:13px;padding:6px 12px;min-height:32px}
 .empty{color:var(--mute);padding:8px 0}
 .empty strong{color:var(--ink)}
 .spoil{border:2px dashed var(--line);border-radius:var(--r);padding:32px;text-align:center;display:grid;justify-items:center;gap:12px}
@@ -177,7 +179,7 @@ article h2.t{font-size:clamp(28px,3.4vw,40px);margin:12px 0 22px}
 .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
 .foot div{display:flex;gap:8px;flex-wrap:wrap}
 .note{font-size:13px;color:var(--mute)}
-footer{background:#13301f;color:#c9dccf;padding-block:36px;font-size:14px}
+footer{background:var(--foot);color:#d7e3db;padding-block:36px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer a{color:#fff}
 </style>
@@ -427,12 +429,13 @@ function quiz(L){
     ${Object.keys(st).length<qs.length?`<button class="btn" type="submit">${t.check}</button>`:`<div class="score"><strong>${t.score}: ${(prog.quiz[cur]||{}).right||0}/${qs.length}</strong><button class="btn ghost sm" type="button" id="retry">${ic('repeat')}${t.retry}</button></div>`}</form>`;
 }
 
-const mq = matchMedia('(prefers-color-scheme: dark)');
-const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : mq.matches; };
+let theme = window.__clfTheme === 'dark' ? 'dark' : 'light';
+const isDark = () => theme === 'dark';
+/* the claude.ai viewer may set its own data-theme: keep the learner's choice */
+const keepTheme = () => { if (document.documentElement.dataset.theme !== theme) document.documentElement.dataset.theme = theme; };
 function themeUI(){ const d = isDark(), b = $('theme'), l = d ? T[lang].toLight : T[lang].toDark;
   document.documentElement.classList.toggle('is-dark', d); b.setAttribute('aria-label', l); b.title = l; b.setAttribute('aria-pressed', d); }
-mq.addEventListener?.('change', themeUI);
-new MutationObserver(themeUI).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+new MutationObserver(()=>{ keepTheme(); themeUI(); }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
 function render(){ document.documentElement.lang = lang; themeUI();
   $('lvi').setAttribute('aria-pressed', lang==='vi'); $('len').setAttribute('aria-pressed', lang==='en'); $('search').placeholder = T[lang].search;
@@ -446,7 +449,7 @@ document.addEventListener('click', e=>{
   if (b.dataset.d){ go(+b.dataset.d, !!b.closest('.grid')); return; }
   if (b.dataset.tab){ tab = b.dataset.tab; view(); return; }
   if (b.id==='lvi'||b.id==='len'){ lang = b.id==='lvi'?'vi':'en'; try{localStorage.setItem('clf-lang',lang)}catch(e){} render(); return; }
-  if (b.id==='theme'){ const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try{localStorage.setItem('clf-theme',t)}catch(e){} themeUI(); return; }
+  if (b.id==='theme'){ theme = isDark() ? 'light' : 'dark'; keepTheme(); try{localStorage.setItem('clf-theme',theme)}catch(e){} themeUI(); return; }
   if (b.id==='goToday'||b.id==='goToday2') return go(Math.max(1, Math.min(90, todayN())), true);
   if (b.id==='prev') return go(cur-1);
   if (b.id==='next') return go(cur+1);
