@@ -5,7 +5,7 @@ Hai khoá chứng chỉ AWS: Cloud Practitioner (CLF-C02, 90 ngày) và Solution
 *Two AWS certification courses, CLF-C02 (90 days) and SAA-C03 (180 days). The learner picks a course and a start date; only then does Claude create that course's morning and evening scheduled digests.*
 
 - **Start a course:** in the web app, press "Bắt đầu học" on the course, then tell Claude Code (in this repo) `Bắt đầu khoá SAA-C03 từ ngày YYYY-MM-DD`. Pause or stop with `Tạm dừng khoá …` / `Dừng khoá …`.
-- **Now:** both courses are waiting to be started; CLF-C02 is paused (see `scheduled-tasks/active.md`)
+- **Now:** CLF-C02 runs from 2026-12-22; SAA-C03 not started (see `scheduled-tasks/active.md`)
 - **Web app:** https://claude.ai/artifact/1obyfejqXpi9mxPNoiWNjy
 - **Video course:** [freeCodeCamp CLF-C02](https://www.youtube.com/watch?v=NhDYbskXRgc)
 

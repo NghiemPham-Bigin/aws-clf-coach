@@ -40,8 +40,10 @@ writes `enroll/<course>` with `status: "requested"` and tells the learner to sen
 **Start** ("Bắt đầu khoá X [từ ngày D]"):
 1. Read `enroll/<course>`. Start date = the date in the message, else the document's `start`, else tomorrow.
    If it is `active` with triggers, reply that the course is already running (offer to change the date) and stop.
-2. Create two scheduled tasks from `scheduled-tasks/templates.md`, filling the placeholders for this course:
-   names and cron as listed there, a fresh session per run, push notifications on.
+2. If the course already has scheduled tasks (ids in `enroll/<course>.triggers`, or in `scheduled-tasks/active.md`,
+   since the app's start card rewrites the document without `triggers`), enable them again (`update_trigger enabled=true`)
+   instead of creating duplicates. Otherwise create two from `scheduled-tasks/templates.md`, filling the placeholders
+   for this course: names and cron as listed there, a fresh session per run, push notifications on.
 3. Write `enroll/<course>` (`set`, or `merge` + `ifVersion` if it exists):
    `{course, start, status: "active", triggers: {morning: <id>, evening: <id>}, startedAt}`.
 4. Reply with the start date, the two times (06:47, 20:47 Vietnam time) and the app link. If Day 1 is today,
