@@ -25,7 +25,7 @@ Type: **Fraunces** 600/700 for headings, **DM Sans** 400/500/700 for body (16px,
 
 ## Pages (Vue 3, no build step)
 
-Two courses share the pages: CLF-C02 (`#dashboard`, `#plan`, `#day-N`) and SAA-C03 (`#saa`, `#saa-plan`, `#saa-day-N`). Course cards at the top of the dashboard switch between them; progress is kept per course.
+Two courses share the pages: CLF-C02 (`#dashboard`, `#plan`, `#day-N`) and SAA-C03 (`#saa`, `#saa-plan`, `#saa-day-N`). Course cards at the top of the dashboard switch between them; progress is kept per course. A course without an active `enroll/<course>` document shows a start card (date picker → `requested`, then the sentence to send Claude).
 
 
 The app is `index.html` + `styles.css` + `app.js`, with Vue 3.5.46 bundled as `vendor/vue-3.5.46.global.prod.js` (MIT, `vendor/VUE-LICENSE`). Routes are plain hashes, so the browser Back button works:

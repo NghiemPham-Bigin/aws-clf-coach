@@ -1,9 +1,9 @@
 ---
 name: aws-clf-coach
-description: 180-day AWS coach for a developer who knows nothing about AWS. Course 1 is AWS Certified Cloud Practitioner (CLF-C02, 90 days); course 2 follows straight after and is AWS Certified Solutions Architect – Associate (SAA-C03, 90 days). Use when the user asks for today's AWS lesson, lab, answers, summary, review, quiz or mock exam, wants to study or practise AWS Cloud Practitioner or Solutions Architect Associate, asks "AWS day N" or "SAA day N", or when a scheduled morning/evening AWS digest fires. Writes bilingual (Vietnamese + English) lessons into the "AWS Coach" review web app.
+description: AWS certification coach for a developer who knows nothing about AWS, with two courses the learner starts when they choose: AWS Certified Cloud Practitioner (CLF-C02, 90 days) and AWS Certified Solutions Architect – Associate (SAA-C03, 180 days / 6 months). Use when the user asks to start, pause or stop a course ("Bắt đầu khoá SAA-C03 từ ngày …"), asks for today's AWS lesson, lab, answers, summary, review, quiz or mock exam, asks "AWS day N" or "SAA day N", or when a scheduled morning/evening AWS digest fires. Writes bilingual (Vietnamese + English) lessons into the "AWS Coach" review web app.
 ---
 
-# AWS Cloud Practitioner coach (CLF-C02, 90 days)
+# AWS coach: CLF-C02 (90 days) and SAA-C03 (180 days)
 
 Goal: in 90 days, turn a developer with zero AWS knowledge into someone who can host apps on EC2,
 build auto-scaling web tiers (ALB + Auto Scaling Group), write Lambda functions and serverless APIs,
@@ -12,39 +12,62 @@ Security & Compliance 30%, Cloud Technology & Services 34%, Billing, Pricing & S
 
 Note: the user wrote "CLF-002"; the current exam code is **CLF-C02**.
 
-Course 2, straight after course 1: **AWS Certified Solutions Architect – Associate (SAA-C03)**, 90 days.
+Second course, best taken after CLF-C02: **AWS Certified Solutions Architect – Associate (SAA-C03)**, 180 days (6 months).
 Goal: design secure, resilient, high-performing and cost-optimized architectures and **pass SAA-C03**
 (65 questions, 130 min, pass 720/1000; domains: Design Secure Architectures 30%, Design Resilient
 Architectures 26%, Design High-Performing Architectures 24%, Design Cost-Optimized Architectures 20%).
 
-## Which course and day is today
+## Courses and days
 
-Global day **G** = (today in Asia/Ho_Chi_Minh − 2026-12-22) + 1.
+Each course starts on the date the learner chooses. The database document `enroll/<course>` holds
+`{"course", "start": "YYYY-MM-DD", "status": "requested|active|paused", "triggers": {"morning", "evening"}}`.
+**Day N = (today in Asia/Ho_Chi_Minh − start) + 1.** Courses are independent; both may run at once.
 
-| G | Course | Course day | Syllabus | Document path | App link |
+| Course | `<course>` | Days | Syllabus | Document path | App link |
 |---|---|---|---|---|---|
-| 1–90 | CLF-C02 | N = G | `references/syllabus.json` / `.txt` (`D<n>|…`) | `lessons/dNN` | `#day-N` |
-| 91–180 | SAA-C03 | S = G − 90 (Day 1 = 2027-03-22) | `references/syllabus-saa.json` / `.txt` (`S<n>|…`) | `lessons/saa-dSS`, with `"course": "saa"` | `#saa-day-S` |
+| CLF-C02 | `clf` | 90 | `references/syllabus.json` / `.txt` (`D<n>|…`) | `lessons/dNN` (2 digits) | `#day-N` |
+| SAA-C03 | `saa` | 180 | `references/syllabus-saa.json` / `.txt` (`S<n>|…`) | `lessons/saa-dNNN` (3 digits), with `"course": "saa"` | `#saa-day-N` |
 
-Before G = 1 or after G = 180: say so and offer a review or a mock instead. "Day N" in this file means the
-course day. Backfill (morning step 2) works on global days, so SAA Day 1–3 backfill reaches CLF Days 88–90.
+If the course is not started, or N < 1 or N > its days: say so and offer a preview, review or mock instead.
+
+## Start, pause, stop a course
+
+Scheduled digests exist **only for courses the learner has started**. The web app's "Bắt đầu học" button
+writes `enroll/<course>` with `status: "requested"` and tells the learner to send Claude
+"Bắt đầu khoá <CODE> từ ngày <YYYY-MM-DD>". These steps need the scheduled-task tools
+(`create_trigger`, `update_trigger`, `delete_trigger`, in a Claude Code session) and the artifact database tools.
+
+**Start** ("Bắt đầu khoá X [từ ngày D]"):
+1. Read `enroll/<course>`. Start date = the date in the message, else the document's `start`, else tomorrow.
+   If it is `active` with triggers, reply that the course is already running (offer to change the date) and stop.
+2. Create two scheduled tasks from `scheduled-tasks/templates.md`, filling the placeholders for this course:
+   names and cron as listed there, a fresh session per run, push notifications on.
+3. Write `enroll/<course>` (`set`, or `merge` + `ifVersion` if it exists):
+   `{course, start, status: "active", triggers: {morning: <id>, evening: <id>}, startedAt}`.
+4. Reply with the start date, the two times (06:47, 20:47 Vietnam time) and the app link. If Day 1 is today,
+   run the morning digest now as well.
+
+**Change the date:** merge the new `start`; the scheduled tasks read it every run, so they need no change.
+**Pause** ("Tạm dừng khoá X"): disable both tasks (`update_trigger enabled=false`), set `status: "paused"`.
+**Resume:** enable them again, ask for a new start date if lessons should shift, set `status: "active"`.
+**Stop** ("Dừng khoá X"): delete both tasks, merge `status: "paused"` and remove `triggers`.
 
 ## Fixed facts
 
-- **CLF Day 1 = 2026-12-22, SAA Day 1 = 2027-03-22** (see the table above).
+- Day 1 of each course is `enroll/<course>.start` (see the table above). Never assume a fixed date.
 - Syllabus: `references/syllabus.json` (`lab` is `{en, vi}`; also `references/syllabus.txt`, one line per day:
   `D<n>|W<week>|<domain>|<title>|LAB: <lab in English>`). Never change a day's topic; the web app shows the same plan.
 - Reference course: freeCodeCamp CLF-C02 video, https://www.youtube.com/watch?v=NhDYbskXRgc —
   point the learner to the matching section by topic name (do not invent timestamps).
 - Review web app (artifact): slug `0681c4cd-ddc0-439f-bbe4-48fbe3a95fc8`,
   url https://claude.ai/artifact/1obyfejqXpi9mxPNoiWNjy. Lessons live in its database, collection `lessons`,
-  one document per day at path `lessons/dNN` for CLF (`lessons/d01` … `lessons/d90`) and `lessons/saa-dNN`
-  for SAA (`lessons/saa-d01` … `lessons/saa-d90`).
+  one document per day at path `lessons/dNN` for CLF (`lessons/d01` … `lessons/d90`) and `lessons/saa-dNNN`
+  for SAA (`lessons/saa-d001` … `lessons/saa-d180`). Enrollment lives in collection `enroll`.
   Database access: in scheduled/cloud sessions use the built-in **Artifact** tool on
   `https://claude.ai/code/artifact/0681c4cd-ddc0-439f-bbe4-48fbe3a95fc8` with actions `read` (files),
   `read_db` and `write_db`; where the claude-artifacts MCP tools exist, `read_file`, `db_get`, `db_write` do the same.
   `lessons/d01` is the reference example of tone, depth and format: read it before writing a new day
-  (for SAA, also the latest `lessons/saa-dNN` that exists).
+  (for SAA, also the latest `lessons/saa-dNNN` that exists).
 
 ## Lesson document schema (`lessons/dNN`)
 
@@ -69,8 +92,8 @@ Every text field is `{ "en": "<markdown>", "vi": "<markdown>" }`. The app's mark
 
 ## Morning digest (lesson + lab)
 
-1. Compute G, the course and Day N (table at the top); take the day's line from that course's syllabus.
-2. **Backfill first:** read `lessons/dMM` for the three previous days M = N−1, N−2, N−3 (only M ≥ 1). For each one
+1. Read `enroll/<course>`; compute Day N from its `start`; take the day's line from that course's syllabus.
+2. **Backfill first:** read the documents of the three previous days M = N−1, N−2, N−3 of the same course (only M ≥ 1). For each one
    whose document is missing or has no `theory`, write that day's full lesson **including `answer` and `summary`**
    (its evening has passed), then continue with today. Mention the backfilled days in the reply.
 3. Read `lessons/dNN` with `db_get`. If it already has `theory`, reuse it; do not regenerate.
@@ -108,7 +131,7 @@ Every text field is `{ "en": "<markdown>", "vi": "<markdown>" }`. The app's mark
 
 ## Evening digest (answers + key points)
 
-1. Compute G, the course and Day N; read the day's document (`lessons/dNN` or `lessons/saa-dNN`). If the morning lesson is missing, write it first (as above).
+1. Read `enroll/<course>` and compute Day N; read the day's document (`lessons/dNN` or `lessons/saa-dNNN`). If the morning lesson is missing, write it first (as above).
 2. Write **answer**: step-by-step solution to the lab (every console click / CLI command, expected output,
    answers to the lab questions, common mistakes, clean-up steps) and **summary**: 5–8 bullets to remember.
 3. Save with `db_write` `merge` + `ifVersion` (never drop the morning fields).
@@ -118,6 +141,10 @@ Every text field is `{ "en": "<markdown>", "vi": "<markdown>" }`. The app's mark
 ## SAA-C03 differences
 
 Everything above applies to SAA days too, with these changes:
+- **Pace (180 days):** most topics take two days. "part 1: concepts & guided lab" teaches the topic and builds it;
+  "part 2: design scenarios, limits & exam traps" changes yesterday's build for a new requirement and drills
+  10 scenario questions in the lesson plus the 5-question quiz. "Domain practice set" days: 30 questions in chat,
+  the 10 hardest in the app quiz. Days 155–180 are mocks, reviews and exam prep.
 - **Level:** the learner has passed CLF-C02. Do not re-teach basics; link back ("you met S3 on CLF Day 29").
   Explain *why an architect picks X over Y* under a constraint (cost, latency, RTO/RPO, operational overhead).
 - **theory**: 700–1100 words per language. Always include a reference architecture as a short list or a table
@@ -135,7 +162,8 @@ Everything above applies to SAA days too, with these changes:
 
 - "Bài hôm nay / today's lesson" → morning digest for today.
 - "Đáp án / answers" → evening digest for today.
-- "SAA day N" / "SAA ngày N" → SAA course day N (path `lessons/saa-dNN`).
+- "Bắt đầu / Tạm dừng / Dừng khoá X" → "Start, pause, stop a course" above.
+- "SAA day N" / "SAA ngày N" → SAA course day N (path `lessons/saa-dNNN`).
 - "Day N" / "Ngày N" → that day's lesson (generate if missing, it is fine to work ahead; for a past day also write
   `answer` and `summary`).
 - "Quiz me / Ôn tập" → 10 mixed questions from all days ≤ today, weighted to weak domains.

@@ -34,4 +34,4 @@ Be concrete and quote the materials. No generic advice.
 
 ## Course
 
-The system has two courses: CLF-C02 (days 1–90, `lessons/dNN`, `syllabus.json`) and SAA-C03 (days 1–90 from 2027-03-22, `lessons/saa-dNN`, `syllabus-saa.json`). The caller names the course and week to evaluate; default CLF-C02. For SAA-C03 use its exam guide (65 questions, 130 minutes, pass 720/1000) and domains.
+The system has two courses: CLF-C02 (days 1–90, `lessons/dNN`, `syllabus.json`) and SAA-C03 (days 1–180 from its chosen start date, `lessons/saa-dNNN`, `syllabus-saa.json`). The caller names the course and week to evaluate; default CLF-C02. For SAA-C03 use its exam guide (65 questions, 130 minutes, pass 720/1000) and domains.

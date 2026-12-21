@@ -248,3 +248,14 @@ a.ibtn{text-decoration:none}
 .courses a:hover{border-color:var(--primary)}
 .courses a[aria-current=page]{border-color:var(--primary);background:var(--tint);box-shadow:inset 0 0 0 1px var(--primary)}
 @media(max-width:520px){.courses a{flex:1 1 0}}
+/* course enrollment card */
+.enroll{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:28px}
+.enroll h3{margin:0;font-family:Fraunces,serif;font-size:26px;color:var(--ink)}
+.enroll p{margin:0;color:var(--mute);max-width:60ch}
+.enroll .row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.enroll label{display:flex;flex-direction:column;gap:6px;font-weight:500;color:var(--ink)}
+.enroll input[type=date]{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
+.enroll .ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%}
+.enroll .ask code{flex:1 1 260px;background:var(--bg-alt);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ink)}
+.courses a span{white-space:nowrap}
+@media(max-width:520px){.courses a span{white-space:normal}}
