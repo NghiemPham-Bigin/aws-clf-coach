@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AWS Cloud Practitioner 90 ngày</title>
 <meta name="claude:search" content="A bilingual (English / Vietnamese) study app for the AWS Certified Cloud Practitioner CLF-C02 exam, following a 90-day plan. A hero card shows progress as a ring and per-domain bars; a grid of 90 day cells opens each day's theory, hands-on lab, step-by-step answers, summary, review notes and an interactive quiz with explanations. Light cream and forest-green look with serif headings, also called a study planner, course tracker or quiz reviewer.">
+<script>try{const t=localStorage.getItem('clf-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
@@ -37,6 +38,9 @@ nav{display:flex;gap:4px}
 nav a{color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:var(--pill);transition:color var(--t),background var(--t)}
 nav a:hover{color:var(--ink);background:var(--tint)}
 @media(max-width:820px){nav{display:none}}
+.tbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;transition:background var(--t),transform var(--t)}
+.tbtn:hover{background:var(--tint)}.tbtn:active{transform:scale(.94)}
+.tbtn .sun{display:none}:root.is-dark .tbtn .sun{display:block}:root.is-dark .tbtn .moon{display:none}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--pill);padding:3px;background:var(--card)}
 .seg button{border:0;background:none;padding:0 14px;min-height:38px;border-radius:var(--pill);font-weight:500;color:var(--mute);transition:background var(--t),color var(--t)}
 .seg button[aria-pressed=true]{background:var(--tint);color:var(--ink);font-weight:700}
@@ -196,12 +200,15 @@ footer a{color:#fff}
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
   <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></symbol>
 </svg>
 
 <header><div class="wrap">
   <a class="logo" href="#top"><span class="m"><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg></span>CLF Coach</a>
   <nav aria-label="Sections"><a href="#plan" id="nPlan">Lộ trình</a><a href="#lesson" id="nLesson">Bài học</a></nav>
+  <button class="tbtn" id="theme" type="button"><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
   <div class="seg" role="group" aria-label="Language">
     <button id="lvi" aria-pressed="true">Tiếng Việt</button><button id="len" aria-pressed="false">English</button>
   </div>
@@ -284,6 +291,7 @@ const T = {
     reveal:'Hiện đáp án',spoil:'Hãy tự làm bài thực hành trước khi xem đáp án.',mark:'Đánh dấu hoàn thành',unmark:'Bỏ đánh dấu',
     check:'Kiểm tra',score:'Đúng',retry:'Làm lại',right:'Đúng',wrong:'Sai',prev:'Ngày trước',next:'Ngày sau',loading:'Đang tải bài học…',
     offline:'Đang xem ngoài claude.ai: chỉ có các bài mẫu đi kèm, tiến độ chỉ lưu trên trình duyệt này.',
+    toDark:'Chuyển sang giao diện tối',toLight:'Chuyển sang giao diện sáng',
     copy:'Sao chép',copied:'Đã chép',noQuiz:'Chưa có câu hỏi cho ngày này.',noTab:'Chưa có nội dung.',choose:n=>`chọn ${n}`,
     foot:'Video tham khảo:'},
   en:{today:"Start today's lesson",plan:'View the plan',nPlan:'Plan',nLesson:'Lessons',
@@ -300,6 +308,7 @@ const T = {
     reveal:'Show answers',spoil:'Try the lab yourself before you look.',mark:'Mark as done',unmark:'Unmark',
     check:'Check',score:'Correct',retry:'Try again',right:'Right',wrong:'Wrong',prev:'Previous day',next:'Next day',loading:'Loading lessons…',
     offline:'Viewing outside claude.ai: only the bundled sample lessons are shown, and progress is kept in this browser only.',
+    toDark:'Switch to dark mode',toLight:'Switch to light mode',
     copy:'Copy',copied:'Copied',noQuiz:'No questions for this day yet.',noTab:'No content yet.',choose:n=>`choose ${n}`,
     foot:'Reference video:'}
 };
@@ -418,7 +427,14 @@ function quiz(L){
     ${Object.keys(st).length<qs.length?`<button class="btn" type="submit">${t.check}</button>`:`<div class="score"><strong>${t.score}: ${(prog.quiz[cur]||{}).right||0}/${qs.length}</strong><button class="btn ghost sm" type="button" id="retry">${ic('repeat')}${t.retry}</button></div>`}</form>`;
 }
 
-function render(){ document.documentElement.lang = lang;
+const mq = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : mq.matches; };
+function themeUI(){ const d = isDark(), b = $('theme'), l = d ? T[lang].toLight : T[lang].toDark;
+  document.documentElement.classList.toggle('is-dark', d); b.setAttribute('aria-label', l); b.title = l; b.setAttribute('aria-pressed', d); }
+mq.addEventListener?.('change', themeUI);
+new MutationObserver(themeUI).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+function render(){ document.documentElement.lang = lang; themeUI();
   $('lvi').setAttribute('aria-pressed', lang==='vi'); $('len').setAttribute('aria-pressed', lang==='en'); $('search').placeholder = T[lang].search;
   hero(); grid(); list(); view(); }
 
@@ -430,6 +446,7 @@ document.addEventListener('click', e=>{
   if (b.dataset.d){ go(+b.dataset.d, !!b.closest('.grid')); return; }
   if (b.dataset.tab){ tab = b.dataset.tab; view(); return; }
   if (b.id==='lvi'||b.id==='len'){ lang = b.id==='lvi'?'vi':'en'; try{localStorage.setItem('clf-lang',lang)}catch(e){} render(); return; }
+  if (b.id==='theme'){ const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try{localStorage.setItem('clf-theme',t)}catch(e){} themeUI(); return; }
   if (b.id==='goToday'||b.id==='goToday2') return go(Math.max(1, Math.min(90, todayN())), true);
   if (b.id==='prev') return go(cur-1);
   if (b.id==='next') return go(cur+1);

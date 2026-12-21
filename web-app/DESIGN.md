@@ -22,7 +22,7 @@ Type: **Fraunces** 600/700 for headings, **DM Sans** 400/500/700 for body (16px,
 
 ## Layout (from the template)
 
-1. Sticky blurred nav: logo, section links, language pill toggle, primary CTA.
+1. Sticky blurred nav: logo, section links, light/dark toggle (sun/moon, remembered in the browser; follows the system until clicked), language pill toggle, primary CTA.
 2. Hero, two columns: badge, serif headline with a gradient phrase, lead, two CTAs, three check items; right: "live" progress card (ring + per-domain bars) with two floating stat cards.
 3. Alternate band: centred section header (badge, title, lead), legend, 90-day grid.
 4. Lesson area: search + day list card, lesson card with pill tabs, quiz with right/wrong marks and explanations.
