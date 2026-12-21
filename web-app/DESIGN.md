@@ -23,13 +23,14 @@ Domain colours: Cloud Concepts #3d8fc4, Security #c2502a, Technology #2f8f3a, Bi
 
 Type: **Fraunces** 600/700 for headings, **DM Sans** 400/500/700 for body (16px, line-height 1.6). Pill buttons and badges (radius 999px), cards radius 20px with a 1px border and a soft green shadow.
 
-## Layout (from the template)
+## Pages (Vue 3, no build step)
 
-1. Sticky blurred nav: logo, section links, light/dark toggle (sun/moon; light by default, the choice is remembered in the browser), language pill toggle, primary CTA.
-2. Hero, two columns: badge, serif headline with a gradient phrase, lead, two CTAs, three check items; right: "live" progress card (ring + per-domain bars) with two floating stat cards.
-3. Alternate band: centred section header (badge, title, lead), legend, 90-day grid.
-4. Lesson area: search + day list card, lesson card with pill tabs, quiz with right/wrong marks and explanations.
-5. Dark forest footer.
+The app is `index.html` + `styles.css` + `app.js`, with Vue 3.5.46 bundled as `vendor/vue-3.5.46.global.prod.js` (MIT, `vendor/VUE-LICENSE`). Routes are plain hashes, so the browser Back button works:
+
+- **Dashboard `#dashboard`** (also `#plan`, which scrolls to the grid): sticky nav with page tabs (Dashboard / Study), light/dark toggle, VI/EN toggle; hero with "live" progress card (ring + per-domain bars) and two floating stat cards; "Up next" card (first ready lesson not done yet, else today); 90-day grid.
+- **Study `#day-N`**: one lesson in a centred 900px column for focus. Top bar: back to dashboard, "All days" drawer (search, grouped by week, Esc closes and returns focus), day N/90, previous/next (also ← →). Pill tabs (scroll sideways on phones), answers hidden until revealed or the day is done, quiz with right/wrong marks and explanations, mark as done.
+
+Components in `app.js`: `AppHeader`, `DashboardPage`, `StudyPage`, `DayDrawer`, `QuizPanel`, `Ic` (SVG icon). One reactive `store` holds language, theme, syllabus, lessons, progress and the route.
 
 ## UX checklist applied (ui-ux-pro-max)
 

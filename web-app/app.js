@@ -1,0 +1,405 @@
+/* CLF Coach: Vue 3 app with two pages, Dashboard (#dashboard) and Study (#day-N). */
+{
+const { createApp, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount, ref } = Vue;
+
+const START = '2026-12-22'; // Day 1
+const DOM = {
+  concepts:{c:'#3d8fc4',en:'Cloud Concepts',vi:'Khái niệm Cloud',w:24},
+  security:{c:'#c2502a',en:'Security & Compliance',vi:'Bảo mật & Tuân thủ',w:30},
+  tech:{c:'#2f8f3a',en:'Technology & Services',vi:'Công nghệ & Dịch vụ',w:34},
+  billing:{c:'#c98a00',en:'Billing, Pricing & Support',vi:'Billing, Giá & Hỗ trợ',w:12},
+  review:{c:'#7a8f84',en:'Review',vi:'Ôn tập'},
+  exam:{c:'#1b4332',en:'Exam prep',vi:'Luyện thi'}
+};
+const TABS = ['theory','lab','answer','summary','review','quiz'];
+const TAB_IC = {theory:'book',lab:'flask',answer:'key',summary:'bookmark',review:'repeat',quiz:'help'};
+const T = {
+  vi:{dash:'Tổng quan',study:'Học',today:'Học bài hôm nay',plan:'Xem lộ trình',
+    badge:'AWS Certified Cloud Practitioner · CLF-C02',title:'Chinh phục <em>AWS Cloud</em> trong 90 ngày',
+    lead:'Mỗi sáng một bài lý thuyết và bài thực hành, mỗi tối đáp án từng bước và những điều cần nhớ. Từ con số 0 đến tự tay dựng EC2, Auto Scaling, Lambda, và vượt qua kỳ thi.',
+    checks:['Trong AWS Free Tier','Song ngữ Việt / Anh','3 bài thi thử 65 câu'],
+    pTitle:'Tiến độ của bạn',live:n=>n<1?'Chưa bắt đầu':`Ngày ${Math.min(n,90)}/90`,doneL:'/ 90 ngày xong',
+    sub:r=>`${r} bài đã sẵn sàng để học`,quiz:'Quiz đúng',left:'Ngày đến kỳ thi',
+    nextK:'Bài tiếp theo',nextGo:'Vào học',nextLab:'Thực hành',startsOn:'Bắt đầu',
+    sBadge:'Lộ trình',sTitle:'90 ngày, 4 domain của kỳ thi',sLead:'Ô có viền màu là bài đã có, ô tô kín là bài bạn đã hoàn thành. Bấm vào một ô để mở bài.',
+    stDone:'Đã xong',stReady:'Đã có bài',
+    day:'Ngày',week:'Tuần',wk:'T',search:'Tìm bài học…',days:'Danh sách ngày',close:'Đóng',
+    tabs:{theory:'Lý thuyết',lab:'Thực hành',answer:'Đáp án',summary:'Cần nhớ',review:'Ôn tập',quiz:'Quiz'},
+    notYet:'Bài này sẽ được gửi vào buổi sáng',planned:'Bài thực hành dự kiến',answerLater:'Đáp án sẽ có vào buổi tối.',
+    reveal:'Hiện đáp án',spoil:'Hãy tự làm bài thực hành trước khi xem đáp án.',mark:'Đánh dấu hoàn thành',unmark:'Bỏ đánh dấu',
+    check:'Kiểm tra',score:'Đúng',retry:'Làm lại',right:'Đúng',wrong:'Sai',prev:'Ngày trước',next:'Ngày sau',loading:'Đang tải bài học…',
+    offline:'Đang xem ngoài claude.ai: chỉ có các bài mẫu đi kèm, tiến độ chỉ lưu trên trình duyệt này.',
+    copy:'Sao chép',copied:'Đã chép',noQuiz:'Chưa có câu hỏi cho ngày này.',noTab:'Chưa có nội dung.',choose:n=>`chọn ${n}`,
+    toDark:'Chuyển sang giao diện tối',toLight:'Chuyển sang giao diện sáng',foot:'Video tham khảo:'},
+  en:{dash:'Dashboard',study:'Study',today:"Start today's lesson",plan:'View the plan',
+    badge:'AWS Certified Cloud Practitioner · CLF-C02',title:'Master <em>AWS Cloud</em> in 90 days',
+    lead:'Every morning a theory lesson and a hands-on lab; every evening step-by-step answers and what to remember. From zero to building EC2, Auto Scaling and Lambda yourself, and passing the exam.',
+    checks:['Stays in the AWS Free Tier','Vietnamese / English','3 full 65-question mocks'],
+    pTitle:'Your progress',live:n=>n<1?'Not started':`Day ${Math.min(n,90)}/90`,doneL:'/ 90 days done',
+    sub:r=>`${r} lessons ready to study`,quiz:'Quiz accuracy',left:'Days to exam',
+    nextK:'Up next',nextGo:'Start studying',nextLab:'Lab',startsOn:'Starts',
+    sBadge:'Plan',sTitle:'90 days, the 4 exam domains',sLead:'Outlined cells have a lesson; filled cells are days you completed. Tap a cell to open it.',
+    stDone:'Done',stReady:'Lesson ready',
+    day:'Day',week:'Week',wk:'W',search:'Search lessons…',days:'All days',close:'Close',
+    tabs:{theory:'Theory',lab:'Lab',answer:'Answers',summary:'Key points',review:'Review',quiz:'Quiz'},
+    notYet:'This lesson will be sent on the morning of',planned:'Planned lab',answerLater:'Answers arrive in the evening.',
+    reveal:'Show answers',spoil:'Try the lab yourself before you look.',mark:'Mark as done',unmark:'Unmark',
+    check:'Check',score:'Correct',retry:'Try again',right:'Right',wrong:'Wrong',prev:'Previous day',next:'Next day',loading:'Loading lessons…',
+    offline:'Viewing outside claude.ai: only the bundled sample lessons are shown, and progress is kept in this browser only.',
+    copy:'Copy',copied:'Copied',noQuiz:'No questions for this day yet.',noTab:'No content yet.',choose:n=>`choose ${n}`,
+    toDark:'Switch to dark mode',toLight:'Switch to light mode',foot:'Reference video:'}
+};
+
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parseDay = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const dateOf = n => { const d = parseDay(START); d.setDate(d.getDate()+n-1); return d; };
+const todayN = () => { const t = new Date(); t.setHours(0,0,0,0); return Math.round((t - parseDay(START))/864e5)+1; };
+const clampDay = n => Math.min(90, Math.max(1, n));
+
+/* minimal markdown: escaped first, then a few block and inline forms */
+function md(src, copyLabel){
+  const lines = String(src||'').replace(/\r/g,'').split('\n'); let out = '', i = 0;
+  const inl = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  while (i < lines.length){
+    const l = lines[i];
+    if (/^```/.test(l)){ const code=[]; i++; while(i<lines.length && !/^```/.test(lines[i])) code.push(lines[i++]); i++; out += `<pre><button class="copy" type="button">${esc(copyLabel)}</button><code>${esc(code.join('\n'))}</code></pre>`; continue; }
+    if (/^#{1,4}\s/.test(l)){ const n = Math.min(4, Math.max(3, l.match(/^#+/)[0].length+1)); out += `<h${n}>${inl(l.replace(/^#+\s*/,''))}</h${n}>`; i++; continue; }
+    if (/^>\s?/.test(l)){ const b=[]; while(i<lines.length && /^>\s?/.test(lines[i])) b.push(lines[i++].replace(/^>\s?/,'')); out += `<blockquote>${b.map(inl).join('<br>')}</blockquote>`; continue; }
+    if (/^\|/.test(l)){ let rows=[]; while(i<lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]); rows = rows.filter(r=>!/^\|[\s:|-]+\|?$/.test(r)).map(r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));
+      out += '<div class="scroll"><table>'+rows.map((r,k)=>'<tr>'+r.map(c=>k?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join('')+'</tr>').join('')+'</table></div>'; continue; }
+    if (/^\s*[-*]\s+/.test(l)){ const it=[]; while(i<lines.length && /^\s*[-*]\s+/.test(lines[i])) it.push(lines[i++].replace(/^\s*[-*]\s+/,'')); out += '<ul>'+it.map(x=>`<li>${inl(x)}</li>`).join('')+'</ul>'; continue; }
+    if (/^\s*\d+[.)]\s+/.test(l)){ const it=[]; while(i<lines.length && (/^\s*\d+[.)]\s+/.test(lines[i]) || /^\s{2,}\S/.test(lines[i]))){ const x=lines[i++]; if(/^\s*\d+[.)]\s+/.test(x)) it.push(x.replace(/^\s*\d+[.)]\s+/,'')); else it[it.length-1]+= ' '+x.trim(); } out += '<ol>'+it.map(x=>`<li>${inl(x)}</li>`).join('')+'</ol>'; continue; }
+    if (!l.trim()){ i++; continue; }
+    const p=[]; while(i<lines.length && lines[i].trim() && !/^(```|#{1,4}\s|>|\||\s*[-*]\s+|\s*\d+[.)]\s+)/.test(lines[i])) p.push(lines[i++]);
+    if (!p.length) p.push(lines[i++]);
+    out += `<p>${p.map(inl).join(' ')}</p>`;
+  }
+  return out;
+}
+
+/* ---------- store ---------- */
+const store = reactive({
+  lang: 'vi', theme: window.__clfTheme === 'dark' ? 'dark' : 'light',
+  syl: [], lessons: {}, prog: {done:{}, quiz:{}}, dbState: 'loading',
+  page: 'dashboard', day: 1, tab: 'theory', revealed: {}, drawer: false, query: ''
+});
+try { store.lang = localStorage.getItem('clf-lang') || 'vi'; } catch(e) {}
+try { const p = JSON.parse(localStorage.getItem('clf-prog')||'null'); if (p) store.prog = {done:p.done||{}, quiz:p.quiz||{}}; } catch(e) {}
+let progRef = null;
+
+const t = () => T[store.lang];
+const pick = o => o == null ? '' : typeof o === 'string' ? o : (o[store.lang] || o.en || o.vi || '');
+const fmt = d => d.toLocaleDateString(store.lang==='vi'?'vi-VN':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+
+function saveProg(){
+  try { localStorage.setItem('clf-prog', JSON.stringify(store.prog)); } catch(e) {}
+  if (progRef) progRef.set(JSON.parse(JSON.stringify(store.prog))).catch(()=>{});
+}
+
+/* theme: the learner's choice wins over the theme the claude.ai viewer sets */
+const keepTheme = () => { if (document.documentElement.dataset.theme !== store.theme) document.documentElement.dataset.theme = store.theme; };
+new MutationObserver(keepTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+/* routing: plain hashes only (#dashboard, #plan, #day-N) */
+function readHash(){
+  const h = location.hash, m = h.match(/^#day-(\d+)$/);
+  if (m){ const d = clampDay(+m[1]); if (store.page !== 'study' || store.day !== d){ store.page = 'study'; store.day = d; store.tab = 'theory'; } store.drawer = false; nextTick(()=>scrollTo(0,0)); return; }
+  store.page = 'dashboard'; store.drawer = false;
+  nextTick(()=>{ if (h === '#plan') document.getElementById('plan')?.scrollIntoView(); else scrollTo(0,0); });
+}
+const goDay = d => { location.hash = '#day-' + clampDay(d); };
+addEventListener('hashchange', readHash);
+
+/* ---------- components ---------- */
+const Ic = { props:{n:String, label:String}, template:`<svg class="i" :role="label?'img':null" :aria-label="label||null" :aria-hidden="label?null:'true'"><use :href="'#i-'+n"/></svg>` };
+
+const AppHeader = {
+  components:{Ic},
+  setup(){
+    const studyDay = computed(()=> store.page==='study' ? store.day : clampDay(todayN()));
+    const themeLabel = computed(()=> store.theme==='dark' ? t().toLight : t().toDark);
+    const toggleTheme = () => { store.theme = store.theme==='dark' ? 'light' : 'dark'; keepTheme(); try{localStorage.setItem('clf-theme',store.theme)}catch(e){} };
+    const setLang = l => { store.lang = l; try{localStorage.setItem('clf-lang',l)}catch(e){} };
+    return { store, t, studyDay, themeLabel, toggleTheme, setLang };
+  },
+  template:`<header><div class="wrap">
+    <a class="logo" href="#dashboard" aria-label="CLF Coach"><span class="m"><Ic n="cloud"/></span>CLF Coach</a>
+    <nav class="pnav" aria-label="Pages" style="display:flex">
+      <a href="#dashboard" :aria-current="store.page==='dashboard'?'page':null"><Ic n="grid"/><span>{{ t().dash }}</span></a>
+      <a :href="'#day-'+studyDay" :aria-current="store.page==='study'?'page':null"><Ic n="book"/><span>{{ t().study }}</span></a>
+    </nav>
+    <button class="tbtn" type="button" @click="toggleTheme" :aria-label="themeLabel" :title="themeLabel" :aria-pressed="store.theme==='dark'">
+      <Ic :n="store.theme==='dark' ? 'sun' : 'moon'"/></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" :aria-pressed="store.lang==='vi'" @click="setLang('vi')" aria-label="Tiếng Việt"><span class="lg">Tiếng Việt</span><span class="sh">VI</span></button><button type="button" :aria-pressed="store.lang==='en'" @click="setLang('en')" aria-label="English"><span class="lg">English</span><span class="sh">EN</span></button>
+    </div>
+  </div></header>`
+};
+
+const DashboardPage = {
+  components:{Ic},
+  setup(){
+    const n = computed(todayN);
+    const doneCount = computed(()=> Object.keys(store.prog.done).filter(k=>store.prog.done[k]).length);
+    const ready = computed(()=> Object.keys(store.lessons).length);
+    const bars = computed(()=> ['concepts','security','tech','billing'].map(k=>{
+      const days = store.syl.filter(s=>s.domain===k), d = days.filter(s=>store.prog.done[s.day]).length;
+      return {k, c:DOM[k].c, label:DOM[k][store.lang]+' · '+DOM[k].w+'%', d, total:days.length, pct: days.length ? d/days.length*100 : 0}; }));
+    const quizPct = computed(()=>{ let r=0,a=0; for (const [d,q] of Object.entries(store.prog.quiz)){ const L=store.lessons[d]; if (q && L){ r+=q.right||0; a+=(L.quiz||[]).length; } } return a ? Math.round(r/a*100)+'%' : '–'; });
+    const left = computed(()=> Math.max(0, 90 - Math.max(n.value, 0)));
+    /* next lesson: first lesson that exists and is not done, else today's day */
+    const nextDay = computed(()=>{
+      const ready = Object.keys(store.lessons).map(Number).sort((a,b)=>a-b).find(d=>!store.prog.done[d]);
+      return ready || clampDay(n.value);
+    });
+    const nextSyl = computed(()=> store.syl[nextDay.value-1]);
+    const weeks = computed(()=>{ const w=[]; for (let i=1;i<=13;i++) w.push({w:i, days: store.syl.filter(s=>s.week===i)}); return w; });
+    const cellLabel = s => { const st = store.prog.done[s.day] ? t().stDone : store.lessons[s.day] ? t().stReady : ''; return `${t().day} ${s.day}: ${pick(s.title)}${st?' ('+st+')':''}`; };
+    return { store, t, pick, fmt, dateOf, DOM, n, doneCount, ready, bars, quizPct, left, nextDay, nextSyl, weeks, cellLabel, goDay,
+      ring: computed(()=> 314.16 * (1 - doneCount.value/90)) };
+  },
+  template:`<main>
+  <section class="wrap hero">
+    <div>
+      <span class="badge"><Ic n="award"/>{{ t().badge }}</span>
+      <h1 v-html="t().title"></h1>
+      <p class="lead">{{ t().lead }}</p>
+      <div class="ctas">
+        <button class="btn" type="button" @click="goDay(n)"><Ic n="book"/>{{ t().today }}</button>
+        <a class="btn ghost" href="#plan">{{ t().plan }}</a>
+      </div>
+      <ul class="checks"><li v-for="c in t().checks" :key="c"><Ic n="check-c"/>{{ c }}</li></ul>
+    </div>
+    <div class="viz">
+      <div class="card pcard">
+        <div class="top"><h2>{{ t().pTitle }}</h2><span class="live">{{ t().live(n) }}</span></div>
+        <div class="ringbox">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--bg-alt)" stroke-width="11"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#g)" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" :stroke-dashoffset="ring" style="transition:stroke-dashoffset .8s ease"/>
+            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--primary)"/><stop offset="1" stop-color="var(--primary-2)"/></linearGradient></defs></svg>
+          <div class="c"><strong>{{ doneCount }}</strong><span>{{ t().doneL }}</span></div>
+        </div>
+        <p class="sub">{{ t().sub(ready) }}</p>
+        <div class="bars">
+          <div class="bar" v-for="b in bars" :key="b.k" :style="{'--c':b.c}"><div class="l"><span>{{ b.label }}</span><b>{{ b.d }}/{{ b.total }}</b></div><div class="t"><i :style="{width:b.pct+'%'}"></i></div></div>
+        </div>
+      </div>
+      <div class="float f1"><span class="ic"><Ic n="trend"/></span><div><strong>{{ quizPct }}</strong><span>{{ t().quiz }}</span></div></div>
+      <div class="float f2"><span class="ic"><Ic n="cal"/></span><div><strong>{{ left }}</strong><span>{{ t().left }}</span></div></div>
+    </div>
+  </section>
+
+  <section class="band alt" v-if="nextSyl">
+    <div class="wrap">
+      <div class="card next">
+        <div>
+          <span class="kick"><Ic n="trend"/>{{ t().nextK }} · {{ t().day }} {{ nextDay }} · {{ fmt(dateOf(nextDay)) }}</span>
+          <h3>{{ pick(store.lessons[nextDay]?.title) || pick(nextSyl.title) }}</h3>
+          <span class="pill" :style="{'--c':DOM[nextSyl.domain].c}">{{ DOM[nextSyl.domain][store.lang] }}</span>
+          <p class="lab"><Ic n="flask"/><span><b>{{ t().nextLab }}:</b> {{ nextSyl.lab }}</span></p>
+        </div>
+        <button class="btn" type="button" @click="goDay(nextDay)">{{ t().nextGo }}<Ic n="right"/></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="plan">
+    <div class="wrap">
+      <div class="head"><span class="badge">{{ t().sBadge }}</span><h2>{{ t().sTitle }}</h2><p>{{ t().sLead }}</p></div>
+      <div class="legend"><span v-for="(o,k) in DOM" :key="k" :style="{'--c':o.c}">{{ o[store.lang] }}{{ o.w ? ' '+o.w+'%' : '' }}</span></div>
+      <div class="grid" id="grid" :aria-label="t().sTitle">
+        <template v-for="w in weeks" :key="w.w">
+          <span class="wk">{{ t().wk }}{{ w.w }}</span>
+          <button v-for="s in w.days" :key="s.day" type="button" class="cell"
+            :class="{ready:store.lessons[s.day], done:store.prog.done[s.day], today:s.day===n}"
+            :style="{'--c':DOM[s.domain].c}" :aria-label="cellLabel(s)" :title="t().day+' '+s.day+': '+pick(s.title)" @click="goDay(s.day)">
+            {{ s.day }}<Ic v-if="store.prog.done[s.day]" n="check"/></button>
+          <span v-for="k in 7 - w.days.length" :key="'e'+k"></span>
+        </template>
+      </div>
+    </div>
+  </section>
+  </main>`
+};
+
+const QuizPanel = {
+  components:{Ic}, props:{lesson:Object, day:Number},
+  setup(props){
+    const sel = reactive({});
+    const saved = computed(()=> store.prog.quiz[props.day] || null);
+    const qs = computed(()=> props.lesson.quiz || []);
+    const multi = q => (q.correct||[]).length > 1;
+    const toggle = (i, j, q) => { if (multi(q)){ const a = sel[i] ? [...sel[i]] : []; const k = a.indexOf(j); k<0 ? a.push(j) : a.splice(k,1); sel[i] = a; } else sel[i] = [j]; };
+    const isSel = (i,j) => saved.value ? (saved.value.ans[i]||[]).includes(j) : (sel[i]||[]).includes(j);
+    const state = (i,j,q) => { if (!saved.value) return ''; const ok = (q.correct||[]).includes(j); return ok ? 'ok' : isSel(i,j) ? 'bad' : ''; };
+    const submit = () => { const ans = {}; let right = 0;
+      qs.value.forEach((q,i)=>{ const v = (sel[i]||[]).slice(); ans[i] = v; if (v.slice().sort().join() === (q.correct||[]).slice().sort().join()) right++; });
+      store.prog.quiz[props.day] = {ans, right, at: Date.now()}; saveProg(); };
+    const retry = () => { delete store.prog.quiz[props.day]; for (const k in sel) delete sel[k]; saveProg(); };
+    return { t, pick, md:(s)=>md(s,t().copy), qs, multi, toggle, isSel, state, saved, submit, retry };
+  },
+  template:`<form @submit.prevent="submit">
+    <p v-if="!qs.length" class="empty">{{ t().noQuiz }}</p>
+    <fieldset class="q" v-for="(q,i) in qs" :key="i">
+      <legend class="sr">{{ pick(q.q) }}</legend>
+      <p>{{ i+1 }}. {{ pick(q.q) }} <span v-if="multi(q)" class="note">({{ t().choose(q.correct.length) }})</span></p>
+      <label v-for="(o,j) in pick(q.options)" :key="j" :class="state(i,j,q)">
+        <input :type="multi(q)?'checkbox':'radio'" :name="'q'+i" :value="j" :checked="isSel(i,j)" :disabled="!!saved" @change="toggle(i,j,q)">
+        <span>{{ o }}</span>
+        <span class="mk" v-if="state(i,j,q)==='ok'"><Ic n="check"/>{{ t().right }}</span>
+        <span class="mk" v-else-if="state(i,j,q)==='bad'"><Ic n="x"/>{{ t().wrong }}</span>
+      </label>
+      <div class="ex" v-if="saved" v-html="md(pick(q.explain))"></div>
+    </fieldset>
+    <button v-if="qs.length && !saved" class="btn" type="submit">{{ t().check }}</button>
+    <div v-if="saved" class="score"><strong>{{ t().score }}: {{ saved.right }}/{{ qs.length }}</strong><button class="btn ghost sm" type="button" @click="retry"><Ic n="repeat"/>{{ t().retry }}</button></div>
+  </form>`
+};
+
+const DayDrawer = {
+  components:{Ic},
+  setup(){
+    const panel = ref(null), input = ref(null);
+    const list = computed(()=>{ const q = store.query.trim().toLowerCase();
+      return store.syl.filter(s=>{ if(!q) return true; const L=store.lessons[s.day]; return [s.title.en,s.title.vi,s.lab,L&&pick(L.theory)].join(' ').toLowerCase().includes(q); }); });
+    const close = () => { store.drawer = false; nextTick(()=>document.getElementById('openDays')?.focus()); };
+    const onKey = e => { if (e.key === 'Escape' && store.drawer) close(); };
+    onMounted(()=>addEventListener('keydown', onKey)); onBeforeUnmount(()=>removeEventListener('keydown', onKey));
+    watch(()=>store.drawer, v=>{ if (v) nextTick(()=>{ input.value?.focus(); panel.value?.querySelector('[aria-current=true]')?.scrollIntoView({block:'center'}); }); });
+    return { store, t, pick, DOM, list, close, panel, input, goDay };
+  },
+  template:`<transition name="fade"><div class="scrim" v-if="store.drawer" @click="close"></div></transition>
+  <transition name="slide"><div class="drawer" v-if="store.drawer" ref="panel" role="dialog" aria-modal="true" :aria-label="t().days">
+    <div class="dh"><h2>{{ t().days }}</h2><button class="ibtn" type="button" @click="close" :aria-label="t().close"><Ic n="x"/></button></div>
+    <label class="search"><Ic n="search"/><input ref="input" v-model="store.query" type="search" :placeholder="t().search" :aria-label="t().search"></label>
+    <ol id="list">
+      <li v-for="s in list" :key="s.day">
+        <div v-if="!store.query && (s.day-1)%7===0" class="wkh">{{ t().week }} {{ s.week }}</div>
+        <button type="button" :aria-current="s.day===store.day" :style="{'--c':DOM[s.domain].c}" @click="goDay(s.day)">
+          <span class="n" :class="{d:store.prog.done[s.day]}"><Ic v-if="store.prog.done[s.day]" n="check" :label="t().stDone"/><template v-else>{{ s.day }}</template></span>
+          <span class="s" :class="{locked:!store.lessons[s.day]}">{{ pick(s.title) }}</span>
+        </button>
+      </li>
+    </ol>
+  </div></transition>`
+};
+
+const StudyPage = {
+  components:{Ic, QuizPanel, DayDrawer},
+  setup(){
+    const s = computed(()=> store.syl[store.day-1]);
+    const L = computed(()=> store.lessons[store.day]);
+    const has = k => { const l = L.value; return !!(l && (k==='quiz' ? (l.quiz||[]).length : pick(l[k]))); };
+    const tab = computed(()=> has(store.tab) ? store.tab : (TABS.find(has) || 'theory'));
+    const hidden = computed(()=> tab.value==='answer' && !store.revealed[store.day] && !store.prog.done[store.day]);
+    const html = computed(()=> L.value && has(tab.value) ? md(pick(L.value[tab.value]), t().copy) : '');
+    const toggleDone = () => { const d = store.day; if (store.prog.done[d]) delete store.prog.done[d]; else store.prog.done[d] = true; saveProg(); };
+    const onBody = e => { const b = e.target.closest('button.copy'); if (!b) return;
+      navigator.clipboard?.writeText(b.nextElementSibling.textContent).then(()=>{ b.textContent = t().copied; setTimeout(()=>b.textContent = t().copy, 1500); }).catch(()=>{}); };
+    const onKey = e => { if (store.drawer || e.target.closest('input,textarea,select')) return;
+      if (e.key==='ArrowLeft' && store.day>1) goDay(store.day-1); if (e.key==='ArrowRight' && store.day<90) goDay(store.day+1); };
+    onMounted(()=>addEventListener('keydown', onKey)); onBeforeUnmount(()=>removeEventListener('keydown', onKey));
+    return { store, t, pick, fmt, dateOf, DOM, TABS, TAB_IC, s, L, has, tab, hidden, html, toggleDone, onBody, goDay,
+      setTab: k => { store.tab = k; }, reveal: () => { store.revealed[store.day] = true; } };
+  },
+  template:`<main class="wrap study" v-if="s">
+    <div class="sbar">
+      <a class="ibtn" href="#dashboard"><Ic n="left"/><span class="lbl">{{ t().dash }}</span></a>
+      <button class="ibtn" id="openDays" type="button" @click="store.drawer=true" aria-haspopup="dialog"><Ic n="list"/><span class="lbl">{{ t().days }}</span></button>
+      <span class="grow"></span>
+      <span class="pos">{{ t().day }} {{ store.day }}/90</span>
+      <button class="ibtn" type="button" :disabled="store.day<=1" @click="goDay(store.day-1)" :aria-label="t().prev"><Ic n="left"/></button>
+      <button class="ibtn" type="button" :disabled="store.day>=90" @click="goDay(store.day+1)" :aria-label="t().next"><Ic n="right"/></button>
+    </div>
+    <article class="card focus" aria-live="polite" @click="onBody">
+      <div class="meta"><span class="pill" :style="{'--c':DOM[s.domain].c}">{{ DOM[s.domain][store.lang] }}</span><span>{{ t().day }} {{ store.day }} · {{ t().week }} {{ s.week }} · {{ fmt(dateOf(store.day)) }}</span></div>
+      <h2 class="t">{{ pick(L?.title) || pick(s.title) }}</h2>
+      <template v-if="!L">
+        <p class="empty" v-if="store.dbState==='loading'">{{ t().loading }}</p>
+        <div class="empty" v-else><p>{{ t().notYet }} <strong>{{ fmt(dateOf(store.day)) }}</strong>.</p><p>{{ t().planned }}: <strong>{{ s.lab }}</strong></p></div>
+      </template>
+      <template v-else>
+        <div class="tabs" role="tablist">
+          <button v-for="k in TABS" :key="k" type="button" role="tab" :aria-selected="k===tab" :disabled="!has(k)" @click="setTab(k)"><Ic :n="TAB_IC[k]"/>{{ t().tabs[k] }}</button>
+        </div>
+        <div v-if="hidden" class="spoil"><span class="ic"><Ic n="key"/></span><p>{{ t().spoil }}</p><button class="btn sm" type="button" @click="reveal"><Ic n="eye"/>{{ t().reveal }}</button></div>
+        <QuizPanel v-else-if="tab==='quiz'" :lesson="L" :day="store.day" :key="'q'+store.day"/>
+        <div v-else class="md" v-html="html || '<p class=empty>'+(tab==='answer'?t().answerLater:t().noTab)+'</p>'"></div>
+      </template>
+      <div class="foot">
+        <div><button class="btn ghost sm" type="button" :disabled="store.day<=1" @click="goDay(store.day-1)"><Ic n="left"/>{{ t().prev }}</button><button class="btn ghost sm" type="button" :disabled="store.day>=90" @click="goDay(store.day+1)">{{ t().next }}<Ic n="right"/></button></div>
+        <button v-if="L" class="btn sm" type="button" @click="toggleDone"><Ic n="check"/>{{ store.prog.done[store.day] ? t().unmark : t().mark }}</button>
+      </div>
+      <p v-if="store.dbState==='off'" class="note">{{ t().offline }}</p>
+    </article>
+    <DayDrawer/>
+  </main>`
+};
+
+const App = {
+  components:{AppHeader, DashboardPage, StudyPage},
+  setup(){
+    watch(()=>store.lang, l=>{ document.documentElement.lang = l; }, {immediate:true});
+    watch(()=>[store.page, store.day, store.lang], ()=>{
+      const s = store.syl[store.day-1];
+      document.title = store.page==='study' && s ? `${t().day} ${store.day} · ${pick(s.title)}` : 'AWS Cloud Practitioner 90 ngày';
+    });
+    return { store, t };
+  },
+  template:`<AppHeader/>
+    <DashboardPage v-if="store.page==='dashboard'"/>
+    <StudyPage v-else/>
+    <footer><div class="wrap"><span>CLF Coach · AWS Certified Cloud Practitioner (CLF-C02)</span><span>{{ t().foot }} <a href="https://www.youtube.com/watch?v=NhDYbskXRgc" target="_blank" rel="noopener">freeCodeCamp CLF-C02</a></span></div></footer>`
+};
+
+/* ---------- data ---------- */
+async function loadSeed(){
+  try {
+    const list = await (await fetch('seed/index.json')).json();
+    for (const f of list){ const x = await (await fetch('seed/'+f)).json(); if (x && x.day) store.lessons[x.day] = x; }
+  } catch(e) {}
+}
+
+async function connect(){
+  let settled = false;
+  const fallback = async () => { if (settled) return; settled = true; store.dbState = 'off'; await loadSeed(); };
+  const timer = setTimeout(fallback, 10000);
+  try {
+    if (!window.claude?.use) throw 0;
+    const db = await claude.use('db'); if (!db) throw 0;
+    db.collection('lessons').onSnapshot(snap=>{
+      clearTimeout(timer); settled = true;
+      const next = {}; snap.docs.forEach(d=>{ const x = d.data(); if (x && x.day) next[x.day] = x; });
+      store.lessons = next; store.dbState = 'on';
+    }, ()=>{ clearTimeout(timer); fallback(); });
+    const user = await claude.use('user'); const id = user && await user.id();
+    if (id){
+      progRef = db.doc('data/users/'+id+'/progress');
+      const s = await progRef.get();
+      if (s.exists){ const x = s.data(); store.prog = {done:{...(x.done||{}), ...store.prog.done}, quiz:{...(x.quiz||{}), ...store.prog.quiz}}; }
+      else if (!s.metadata?.fromCache && (Object.keys(store.prog.done).length || Object.keys(store.prog.quiz).length)) saveProg();
+    }
+  } catch(e){ clearTimeout(timer); fallback(); }
+}
+
+/* Markdown export of the page: the 90-day plan with status */
+addEventListener('claude:export', e=>e.detail.setRows('#app', store.syl.map(s=>({
+  Day:s.day, Week:s.week, Domain:DOM[s.domain].en, Title:pick(s.title), Lab:s.lab,
+  Ready: store.lessons[s.day] ? 'yes' : 'no', Done: store.prog.done[s.day] ? 'yes' : 'no' }))));
+
+/* keep the open tab and revealed answers across a republish */
+const hot = window.claude?.hot;
+hot?.snapshot?.(()=>({tab: store.tab, revealed: {...store.revealed}}));
+const start = d => { if (d?.tab) store.tab = d.tab; if (d?.revealed) store.revealed = d.revealed; };
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+
+fetch('syllabus.json').then(r=>r.json()).then(s=>{
+  store.syl = s;
+  if (!location.hash) history.replaceState(null, '', '#dashboard');
+  readHash();
+  createApp(App).mount('#app');
+  connect();
+}).catch(()=>{ document.getElementById('app').textContent = 'syllabus.json failed to load'; });
+}

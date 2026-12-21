@@ -14,7 +14,7 @@ Học AWS Cloud Practitioner (CLF-C02) trong 90 ngày: bài học buổi sáng, 
 |---|---|
 | `.claude/skills/aws-clf-coach/SKILL.md` | The skill: how to write the morning and evening digests, the lesson schema, spaced review, rules. It loads by itself in any Claude Code session that has this repo. |
 | `.claude/skills/aws-clf-coach/references/syllabus.json` / `.txt` | The 90-day plan aligned to the four CLF-C02 domains (Cloud Concepts 24%, Security 30%, Technology 34%, Billing 12%). |
-| `web-app/index.html`, `web-app/syllabus.json` | Source of the review web app (artifact `0681c4cd-ddc0-439f-bbe4-48fbe3a95fc8`). Lessons are stored in its database, collection `lessons`, documents `lessons/d01` … `lessons/d90`. |
+| `web-app/index.html`, `app.js`, `styles.css`, `syllabus.json` | Source of the review web app (Vue 3, two pages: dashboard and study; see `web-app/DESIGN.md`) (artifact `0681c4cd-ddc0-439f-bbe4-48fbe3a95fc8`). Lessons are stored in its database, collection `lessons`, documents `lessons/d01` … `lessons/d90`. |
 | `web-app/seed/d01.json` | The full Day 1 lesson, the reference example for every later day. |
 | `scheduled-tasks/morning.md`, `scheduled-tasks/evening.md` | The prompts and schedules of the two daily scheduled tasks (06:47 and 20:47 Vietnam time). |
 
