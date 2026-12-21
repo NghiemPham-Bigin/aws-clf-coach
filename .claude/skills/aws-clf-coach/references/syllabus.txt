@@ -1,0 +1,90 @@
+D1|W1|concepts|What is cloud computing? CLF-C02 exam overview|LAB: Create an AWS account, enable MFA on root, create a billing alarm ($5) and a zero-spend budget
+D2|W1|concepts|Deployment models & service models (IaaS/PaaS/SaaS)|LAB: Map 10 real products to IaaS/PaaS/SaaS and public/private/hybrid in a table
+D3|W1|concepts|Six advantages of cloud & economics (CapEx vs OpEx)|LAB: Use AWS Pricing Calculator to estimate a 2-server web app vs on-prem cost
+D4|W1|concepts|AWS Global Infrastructure: Regions, AZs, Edge, Local Zones|LAB: Explore the console region selector; list 3 services that are global vs regional
+D5|W1|security|IAM fundamentals: users, groups, policies|LAB: Create an admin IAM user + group, stop using root, sign in with the IAM user
+D6|W1|tech|Ways to access AWS: Console, CLI, SDK, CloudShell|LAB: Install AWS CLI v2, create access keys for the IAM user, run aws sts get-caller-identity
+D7|W1|review|Week 1 review + 15-question quiz|LAB: Redo: billing alarm check, IAM user login, CLI identity
+D8|W2|security|IAM policies in depth: JSON, least privilege|LAB: Write a custom policy allowing read-only access to one S3 bucket; test with policy simulator
+D9|W2|security|IAM roles & temporary credentials (STS)|LAB: Create a role for EC2 with S3 read access (used later on Day 16)
+D10|W2|security|MFA, password policy, IAM Access Analyzer, credential report|LAB: Set an account password policy, download the credential report
+D11|W2|security|Shared Responsibility Model|LAB: Classify 12 tasks (patch OS, physical security, encryption…) into AWS vs customer for EC2, RDS, Lambda
+D12|W2|concepts|AWS Well-Architected Framework: 6 pillars|LAB: Open the Well-Architected Tool and start a review of a sample workload
+D13|W2|concepts|AWS Cloud Adoption Framework (CAF) perspectives|LAB: Write 1 sentence per CAF perspective for a company moving to AWS
+D14|W2|review|Week 2 review + 20-question quiz|LAB: Audit your IAM: who has admin? is MFA on everywhere?
+D15|W3|tech|Amazon EC2 basics: instances, AMIs, instance types|LAB: Launch a t2.micro/t3.micro Amazon Linux instance (Free Tier)
+D16|W3|tech|EC2 user data: host a website on EC2|LAB: Launch EC2 with user data installing nginx + custom index.html, attach the Day 9 role
+D17|W3|security|Security Groups, key pairs, SSH & Session Manager|LAB: Restrict SSH to your IP, then connect with EC2 Instance Connect / Session Manager
+D18|W3|tech|EBS volumes, snapshots, AMIs, instance store|LAB: Create a snapshot, build a custom AMI from your web server, launch a copy
+D19|W3|billing|EC2 pricing: On-Demand, Reserved, Savings Plans, Spot, Dedicated|LAB: Compare prices of one instance type across 5 purchasing options in the pricing page
+D20|W3|tech|Elastic IP, placement groups, EC2 Image Builder|LAB: Attach and release an Elastic IP (release it to avoid charges!)
+D21|W3|review|Week 3 review + quiz; clean up EC2 resources|LAB: Terminate instances, delete unused volumes/EIPs, check billing
+D22|W4|concepts|Scalability vs elasticity vs high availability|LAB: Draw a 2-AZ architecture diagram for a web app
+D23|W4|tech|Elastic Load Balancing: ALB, NLB, GWLB|LAB: Create an ALB + target group with 2 EC2 web servers in 2 AZs
+D24|W4|tech|Launch templates & Auto Scaling Groups|LAB: Create a launch template from your web server config and an ASG (min 1, desired 2, max 4)
+D25|W4|tech|Scaling policies: target tracking, step, scheduled, predictive|LAB: Add a target-tracking policy (CPU 50%), stress the CPU and watch it scale out
+D26|W4|tech|ASG + ALB full lab: self-healing web tier|LAB: Terminate an instance manually and watch the ASG replace it; check ALB health checks
+D27|W4|concepts|Disaster recovery basics: backup, pilot light, warm standby, multi-site|LAB: Map RPO/RTO to each DR strategy
+D28|W4|review|Week 4 review + quiz; delete ASG/ALB|LAB: Clean up: ASG, ALB, target groups, launch templates
+D29|W5|tech|Amazon S3 basics: buckets, objects, keys|LAB: Create a bucket, upload/download with console and CLI
+D30|W5|tech|S3 storage classes & lifecycle rules|LAB: Add a lifecycle rule: Standard → Standard-IA (30d) → Glacier (90d)
+D31|W5|tech|S3 static website hosting|LAB: Host a static site on S3 with a bucket policy for public read
+D32|W5|security|S3 security: Block Public Access, bucket policies, encryption, versioning|LAB: Enable versioning, restore a deleted file, check default encryption
+D33|W5|tech|EFS, FSx, Storage Gateway, AWS Backup|LAB: Create an AWS Backup plan for an EBS volume
+D34|W5|tech|Snow Family, DataSync, Transfer Family|LAB: Scenario practice: choose the right transfer service for 6 cases
+D35|W5|review|Week 5 review + quiz|LAB: Empty and delete test buckets you no longer need
+D36|W6|tech|Amazon VPC: CIDR, subnets, route tables|LAB: Create a VPC with 1 public + 1 private subnet in each of 2 AZs
+D37|W6|tech|Internet Gateway, NAT Gateway, VPC endpoints|LAB: Add an IGW route for public subnets and an S3 gateway endpoint
+D38|W6|security|Security Groups vs Network ACLs|LAB: Block one IP with a NACL; compare stateful vs stateless behaviour
+D39|W6|tech|VPC Peering, Transit Gateway, Site-to-Site VPN, Direct Connect|LAB: Scenario practice: hybrid connectivity choices
+D40|W6|tech|Amazon Route 53: DNS, routing policies, health checks|LAB: Create a private hosted zone and a record pointing to an EC2 private IP
+D41|W6|tech|CloudFront & Global Accelerator|LAB: Put CloudFront in front of your S3 website (Day 31)
+D42|W6|review|Week 6 review + quiz; delete NAT Gateway|LAB: Delete NAT gateways and EIPs (they cost money hourly)
+D43|W7|tech|Databases on AWS: relational vs NoSQL, managed vs self-managed|LAB: Decision table: which DB for 8 workloads
+D44|W7|tech|Amazon RDS & Aurora: Multi-AZ, read replicas, backups|LAB: Launch a Free Tier RDS MySQL, connect from EC2
+D45|W7|tech|Amazon DynamoDB: tables, keys, on-demand capacity|LAB: Create a DynamoDB table, put/get items with the CLI
+D46|W7|tech|ElastiCache, Redshift, Neptune, DocumentDB, Keyspaces, QLDB, Timestream|LAB: Flashcards: one use case per database service
+D47|W7|tech|Database Migration Service & Schema Conversion Tool|LAB: Scenario practice: homogeneous vs heterogeneous migration
+D48|W7|tech|Lab: 2-tier app (EC2 web + RDS) and clean-up|LAB: Deploy a small PHP/Node app on EC2 that writes to RDS, then delete RDS
+D49|W7|review|Week 7 review + quiz|LAB: Check that no RDS instance or snapshot is still billing
+D50|W8|tech|Serverless concepts & AWS Lambda basics|LAB: Create a Python Lambda 'hello', test it, read its CloudWatch logs
+D51|W8|tech|Lambda triggers: S3 events, schedules (EventBridge)|LAB: Lambda that runs when a file lands in S3 and writes metadata to DynamoDB
+D52|W8|tech|API Gateway + Lambda: a serverless REST API|LAB: Build GET/POST /notes API with API Gateway + Lambda + DynamoDB
+D53|W8|tech|Decoupling: SQS, SNS, EventBridge, Step Functions|LAB: SNS topic → SQS queue → Lambda consumer
+D54|W8|tech|Containers: ECS, EKS, Fargate, ECR, App Runner|LAB: Run a public nginx image on ECS Fargate
+D55|W8|tech|Elastic Beanstalk, Lightsail, Amplify|LAB: Deploy a sample app with Elastic Beanstalk, then terminate the environment
+D56|W8|review|Week 8 review + quiz|LAB: Delete ECS services, Beanstalk envs, API Gateway stages
+D57|W9|tech|Amazon CloudWatch: metrics, alarms, logs, dashboards|LAB: Create a dashboard and a CPU alarm with SNS email
+D58|W9|security|AWS CloudTrail & AWS Config|LAB: Find who deleted a resource in CloudTrail event history; enable a Config rule
+D59|W9|tech|AWS Systems Manager: Session Manager, Parameter Store, Patch Manager|LAB: Store a parameter and read it from Lambda
+D60|W9|tech|Infrastructure as Code: CloudFormation & CDK|LAB: Deploy an S3 bucket + EC2 with a CloudFormation template, then delete the stack
+D61|W9|tech|Lab: Auto Scaling web tier with CloudFormation|LAB: Template: launch template + ASG + ALB; update desired capacity via stack update
+D62|W9|tech|Trusted Advisor, Health Dashboard, Compute Optimizer|LAB: Read your Trusted Advisor checks and act on one
+D63|W9|review|Week 9 review + 30-question quiz|LAB: Delete all CloudFormation stacks you created
+D64|W10|security|Encryption: KMS, CloudHSM, ACM, Secrets Manager|LAB: Create a KMS key and encrypt/decrypt a file with the CLI
+D65|W10|security|Network protection: Shield, WAF, Firewall Manager, Network Firewall|LAB: Attach a WAF rate-limit rule to an ALB or CloudFront distribution
+D66|W10|security|Threat detection: GuardDuty, Inspector, Macie, Security Hub, Detective|LAB: Enable GuardDuty (30-day trial) and review sample findings
+D67|W10|security|Identity: IAM Identity Center, Cognito, Directory Service|LAB: Create a Cognito user pool with hosted UI
+D68|W10|security|Compliance: AWS Artifact, Audit Manager, compliance programs|LAB: Download a SOC report from AWS Artifact
+D69|W10|security|AWS Organizations, SCPs, Control Tower|LAB: Design an OU structure (Prod/Dev/Sandbox) with one SCP
+D70|W10|review|Week 10 review + 30-question security quiz|LAB: Disable trials you don't want to keep (GuardDuty, Macie)
+D71|W11|tech|Analytics: Athena, Glue, Kinesis, EMR, QuickSight, OpenSearch|LAB: Query a CSV in S3 with Athena
+D72|W11|tech|AI/ML: SageMaker, Bedrock, Rekognition, Comprehend, Polly, Lex, Q|LAB: Call Rekognition DetectLabels or Comprehend from the CLI
+D73|W11|concepts|Migration: 7 Rs, Migration Hub, Application Migration Service, Migration Evaluator|LAB: Classify 7 apps into the right 'R' strategy
+D74|W11|tech|Developer tools: CodeCommit/CodeBuild/CodeDeploy/CodePipeline, X-Ray, Cloud9|LAB: Build a CodePipeline that deploys your S3 static site from GitHub
+D75|W11|tech|End-user & business apps: WorkSpaces, AppStream, Connect, SES, Pinpoint|LAB: Flashcards for 10 'odd' services that appear on the exam
+D76|W11|tech|IoT, Outposts, Wavelength, Local Zones, Ground Station|LAB: Scenario practice: edge & hybrid services
+D77|W11|review|Week 11 review + quiz|LAB: Service-name speed drill: 60 services in 10 minutes
+D78|W12|billing|Pricing fundamentals & AWS Free Tier|LAB: Find 5 always-free and 5 12-month-free offers
+D79|W12|billing|Billing tools: Cost Explorer, Budgets, CUR, Cost Anomaly Detection, tags|LAB: Activate cost allocation tags, view cost by tag in Cost Explorer
+D80|W12|billing|AWS Support plans, TAM, Concierge, IQ, Marketplace, Partner Network|LAB: Compare Basic/Developer/Business/Enterprise On-Ramp/Enterprise in a table
+D81|W12|billing|Consolidated billing, Organizations pricing, Savings Plans strategy|LAB: Calculate savings for a 1-year Compute Savings Plan scenario
+D82|W12|tech|Capstone 1: auto-scaling web app (ALB + ASG + RDS + S3 + CloudFront)|LAB: Build the full stack, load test, watch scaling, document the architecture
+D83|W12|tech|Capstone 2: serverless backend (API Gateway + Lambda + DynamoDB + Cognito)|LAB: Add auth with Cognito, deploy with CloudFormation/SAM, then tear everything down
+D84|W12|review|Week 12 review: billing & support quiz|LAB: Final cost check; delete all capstone resources
+D85|W13|exam|Mock exam 1 (65 questions, 90 minutes)|LAB: Take the mock under exam conditions; log every wrong answer
+D86|W13|exam|Weak-area review: Cloud Concepts & Security|LAB: Rewrite notes for every missed question
+D87|W13|exam|Mock exam 2 (65 questions)|LAB: Target ≥ 80%
+D88|W13|exam|Weak-area review: Technology & Billing|LAB: Service comparison sheet: 'X vs Y' pairs
+D89|W13|exam|Final mock exam 3 + exam-day strategy|LAB: Book the exam (Pearson VUE), check ID, plan time: ~80s per question
+D90|W13|exam|Exam day: light review & take CLF-C02|LAB: Read your summary sheet once, then pass the exam (700/1000)

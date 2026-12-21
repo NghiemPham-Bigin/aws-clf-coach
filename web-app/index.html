@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Cloud Practitioner 90 ngày</title>
+<meta name="claude:search" content="A bilingual (English / Vietnamese) study app for the AWS Certified Cloud Practitioner CLF-C02 exam, following a 90-day plan. A grid of 90 day cells shows progress by exam domain; opening a day shows its theory, hands-on lab, step-by-step answers, summary, review notes and an interactive quiz with explanations. Also called a study planner, flashcard and quiz reviewer, or course tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#121d47;--bg3:#1a2759;--ink:#eef1fb;--mute:#a9b3d6;--line:#2a3870;--y:#f7e463;--t:#4fc1c6;--b:#3b4fd8;--r:#e8452c;--o:#ff9a3c}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f6fc;--bg2:#ffffff;--bg3:#e6eaf7;--ink:#0b1433;--mute:#4a557d;--line:#cdd4ec;--y:#a88a00;--t:#13858a;--b:#3b4fd8;--r:#c7321b;--o:#c76200}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+header h1{font-size:20px;font-weight:800;flex:1 1 auto}
+header h1 b{color:var(--o)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 16px;min-height:40px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--o);color:#0b1433}
+.hero{padding-block:28px 20px}
+.hero h2{font-size:clamp(30px,5vw,48px);font-weight:800;max-width:20ch}
+.hero p{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin:18px 0 0}
+.stats div{font-size:14px;color:var(--mute)}
+.stats strong{display:block;font:800 30px/1.1 "Red Hat Display",sans-serif;color:var(--ink)}
+.grid{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:5px;margin:22px 0 10px;max-width:860px}
+.grid .wk{font-size:13px;color:var(--mute);align-self:center;padding-right:6px;white-space:nowrap}
+.cell{position:relative;aspect-ratio:2.4;border-radius:6px;border:2px solid transparent;background:var(--c);opacity:.38;font:700 13px "Red Hat Display",sans-serif;color:#0b1433;display:flex;align-items:flex-end;justify-content:flex-start;padding:3px 6px;min-height:34px}
+.cell.ready{opacity:.8}.cell.done{opacity:1}
+.cell.done::after{content:"✓";position:absolute;top:2px;right:6px;font-size:13px}
+.cell.today{border-color:var(--ink)}
+.cell[aria-current=true]{outline:3px solid var(--y);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding-block:20px 60px;border-top:1px solid var(--line)}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}aside{order:2}}
+aside input{width:100%;min-height:44px;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2)}
+aside ol{list-style:none;padding:0;margin:12px 0 0;max-height:70vh;overflow:auto}
+aside li button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;min-height:44px;align-items:center}
+aside li button:hover{background:var(--bg3)}
+aside li button[aria-current=true]{background:var(--bg3);box-shadow:inset 3px 0 0 var(--o)}
+aside li .n{font:800 13px "Red Hat Display",sans-serif;color:var(--c);width:32px;flex:none}
+aside li .s{font-size:14px;line-height:1.35}
+aside li .s.locked{color:var(--mute)}
+article{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,32px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.pill{background:var(--c);color:#0b1433;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px}
+article h2{font-size:clamp(26px,3.6vw,36px);margin:10px 0 14px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 -4px 18px}
+.tabs button{border:0;background:none;padding:0 14px;min-height:44px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--o)}
+.tabs button:disabled{opacity:.4;cursor:default}
+.md h3{font-size:22px;margin:22px 0 8px}.md h4{font-size:18px;margin:18px 0 6px;font-family:"Red Hat Display",sans-serif}
+.md p,.md li{max-width:72ch}
+.md code{background:var(--bg3);padding:1px 5px;border-radius:4px;font-size:.92em}
+.md pre{background:#060b1f;color:#e6ebff;padding:14px;border-radius:10px;font-size:14px;line-height:1.5;position:relative}
+.md pre code{background:none;padding:0}
+.md blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--y);background:var(--bg3);border-radius:0 8px 8px 0}
+.md table{border-collapse:collapse;margin:10px 0;font-size:15px}
+.md th,.md td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.copy{position:absolute;top:6px;right:6px;border:1px solid #3a4a8a;background:#121d47;color:#e6ebff;border-radius:6px;font-size:13px;padding:4px 10px}
+.empty{color:var(--mute);padding:20px 0}
+.empty strong{color:var(--ink)}
+.spoil{border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center}
+.btn{border:0;border-radius:10px;background:var(--o);color:#0b1433;font-weight:700;padding:0 18px;min-height:44px}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.q p{margin:0 0 10px;font-weight:700}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;min-height:44px;cursor:pointer}
+.q label:hover{background:var(--bg3)}
+.q input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--o)}
+.q label.ok{background:color-mix(in srgb,var(--t) 25%,transparent)}
+.q label.bad{background:color-mix(in srgb,var(--r) 25%,transparent)}
+.q .ex{margin-top:10px;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.cell{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1><b>AWS</b> Cloud Practitioner · <span id="hTitle">90 ngày</span></h1>
+  <div class="seg" role="group" aria-label="Language">
+    <button id="lvi" aria-pressed="true">Tiếng Việt</button><button id="len" aria-pressed="false">English</button>
+  </div>
+</div></header>
+
+<section class="wrap hero">
+  <h2 id="heroT">Từ con số 0 đến chứng chỉ CLF-C02 trong 90 ngày</h2>
+  <p id="heroP">Mỗi sáng một bài lý thuyết và bài thực hành, mỗi tối đáp án từng bước và tóm tắt. Bấm vào một ô để xem lại.</p>
+  <div class="stats" id="stats"></div>
+  <div class="grid" id="grid" aria-label="90 days"></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<section class="wrap main">
+  <aside>
+    <input id="search" type="search" placeholder="Tìm bài học…" aria-label="Search">
+    <ol id="list"></ol>
+  </aside>
+  <article id="view" aria-live="polite"></article>
+</section>
+
+<script>
+{
+const START = '2026-12-22'; // Day 1
+const DOM = {
+  concepts:{c:'#4fc1c6',en:'Cloud Concepts (24%)',vi:'Khái niệm Cloud (24%)'},
+  security:{c:'#e8452c',en:'Security & Compliance (30%)',vi:'Bảo mật & Tuân thủ (30%)'},
+  tech:{c:'#ff9a3c',en:'Technology & Services (34%)',vi:'Công nghệ & Dịch vụ (34%)'},
+  billing:{c:'#f7e463',en:'Billing, Pricing & Support (12%)',vi:'Billing, Giá & Hỗ trợ (12%)'},
+  review:{c:'#8f9cf0',en:'Review',vi:'Ôn tập'},
+  exam:{c:'#e8e8f0',en:'Exam prep',vi:'Luyện thi'}
+};
+const T = {
+  vi:{title:'90 ngày',hero:'Từ con số 0 đến chứng chỉ CLF-C02 trong 90 ngày',heroP:'Mỗi sáng một bài lý thuyết và bài thực hành, mỗi tối đáp án từng bước và tóm tắt. Bấm vào một ô để xem lại.',
+    today:'Hôm nay',done:'Đã hoàn thành',ready:'Bài đã có',left:'Ngày đến kỳ thi',day:'Ngày',week:'Tuần',search:'Tìm bài học…',
+    tabs:{theory:'Lý thuyết',lab:'Thực hành',answer:'Đáp án',summary:'Cần nhớ',review:'Ôn tập',quiz:'Quiz'},
+    notYet:'Bài này sẽ được gửi vào buổi sáng ngày',planned:'Bài thực hành dự kiến',answerLater:'Đáp án sẽ có vào buổi tối.',
+    reveal:'Hiện đáp án',spoil:'Hãy tự làm bài thực hành trước khi xem đáp án.',mark:'Đánh dấu hoàn thành',unmark:'Bỏ đánh dấu',
+    check:'Kiểm tra',score:'Đúng',prev:'← Ngày trước',next:'Ngày sau →',loading:'Đang tải bài học…',offline:'Không tải được cơ sở dữ liệu: đang hiển thị lộ trình. Tiến độ chỉ lưu trên trình duyệt này.',
+    copy:'Sao chép',copied:'Đã chép',noQuiz:'Chưa có câu hỏi cho ngày này.',noTab:'Chưa có nội dung.',start:'Bắt đầu'},
+  en:{title:'90 days',hero:'From zero to a CLF-C02 certificate in 90 days',heroP:'Every morning a theory lesson and a hands-on lab; every evening step-by-step answers and a summary. Tap a cell to review it.',
+    today:'Today',done:'Completed',ready:'Lessons ready',left:'Days to exam',day:'Day',week:'Week',search:'Search lessons…',
+    tabs:{theory:'Theory',lab:'Lab',answer:'Answers',summary:'Key points',review:'Review',quiz:'Quiz'},
+    notYet:'This lesson will be sent on the morning of',planned:'Planned lab',answerLater:'Answers arrive in the evening.',
+    reveal:'Show answers',spoil:'Try the lab yourself before you look.',mark:'Mark as done',unmark:'Unmark',
+    check:'Check',score:'Correct',prev:'← Previous day',next:'Next day →',loading:'Loading lessons…',offline:'Could not reach the database: showing the plan only. Progress is kept in this browser only.',
+    copy:'Copy',copied:'Copied',noQuiz:'No questions for this day yet.',noTab:'No content yet.',start:'Start'}
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang = 'vi', syl = [], lessons = {}, prog = {done:{},quiz:{}}, cur = 1, tab = 'theory', revealed = {}, db = null, progRef = null, progVer = 0, dbState = 'loading';
+try { lang = localStorage.getItem('clf-lang') || 'vi'; } catch(e) {}
+try { const p = JSON.parse(localStorage.getItem('clf-prog')||'null'); if (p) prog = p; } catch(e) {}
+
+const parseDay = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const fmt = d => d.toLocaleDateString(lang==='vi'?'vi-VN':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+const dateOf = n => { const d = parseDay(START); d.setDate(d.getDate()+n-1); return d; };
+const todayN = () => { const t = new Date(); t.setHours(0,0,0,0); return Math.round((t - parseDay(START))/864e5)+1; };
+const pick = o => o == null ? '' : typeof o === 'string' ? o : (o[lang] || o.en || o.vi || '');
+
+/* minimal markdown: escaped first, then a few block and inline forms */
+function md(src){
+  const lines = String(src||'').replace(/\r/g,'').split('\n'); let out = '', i = 0;
+  const inl = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  while (i < lines.length){
+    let l = lines[i];
+    if (/^```/.test(l)){ let code=[]; i++; while(i<lines.length && !/^```/.test(lines[i])) code.push(lines[i++]); i++; out += `<pre><button class="copy" type="button">${T[lang].copy}</button><code>${esc(code.join('\n'))}</code></pre>`; continue; }
+    if (/^#{1,4}\s/.test(l)){ const n = Math.min(4, Math.max(3, l.match(/^#+/)[0].length+1)); out += `<h${n}>${inl(l.replace(/^#+\s*/,''))}</h${n}>`; i++; continue; }
+    if (/^>\s?/.test(l)){ let b=[]; while(i<lines.length && /^>\s?/.test(lines[i])) b.push(lines[i++].replace(/^>\s?/,'')); out += `<blockquote>${b.map(inl).join('<br>')}</blockquote>`; continue; }
+    if (/^\|/.test(l)){ let rows=[]; while(i<lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]); rows = rows.filter(r=>!/^\|[\s:|-]+\|?$/.test(r)).map(r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));
+      out += '<div class="scroll"><table>'+rows.map((r,k)=>'<tr>'+r.map(c=>k?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join('')+'</tr>').join('')+'</table></div>'; continue; }
+    if (/^\s*[-*]\s+/.test(l)){ let it=[]; while(i<lines.length && /^\s*[-*]\s+/.test(lines[i])) it.push(lines[i++].replace(/^\s*[-*]\s+/,'')); out += '<ul>'+it.map(x=>`<li>${inl(x)}</li>`).join('')+'</ul>'; continue; }
+    if (/^\s*\d+[.)]\s+/.test(l)){ let it=[]; while(i<lines.length && (/^\s*\d+[.)]\s+/.test(lines[i]) || /^\s{2,}\S/.test(lines[i]))){ const x=lines[i++]; if(/^\s*\d+[.)]\s+/.test(x)) it.push(x.replace(/^\s*\d+[.)]\s+/,'')); else it[it.length-1]+= ' '+x.trim(); } out += '<ol>'+it.map(x=>`<li>${inl(x)}</li>`).join('')+'</ol>'; continue; }
+    if (!l.trim()){ i++; continue; }
+    let p=[]; while(i<lines.length && lines[i].trim() && !/^(```|#{1,4}\s|>|\||\s*[-*]\s+|\s*\d+[.)]\s+)/.test(lines[i])) p.push(lines[i++]);
+    if (!p.length) p.push(lines[i++]);
+    out += `<p>${p.map(inl).join(' ')}</p>`;
+  }
+  return out;
+}
+
+function saveProg(){
+  try { localStorage.setItem('clf-prog', JSON.stringify(prog)); } catch(e) {}
+  if (!progRef) return;
+  progRef.set(prog).catch(()=>{});
+}
+
+function stats(){
+  const t = T[lang], n = todayN(), done = Object.keys(prog.done).filter(k=>prog.done[k]).length, ready = Object.keys(lessons).length;
+  const left = Math.max(0, 90 - Math.max(n,0) + (n<1?0:0));
+  $('stats').innerHTML = [[n<1?`${t.start} ${fmt(parseDay(START))}`:`${t.day} ${Math.min(n,90)}`,t.today],[`${done}/90`,t.done],[ready,t.ready],[n<1?90:left,t.left]]
+    .map(([a,b])=>`<div><strong>${esc(a)}</strong>${esc(b)}</div>`).join('');
+}
+
+function grid(){
+  const n = todayN(); let h = '';
+  for (let w=1; w<=13; w++){
+    h += `<span class="wk">${T[lang].week[0]}${w}</span>`;
+    for (let k=1; k<=7; k++){ const d=(w-1)*7+k; if(d>90){h+='<span></span>';continue;} const s=syl[d-1]; if(!s){h+='<span></span>';continue;}
+      const cls=['cell', lessons[d]?'ready':'', prog.done[d]?'done':'', d===n?'today':''].join(' ');
+      h += `<button class="${cls}" style="--c:${DOM[s.domain].c}" data-d="${d}" aria-current="${d===cur}" title="${esc(T[lang].day+' '+d+': '+pick(s.title))}">${d}</button>`; }
+  }
+  $('grid').innerHTML = h;
+  $('legend').innerHTML = Object.values(DOM).map(o=>`<span style="--c:${o.c}">${esc(o[lang])}</span>`).join('');
+}
+
+function list(){
+  const q = $('search').value.trim().toLowerCase();
+  $('list').innerHTML = syl.filter(s=>{ if(!q) return true; const L=lessons[s.day]; return [s.title.en,s.title.vi,s.lab,L&&pick(L.theory)].join(' ').toLowerCase().includes(q); })
+    .map(s=>`<li><button data-d="${s.day}" aria-current="${s.day===cur}" style="--c:${DOM[s.domain].c}"><span class="n">${prog.done[s.day]?'✓':'D'+s.day}</span><span class="s ${lessons[s.day]?'':'locked'}">${esc(pick(s.title))}</span></button></li>`).join('');
+}
+
+const TABS = ['theory','lab','answer','summary','review','quiz'];
+function view(){
+  const t = T[lang], s = syl[cur-1]; if (!s) return; const L = lessons[cur], dm = DOM[s.domain];
+  let body = '';
+  const has = k => L && (k==='quiz' ? (L.quiz||[]).length : pick(L[k]));
+  if (!L){
+    body = dbState==='loading' ? `<p class="empty">${t.loading}</p>` :
+      `<div class="empty"><p>${t.notYet} <strong>${esc(fmt(dateOf(cur)))}</strong>.</p><p>${t.planned}: <strong>${esc(s.lab)}</strong></p></div>`;
+  } else {
+    if (!has(tab)) tab = TABS.find(has) || 'theory';
+    const tabs = `<div class="tabs" role="tablist">${TABS.map(k=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}" ${has(k)?'':'disabled'}>${t.tabs[k]}</button>`).join('')}</div>`;
+    let inner;
+    if (tab==='answer' && !revealed[cur] && !prog.done[cur]) inner = `<div class="spoil"><p>${t.spoil}</p><button class="btn" id="reveal">${t.reveal}</button></div>`;
+    else if (tab==='quiz') inner = quiz(L);
+    else inner = `<div class="md">${has(tab)?md(pick(L[tab])):`<p class="empty">${tab==='answer'?t.answerLater:t.noTab}</p>`}</div>`;
+    body = tabs + inner;
+  }
+  $('view').innerHTML = `<div class="meta"><span class="pill" style="--c:${dm.c}">${esc(dm[lang])}</span><span>${t.day} ${cur} · ${t.week} ${s.week} · ${esc(fmt(dateOf(cur)))}</span></div>
+    <h2>${esc(pick(L?.title) || pick(s.title))}</h2>${body}
+    <div class="foot"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="prev" ${cur<=1?'disabled':''}>${t.prev}</button><button class="btn ghost" id="next" ${cur>=90?'disabled':''}>${t.next}</button></div>
+    ${L?`<button class="btn" id="mark">${prog.done[cur]?t.unmark:t.mark}</button>`:''}</div>
+    ${dbState==='off'?`<p class="note">${t.offline}</p>`:''}`;
+}
+
+function quiz(L){
+  const t = T[lang], qs = L.quiz||[]; if(!qs.length) return `<p class="empty">${t.noQuiz}</p>`;
+  const st = (prog.quiz[cur]||{}).ans || {};
+  return `<form id="quiz">${qs.map((q,i)=>{ const opts = pick(q.options)||[]; const multi=(q.correct||[]).length>1; const a=st[i]; const checked=a!=null;
+    return `<div class="q"><p>${i+1}. ${esc(pick(q.q))}${multi?' <span class="note">('+(lang==='vi'?'chọn '+q.correct.length:'choose '+q.correct.length)+')</span>':''}</p>
+      ${opts.map((o,j)=>{ const sel = checked && a.includes(j); const ok = (q.correct||[]).includes(j); const cls = checked ? (ok?'ok':sel?'bad':'') : '';
+        return `<label class="${cls}"><input type="${multi?'checkbox':'radio'}" name="q${i}" value="${j}" ${sel?'checked':''} ${checked?'disabled':''}><span>${esc(o)}</span></label>`; }).join('')}
+      ${checked?`<div class="ex">${md(pick(q.explain))}</div>`:''}</div>`; }).join('')}
+    ${Object.keys(st).length<qs.length?`<button class="btn" type="submit">${t.check}</button>`:`<p><strong>${t.score}: ${(prog.quiz[cur]||{}).right||0}/${qs.length}</strong> <button class="btn ghost" type="button" id="retry">↺</button></p>`}</form>`;
+}
+
+function render(){ document.documentElement.lang = lang; const t=T[lang];
+  $('lvi').setAttribute('aria-pressed', lang==='vi'); $('len').setAttribute('aria-pressed', lang==='en');
+  $('hTitle').textContent=t.title; $('heroT').textContent=t.hero; $('heroP').textContent=t.heroP; $('search').placeholder=t.search;
+  stats(); grid(); list(); view(); }
+
+function go(d){ cur = Math.min(90, Math.max(1, d)); tab='theory'; if (location.hash !== '#day-'+cur) history.replaceState(null,'','#day-'+cur); render(); }
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  if (b.dataset.d){ go(+b.dataset.d); if (b.closest('.grid')) $('view').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  if (b.dataset.tab){ tab = b.dataset.tab; view(); return; }
+  if (b.id==='lvi'||b.id==='len'){ lang = b.id==='lvi'?'vi':'en'; try{localStorage.setItem('clf-lang',lang)}catch(e){} render(); return; }
+  if (b.id==='prev') return go(cur-1);
+  if (b.id==='next') return go(cur+1);
+  if (b.id==='reveal'){ revealed[cur]=1; view(); return; }
+  if (b.id==='mark'){ prog.done[cur] = !prog.done[cur]; if(!prog.done[cur]) delete prog.done[cur]; saveProg(); render(); return; }
+  if (b.id==='retry'){ delete prog.quiz[cur]; saveProg(); view(); return; }
+  if (b.classList.contains('copy')){ const code=b.nextElementSibling.textContent; navigator.clipboard?.writeText(code).then(()=>{b.textContent=T[lang].copied;setTimeout(()=>b.textContent=T[lang].copy,1500)}).catch(()=>{}); }
+});
+document.addEventListener('submit', e=>{
+  if (e.target.id!=='quiz') return; e.preventDefault();
+  const qs = lessons[cur].quiz, ans={}; let right=0;
+  qs.forEach((q,i)=>{ const v=[...e.target.querySelectorAll(`[name=q${i}]:checked`)].map(x=>+x.value); ans[i]=v;
+    const c=(q.correct||[]).slice().sort().join(); if (v.slice().sort().join()===c) right++; });
+  prog.quiz[cur] = {ans, right, at: Date.now()}; saveProg(); view();
+});
+$('search').addEventListener('input', list);
+addEventListener('hashchange', ()=>{ const m=location.hash.match(/^#day-(\d+)$/); if(m && +m[1]!==cur) go(+m[1]); });
+addEventListener('keydown', e=>{ if(e.target.closest('input,textarea')) return; if(e.key==='ArrowLeft') go(cur-1); if(e.key==='ArrowRight') go(cur+1); });
+addEventListener('claude:export', e=>e.detail.setRows('#list', syl.map(s=>{ const L=lessons[s.day]; return {Day:s.day, Week:s.week, Domain:DOM[s.domain].en, Title:pick(s.title), Lab:s.lab, Ready:L?'yes':'no', Done:prog.done[s.day]?'yes':'no'}; })));
+
+async function connect(){
+  const timer = setTimeout(()=>{ if(dbState==='loading'){ dbState='off'; view(); } }, 10000);
+  try {
+    if (!window.claude?.use){ throw 0; }
+    db = await claude.use('db'); if(!db) throw 0;
+    db.collection('lessons').onSnapshot(snap=>{
+      clearTimeout(timer); const next={}; snap.docs.forEach(d=>{ const x=d.data(); if(x && x.day) next[x.day]=x; }); lessons=next; dbState='on'; render();
+    }, ()=>{ clearTimeout(timer); dbState='off'; render(); });
+    const user = await claude.use('user'); const id = user && await user.id();
+    if (id){ progRef = db.doc('data/users/'+id+'/progress');
+      const s = await progRef.get();
+      if (s.exists){ const x=s.data(); prog = {done:{...(x.done||{}),...prog.done}, quiz:{...(x.quiz||{}),...prog.quiz}}; render(); }
+      else if (!s.metadata?.fromCache && (Object.keys(prog.done).length||Object.keys(prog.quiz).length)) saveProg();
+    }
+  } catch(e){ clearTimeout(timer); dbState='off'; render(); }
+}
+
+fetch('syllabus.json').then(r=>r.json()).then(s=>{
+  syl = s; const m = location.hash.match(/^#day-(\d+)$/); const n = todayN();
+  cur = m ? Math.min(90,Math.max(1,+m[1])) : Math.min(90, Math.max(1, n));
+  render(); connect();
+}).catch(()=>{ $('view').textContent = 'syllabus.json failed to load'; });
+}
+</script>
+</body>
+</html>

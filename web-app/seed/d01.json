@@ -1,0 +1,167 @@
+{
+ "answer": {
+  "en": "### Step-by-step solution\n1. **Sign up:** aws.amazon.com → *Create an AWS Account* → email + account name → verify email → set root password → contact info → card (a ~1 USD verification hold) → SMS verification → choose **Basic support - Free**.\n2. **Root MFA:** top-right account menu → *Security credentials* → *Multi-factor authentication* → *Assign MFA device* → name it `root-mfa` → *Authenticator app* → scan the QR code → enter two consecutive codes → *Add MFA*.\n3. **Billing preferences:** search *Billing and Cost Management* → *Billing preferences* → *Alert preferences* → *Edit* → tick both boxes → enter your email → *Update*.\n4. **Zero-spend budget:** *Budgets* → *Create budget* → *Use a template* → **Zero spend budget** → email → *Create budget*. You get an email as soon as spend exceeds 0.01 USD.\n5. **Billing alarm:** switch Region to **US East (N. Virginia)** → *CloudWatch* → *Alarms* → *Create alarm* → *Select metric* → *Billing* → *Total Estimated Charge* → *USD* → condition *Greater than 5* → create a new **SNS topic** `billing-alerts` with your email → name `billing-over-5usd` → *Create alarm* → **confirm the SNS email** (otherwise you never get alerts).\n6. **Account ID:** account menu top right → copy the 12-digit ID.\n\n### Answers to the questions\n- Billing metric data is stored only in **us-east-1**, because billing is global, so the alarm must live there.\n- **Measured service**: usage is metered, so AWS can tell you exactly what you are spending.\n\n### Common mistakes\n- Forgetting to confirm the SNS subscription email.\n- Creating the alarm in another Region and not seeing the *Billing* metric.\n- Using root for daily work: from Day 5 you will use an IAM user instead.",
+  "vi": "### Lời giải từng bước\n1. **Đăng ký:** aws.amazon.com → *Create an AWS Account* → email + tên tài khoản → xác minh email → đặt mật khẩu root → thông tin liên hệ → thẻ (tạm giữ ~1 USD để xác minh) → xác minh SMS → chọn **Basic support - Free**.\n2. **MFA cho root:** menu tài khoản góc phải → *Security credentials* → *Multi-factor authentication* → *Assign MFA device* → đặt tên `root-mfa` → *Authenticator app* → quét mã QR → nhập 2 mã liên tiếp → *Add MFA*.\n3. **Billing preferences:** tìm *Billing and Cost Management* → *Billing preferences* → *Alert preferences* → *Edit* → tích cả 2 ô → nhập email → *Update*.\n4. **Zero-spend budget:** *Budgets* → *Create budget* → *Use a template* → **Zero spend budget** → email → *Create budget*. Bạn sẽ nhận email ngay khi chi phí vượt 0,01 USD.\n5. **Billing alarm:** đổi Region sang **US East (N. Virginia)** → *CloudWatch* → *Alarms* → *Create alarm* → *Select metric* → *Billing* → *Total Estimated Charge* → *USD* → điều kiện *Greater than 5* → tạo **SNS topic** mới `billing-alerts` với email của bạn → đặt tên `billing-over-5usd` → *Create alarm* → **xác nhận email SNS** (nếu không sẽ không nhận được cảnh báo).\n6. **Account ID:** menu tài khoản góc phải → sao chép ID 12 chữ số.\n\n### Đáp án câu hỏi\n- Dữ liệu metric billing chỉ được lưu ở **us-east-1** vì billing là dịch vụ toàn cầu, nên alarm phải tạo ở đó.\n- **Measured service**: việc sử dụng được đo đếm, nên AWS báo chính xác bạn đang chi bao nhiêu.\n\n### Lỗi hay gặp\n- Quên xác nhận email đăng ký SNS.\n- Tạo alarm ở Region khác nên không thấy metric *Billing*.\n- Dùng root cho công việc hằng ngày: từ Ngày 5 bạn sẽ dùng IAM user."
+ },
+ "day": 1,
+ "domain": "concepts",
+ "lab": {
+  "en": "### Lab 1: Create a safe AWS account (≈45 min)\n**Goal:** an AWS account where the root user is protected and you get an email before you spend money.\n\n1. Create an AWS account at aws.amazon.com (needs an email, phone and a card; choose the **Basic (free) support plan**).\n2. Sign in as the **root user** and turn on **MFA** for it (an authenticator app).\n3. In **Billing and Cost Management → Billing preferences**, turn on *Receive Free Tier usage alerts* and *Receive CloudWatch billing alerts*.\n4. Create a **zero-spend budget** in AWS Budgets.\n5. Create a **CloudWatch billing alarm** at 5 USD (Region must be **us-east-1**).\n6. Note your **Account ID** (12 digits).\n\n**Questions to answer before tonight:**\n- Why must billing alarms be created in us-east-1?\n- Which characteristic of cloud computing does a budget alert relate to?",
+  "vi": "### Lab 1: Tạo tài khoản AWS an toàn (≈45 phút)\n**Mục tiêu:** một tài khoản AWS có root user được bảo vệ và bạn nhận email trước khi bị tính tiền.\n\n1. Tạo tài khoản AWS tại aws.amazon.com (cần email, số điện thoại và thẻ; chọn **gói hỗ trợ Basic (miễn phí)**).\n2. Đăng nhập bằng **root user** và bật **MFA** (dùng ứng dụng authenticator).\n3. Trong **Billing and Cost Management → Billing preferences**, bật *Receive Free Tier usage alerts* và *Receive CloudWatch billing alerts*.\n4. Tạo một **zero-spend budget** trong AWS Budgets.\n5. Tạo **CloudWatch billing alarm** ngưỡng 5 USD (Region phải là **us-east-1**).\n6. Ghi lại **Account ID** (12 chữ số).\n\n**Câu hỏi cần trả lời trước buổi tối:**\n- Vì sao billing alarm phải tạo ở us-east-1?\n- Budget alert liên quan đến đặc điểm nào của cloud computing?"
+ },
+ "quiz": [
+  {
+   "correct": [
+    1
+   ],
+   "explain": {
+    "en": "AWS charges **pay-as-you-go**, with no long-term commitment required. Reserved/Savings Plans are optional discounts, not the base model.",
+    "vi": "AWS tính **pay-as-you-go**, không bắt buộc cam kết dài hạn. Reserved/Savings Plans là giảm giá tùy chọn, không phải mô hình cơ bản."
+   },
+   "options": {
+    "en": [
+     "Pay upfront for 3 years of hardware",
+     "Pay-as-you-go for the resources you use",
+     "A fixed monthly fee regardless of usage",
+     "Free for all workloads"
+    ],
+    "vi": [
+     "Trả trước phần cứng cho 3 năm",
+     "Trả theo mức tài nguyên bạn sử dụng",
+     "Phí cố định hằng tháng bất kể sử dụng",
+     "Miễn phí cho mọi workload"
+    ]
+   },
+   "q": {
+    "en": "Which pricing model best describes AWS?",
+    "vi": "Mô hình giá nào mô tả đúng nhất AWS?"
+   }
+  },
+  {
+   "correct": [
+    0
+   ],
+   "explain": {
+    "en": "Buying hardware upfront is **capital expense**; paying per use is **variable/operational expense**. This is one of the six advantages of cloud computing.",
+    "vi": "Mua phần cứng trước là **chi phí vốn (CapEx)**; trả theo dùng là **chi phí biến đổi (OpEx)**. Đây là một trong 6 lợi ích của cloud."
+   },
+   "options": {
+    "en": [
+     "Trade fixed expense (CapEx) for variable expense (OpEx)",
+     "Go global in minutes",
+     "Increase speed and agility",
+     "Stop spending money on physical security"
+    ],
+    "vi": [
+     "Đổi chi phí cố định (CapEx) thành chi phí biến đổi (OpEx)",
+     "Toàn cầu hóa trong vài phút",
+     "Tăng tốc độ và sự linh hoạt",
+     "Ngừng chi tiền cho bảo mật vật lý"
+    ]
+   },
+   "q": {
+    "en": "A company wants to stop buying servers in advance and pay only for what it uses. Which benefit is this?",
+    "vi": "Công ty muốn ngừng mua server trước và chỉ trả cho phần dùng. Đây là lợi ích nào?"
+   }
+  },
+  {
+   "correct": [
+    0,
+    2
+   ],
+   "explain": {
+    "en": "Protect root with **MFA** and control cost with **budgets/alarms**. Never create root access keys and never share root credentials.",
+    "vi": "Bảo vệ root bằng **MFA** và kiểm soát chi phí bằng **budget/alarm**. Không bao giờ tạo access key cho root và không chia sẻ thông tin root."
+   },
+   "options": {
+    "en": [
+     "Enable MFA on the root user",
+     "Create access keys for the root user",
+     "Set up a budget or billing alarm",
+     "Share the root password with the team"
+    ],
+    "vi": [
+     "Bật MFA cho root user",
+     "Tạo access key cho root user",
+     "Thiết lập budget hoặc billing alarm",
+     "Chia sẻ mật khẩu root cho team"
+    ]
+   },
+   "q": {
+    "en": "Which TWO actions should be done first on a new AWS account? (Choose 2)",
+    "vi": "HAI việc nào nên làm đầu tiên với tài khoản AWS mới? (Chọn 2)"
+   }
+  },
+  {
+   "correct": [
+    1
+   ],
+   "explain": {
+    "en": "Billing metrics are published only in **us-east-1**.",
+    "vi": "Metric billing chỉ được publish ở **us-east-1**."
+   },
+   "options": {
+    "en": [
+     "The Region closest to you",
+     "us-east-1 (N. Virginia)",
+     "eu-west-1 (Ireland)",
+     "Any Region"
+    ],
+    "vi": [
+     "Region gần bạn nhất",
+     "us-east-1 (N. Virginia)",
+     "eu-west-1 (Ireland)",
+     "Region bất kỳ"
+    ]
+   },
+   "q": {
+    "en": "In which Region must a CloudWatch billing alarm be created?",
+    "vi": "CloudWatch billing alarm phải được tạo ở Region nào?"
+   }
+  },
+  {
+   "correct": [
+    2
+   ],
+   "explain": {
+    "en": "Cloud Practitioner needs **700**; Associate-level exams need 720.",
+    "vi": "Cloud Practitioner cần **700**; các kỳ thi Associate cần 720."
+   },
+   "options": {
+    "en": [
+     "500 / 1000",
+     "650 / 1000",
+     "700 / 1000",
+     "720 / 1000"
+    ],
+    "vi": [
+     "500 / 1000",
+     "650 / 1000",
+     "700 / 1000",
+     "720 / 1000"
+    ]
+   },
+   "q": {
+    "en": "What is the passing score of the CLF-C02 exam?",
+    "vi": "Điểm đạt của kỳ thi CLF-C02 là bao nhiêu?"
+   }
+  }
+ ],
+ "review": {
+  "en": "Day 1 has no earlier lessons to review. From Day 2 onward this tab repeats key points from earlier days (1, 3, 7, 14 and 30 days back).",
+  "vi": "Ngày 1 chưa có bài cũ để ôn. Từ Ngày 2, tab này nhắc lại điểm chính của các bài trước (1, 3, 7, 14 và 30 ngày trước)."
+ },
+ "summary": {
+  "en": "- Cloud = on-demand IT resources over the internet, **pay-as-you-go**.\n- 5 characteristics: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.\n- Cloud turns **CapEx into OpEx**.\n- CLF-C02: 65 questions, 90 min, pass 700/1000; Security 30% and Technology 34% are the biggest domains.\n- Always: **MFA on root**, budget + billing alarm (us-east-1), confirm the SNS email.",
+  "vi": "- Cloud = tài nguyên IT theo nhu cầu qua internet, **pay-as-you-go**.\n- 5 đặc điểm: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.\n- Cloud chuyển **CapEx thành OpEx**.\n- CLF-C02: 65 câu, 90 phút, đạt 700/1000; Security 30% và Technology 34% là 2 domain lớn nhất.\n- Luôn: **MFA cho root**, budget + billing alarm (us-east-1), xác nhận email SNS."
+ },
+ "theory": {
+  "en": "### 1. Cloud computing in one sentence\nCloud computing is the **on-demand delivery of IT resources over the internet with pay-as-you-go pricing**. Instead of buying servers, you rent compute, storage and databases from AWS by the second, hour or GB.\n\n### 2. The 5 essential characteristics (NIST)\n- **On-demand self-service**: create a server yourself in minutes, no ticket to IT.\n- **Broad network access**: reachable over the internet from any device.\n- **Resource pooling**: many customers share AWS hardware (multi-tenancy), securely isolated.\n- **Rapid elasticity**: scale up and down automatically with demand.\n- **Measured service**: you pay only for what you use.\n\n### 3. Traditional data centre vs cloud\n| | On-premises | AWS Cloud |\n|---|---|---|\n| Cost | Big upfront purchase (CapEx) | Pay as you go (OpEx) |\n| Capacity | Guess months ahead | Scale in minutes |\n| Maintenance | You run power, cooling, hardware | AWS does it |\n| Global reach | Build new data centres | Deploy to a Region in minutes |\n\n### 4. CLF-C02 exam at a glance\n- 65 questions (50 scored + 15 unscored), **90 minutes**, multiple choice / multiple response.\n- Passing score **700 / 1000**; fee about 100 USD; online or at a Pearson VUE centre.\n- Domains: **Cloud Concepts 24%**, **Security & Compliance 30%**, **Cloud Technology & Services 34%**, **Billing, Pricing & Support 12%**.\n- No penalty for guessing: never leave a question blank.\n\n### 5. How these 90 days work\nMorning: theory + lab. Evening: step-by-step answers + key points. Every 7th day is a review. Reference video course: [freeCodeCamp CLF-C02](https://www.youtube.com/watch?v=NhDYbskXRgc), watch the introduction and the cloud concepts section today.\n\n> Cost safety: everything in this course stays within the **AWS Free Tier** if you clean up. Today you set alarms so a mistake can never surprise you.",
+  "vi": "### 1. Cloud computing trong một câu\nĐiện toán đám mây là **cung cấp tài nguyên IT theo nhu cầu qua internet, trả tiền theo mức sử dụng (pay-as-you-go)**. Thay vì mua server, bạn thuê compute, storage, database của AWS theo giây, giờ hoặc GB.\n\n### 2. 5 đặc điểm cốt lõi (NIST)\n- **On-demand self-service**: tự tạo server trong vài phút, không cần chờ IT duyệt.\n- **Broad network access**: truy cập qua internet từ mọi thiết bị.\n- **Resource pooling**: nhiều khách hàng dùng chung phần cứng AWS (multi-tenancy) nhưng được cô lập an toàn.\n- **Rapid elasticity**: tự động tăng/giảm theo tải.\n- **Measured service**: dùng bao nhiêu trả bấy nhiêu.\n\n### 3. Data centre truyền thống vs cloud\n| | On-premises | AWS Cloud |\n|---|---|---|\n| Chi phí | Mua trước một khoản lớn (CapEx) | Trả theo dùng (OpEx) |\n| Năng lực | Phải đoán trước nhiều tháng | Scale trong vài phút |\n| Vận hành | Tự lo điện, làm mát, phần cứng | AWS lo |\n| Toàn cầu | Phải xây data centre mới | Deploy sang Region khác trong vài phút |\n\n### 4. Kỳ thi CLF-C02\n- 65 câu (50 câu tính điểm + 15 câu thử nghiệm), **90 phút**, chọn 1 hoặc chọn nhiều đáp án.\n- Điểm đạt **700 / 1000**; lệ phí khoảng 100 USD; thi online hoặc tại trung tâm Pearson VUE.\n- Các domain: **Cloud Concepts 24%**, **Security & Compliance 30%**, **Cloud Technology & Services 34%**, **Billing, Pricing & Support 12%**.\n- Sai không bị trừ điểm: đừng bỏ trống câu nào.\n\n### 5. Cách học 90 ngày\nBuổi sáng: lý thuyết + bài thực hành. Buổi tối: đáp án từng bước + điều cần nhớ. Cứ mỗi 7 ngày có 1 ngày ôn tập. Video tham khảo: [freeCodeCamp CLF-C02](https://www.youtube.com/watch?v=NhDYbskXRgc), hôm nay xem phần giới thiệu và phần cloud concepts.\n\n> An toàn chi phí: toàn bộ khóa học nằm trong **AWS Free Tier** nếu bạn dọn dẹp tài nguyên. Hôm nay bạn đặt cảnh báo để không bao giờ bị bất ngờ về hóa đơn."
+ },
+ "title": {
+  "en": "What is cloud computing? CLF-C02 exam overview",
+  "vi": "Điện toán đám mây là gì? Tổng quan kỳ thi CLF-C02"
+ },
+ "week": 1
+}
