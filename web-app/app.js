@@ -1,23 +1,44 @@
-/* CLF Coach: Vue 3 app with two pages, Dashboard (#dashboard) and Study (#day-N). */
+/* AWS Coach: Vue 3 app, two courses (CLF-C02 then SAA-C03), each with a Dashboard and a Study page.
+   Routes: CLF #dashboard #plan #day-N; SAA #saa #saa-plan #saa-day-N. */
 {
 const { createApp, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount, ref } = Vue;
 
-const START = '2026-12-22'; // Day 1
 const DOM = {
   concepts:{c:'#3d8fc4',en:'Cloud Concepts',vi:'Khái niệm Cloud',w:24},
   security:{c:'#c2502a',en:'Security & Compliance',vi:'Bảo mật & Tuân thủ',w:30},
   tech:{c:'#2f8f3a',en:'Technology & Services',vi:'Công nghệ & Dịch vụ',w:34},
   billing:{c:'#c98a00',en:'Billing, Pricing & Support',vi:'Billing, Giá & Hỗ trợ',w:12},
+  secure:{c:'#c2502a',en:'Secure Architectures',vi:'Kiến trúc bảo mật',w:30},
+  resilient:{c:'#3d8fc4',en:'Resilient Architectures',vi:'Kiến trúc resilient',w:26},
+  performance:{c:'#2f8f3a',en:'High-Performing Architectures',vi:'Kiến trúc hiệu năng cao',w:24},
+  cost:{c:'#c98a00',en:'Cost-Optimized Architectures',vi:'Kiến trúc tối ưu chi phí',w:20},
   review:{c:'#7a8f84',en:'Review',vi:'Ôn tập'},
   exam:{c:'#1b4332',en:'Exam prep',vi:'Luyện thi'}
+};
+/* courses run back to back: SAA Day 1 is the day after CLF Day 90 */
+const COURSES = {
+  clf:{start:'2026-12-22', syl:'syllabus.json', code:'CLF-C02', short:'CLF', domains:['concepts','security','tech','billing'], hash:'',
+    name:{en:'Cloud Practitioner',vi:'Cloud Practitioner'},
+    txt:{vi:{badge:'AWS Certified Cloud Practitioner · CLF-C02',title:'Chinh phục <em>AWS Cloud</em> trong 90 ngày',
+      lead:'Mỗi sáng một bài lý thuyết và bài thực hành, mỗi tối đáp án từng bước và những điều cần nhớ. Từ con số 0 đến tự tay dựng EC2, Auto Scaling, Lambda, và vượt qua kỳ thi.',
+      checks:['Có bài thực hành mỗi ngày','Song ngữ Việt / Anh','3 bài thi thử 65 câu']},
+     en:{badge:'AWS Certified Cloud Practitioner · CLF-C02',title:'Master <em>AWS Cloud</em> in 90 days',
+      lead:'Every morning a theory lesson and a hands-on lab; every evening step-by-step answers and what to remember. From zero to building EC2, Auto Scaling and Lambda yourself, and passing the exam.',
+      checks:['A hands-on lab every day','Vietnamese / English','3 full 65-question mocks']}}},
+  saa:{start:'2027-03-22', syl:'syllabus-saa.json', code:'SAA-C03', short:'SAA', domains:['secure','resilient','performance','cost'], hash:'saa-',
+    name:{en:'Solutions Architect Associate',vi:'Solutions Architect Associate'},
+    txt:{vi:{badge:'AWS Certified Solutions Architect – Associate · SAA-C03',title:'Thiết kế kiến trúc <em>AWS</em> trong 90 ngày',
+      lead:'Khoá tiếp theo sau CLF-C02. Mỗi ngày một chủ đề kiến trúc: bảo mật, resilient, hiệu năng, chi phí, kèm bài lab và câu hỏi tình huống như đề thật. Kết thúc bằng 4 đề thi thử 65 câu và kỳ thi SAA-C03 (đạt 720/1000).',
+      checks:['Học sau khi xong CLF-C02','Lab dựng kiến trúc thật','4 bài thi thử 65 câu']},
+     en:{badge:'AWS Certified Solutions Architect – Associate · SAA-C03',title:'Design <em>AWS</em> architectures in 90 days',
+      lead:'The next course after CLF-C02. One architecture topic a day across security, resilience, performance and cost, with a lab and exam-style scenario questions. It ends with four 65-question mocks and the SAA-C03 exam (pass 720/1000).',
+      checks:['Starts after CLF-C02','Labs that build real architectures','4 full 65-question mocks']}}}
 };
 const TABS = ['theory','lab','answer','summary','review','quiz'];
 const TAB_IC = {theory:'book',lab:'flask',answer:'key',summary:'bookmark',review:'repeat',quiz:'help'};
 const T = {
   vi:{dash:'Tổng quan',study:'Học',today:'Học bài hôm nay',plan:'Xem lộ trình',
-    badge:'AWS Certified Cloud Practitioner · CLF-C02',title:'Chinh phục <em>AWS Cloud</em> trong 90 ngày',
-    lead:'Mỗi sáng một bài lý thuyết và bài thực hành, mỗi tối đáp án từng bước và những điều cần nhớ. Từ con số 0 đến tự tay dựng EC2, Auto Scaling, Lambda, và vượt qua kỳ thi.',
-    checks:['Trong AWS Free Tier','Song ngữ Việt / Anh','3 bài thi thử 65 câu'],
+    courses:'Khoá học',startsOnL:'Bắt đầu',preview:'Xem trước Ngày 1',
     pTitle:'Tiến độ của bạn',live:n=>n<1?'Chưa bắt đầu':`Ngày ${Math.min(n,90)}/90`,doneL:'/ 90 ngày xong',
     sub:r=>`${r} bài đã sẵn sàng để học`,quiz:'Quiz đúng',left:'Ngày đến kỳ thi',
     nextK:'Bài tiếp theo',nextGo:'Vào học',nextLab:'Thực hành',startsOn:'Bắt đầu',
@@ -32,9 +53,7 @@ const T = {
     copy:'Sao chép',copied:'Đã chép',noQuiz:'Chưa có câu hỏi cho ngày này.',noTab:'Chưa có nội dung.',choose:n=>`chọn ${n}`,
     toDark:'Chuyển sang giao diện tối',toLight:'Chuyển sang giao diện sáng',foot:'Video tham khảo:'},
   en:{dash:'Dashboard',study:'Study',today:"Start today's lesson",plan:'View the plan',
-    badge:'AWS Certified Cloud Practitioner · CLF-C02',title:'Master <em>AWS Cloud</em> in 90 days',
-    lead:'Every morning a theory lesson and a hands-on lab; every evening step-by-step answers and what to remember. From zero to building EC2, Auto Scaling and Lambda yourself, and passing the exam.',
-    checks:['Stays in the AWS Free Tier','Vietnamese / English','3 full 65-question mocks'],
+    courses:'Courses',startsOnL:'Starts',preview:'Preview Day 1',
     pTitle:'Your progress',live:n=>n<1?'Not started':`Day ${Math.min(n,90)}/90`,doneL:'/ 90 days done',
     sub:r=>`${r} lessons ready to study`,quiz:'Quiz accuracy',left:'Days to exam',
     nextK:'Up next',nextGo:'Start studying',nextLab:'Lab',startsOn:'Starts',
@@ -53,8 +72,9 @@ const T = {
 /* ---------- helpers ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const parseDay = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
-const dateOf = n => { const d = parseDay(START); d.setDate(d.getDate()+n-1); return d; };
-const todayN = () => { const t = new Date(); t.setHours(0,0,0,0); return Math.round((t - parseDay(START))/864e5)+1; };
+const startOf = c => COURSES[c || store.course].start;
+const dateOf = (n, c) => { const d = parseDay(startOf(c)); d.setDate(d.getDate()+n-1); return d; };
+const todayN = c => { const t = new Date(); t.setHours(0,0,0,0); return Math.round((t - parseDay(startOf(c)))/864e5)+1; };
 const clampDay = n => Math.min(90, Math.max(1, n));
 
 /* minimal markdown: escaped first, then a few block and inline forms */
@@ -80,36 +100,50 @@ function md(src, copyLabel){
 }
 
 /* ---------- store ---------- */
+/* syl, lessons and prog always mean the current course */
 const store = reactive({
-  lang: 'vi', theme: window.__clfTheme === 'dark' ? 'dark' : 'light',
-  syl: [], lessons: {}, prog: {done:{}, quiz:{}}, dbState: 'loading',
-  page: 'dashboard', day: 1, tab: 'theory', revealed: {}, drawer: false, query: ''
+  lang: 'vi', theme: window.__clfTheme === 'dark' ? 'dark' : 'light', course: 'clf',
+  all: {clf:{syl:[], lessons:{}}, saa:{syl:[], lessons:{}}},
+  progAll: {clf:{done:{}, quiz:{}}, saa:{done:{}, quiz:{}}}, dbState: 'loading',
+  page: 'dashboard', day: 1, tab: 'theory', revealed: {}, drawer: false, query: '',
+  get syl(){ return this.all[this.course].syl; },
+  get lessons(){ return this.all[this.course].lessons; },
+  get prog(){ return this.progAll[this.course]; }
 });
 try { store.lang = localStorage.getItem('clf-lang') || 'vi'; } catch(e) {}
-try { const p = JSON.parse(localStorage.getItem('clf-prog')||'null'); if (p) store.prog = {done:p.done||{}, quiz:p.quiz||{}}; } catch(e) {}
+for (const [c, key] of [['clf','clf-prog'],['saa','saa-prog']]){
+  try { const p = JSON.parse(localStorage.getItem(key)||'null'); if (p) store.progAll[c] = {done:p.done||{}, quiz:p.quiz||{}}; } catch(e) {}
+}
 let progRef = null;
 
-const t = () => T[store.lang];
+const t = () => ({...T[store.lang], ...COURSES[store.course].txt[store.lang]});
+const C = () => COURSES[store.course];
+const H = c => COURSES[c || store.course].hash;
+const dashHref = c => (c || store.course) === 'saa' ? '#saa' : '#dashboard';
 const pick = o => o == null ? '' : typeof o === 'string' ? o : (o[store.lang] || o.en || o.vi || '');
 const fmt = d => d.toLocaleDateString(store.lang==='vi'?'vi-VN':'en-GB',{weekday:'short',day:'numeric',month:'short'});
 
 function saveProg(){
-  try { localStorage.setItem('clf-prog', JSON.stringify(store.prog)); } catch(e) {}
-  if (progRef) progRef.set(JSON.parse(JSON.stringify(store.prog))).catch(()=>{});
+  try { localStorage.setItem('clf-prog', JSON.stringify(store.progAll.clf)); localStorage.setItem('saa-prog', JSON.stringify(store.progAll.saa)); } catch(e) {}
+  /* stored shape: CLF progress at the top level (as before), SAA under "saa" */
+  if (progRef) progRef.set(JSON.parse(JSON.stringify({...store.progAll.clf, saa: store.progAll.saa}))).catch(()=>{});
 }
 
 /* theme: the learner's choice wins over the theme the claude.ai viewer sets */
 const keepTheme = () => { if (document.documentElement.dataset.theme !== store.theme) document.documentElement.dataset.theme = store.theme; };
 new MutationObserver(keepTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
-/* routing: plain hashes only (#dashboard, #plan, #day-N) */
+/* routing: plain hashes only. CLF: #dashboard #plan #day-N. SAA: #saa #saa-plan #saa-day-N */
 function readHash(){
-  const h = location.hash, m = h.match(/^#day-(\d+)$/);
-  if (m){ const d = clampDay(+m[1]); if (store.page !== 'study' || store.day !== d){ store.page = 'study'; store.day = d; store.tab = 'theory'; } store.drawer = false; nextTick(()=>scrollTo(0,0)); return; }
+  const h = location.hash, m = h.match(/^#(saa-)?day-(\d+)$/);
+  if (m){ const c = m[1] ? 'saa' : 'clf', d = clampDay(+m[2]);
+    if (store.page !== 'study' || store.day !== d || store.course !== c){ store.course = c; store.page = 'study'; store.day = d; store.tab = 'theory'; store.query = ''; }
+    store.drawer = false; nextTick(()=>scrollTo(0,0)); return; }
+  store.course = /^#saa/.test(h) ? 'saa' : 'clf';
   store.page = 'dashboard'; store.drawer = false;
-  nextTick(()=>{ if (h === '#plan') document.getElementById('plan')?.scrollIntoView(); else scrollTo(0,0); });
+  nextTick(()=>{ if (/plan$/.test(h)) document.getElementById('plan')?.scrollIntoView(); else scrollTo(0,0); });
 }
-const goDay = d => { location.hash = '#day-' + clampDay(d); };
+const goDay = d => { location.hash = '#' + H() + 'day-' + clampDay(d); };
 addEventListener('hashchange', readHash);
 
 /* ---------- components ---------- */
@@ -119,16 +153,17 @@ const AppHeader = {
   components:{Ic},
   setup(){
     const studyDay = computed(()=> store.page==='study' ? store.day : clampDay(todayN()));
+    const studyHref = computed(()=> '#' + H() + 'day-' + studyDay.value);
     const themeLabel = computed(()=> store.theme==='dark' ? t().toLight : t().toDark);
     const toggleTheme = () => { store.theme = store.theme==='dark' ? 'light' : 'dark'; keepTheme(); try{localStorage.setItem('clf-theme',store.theme)}catch(e){} };
     const setLang = l => { store.lang = l; try{localStorage.setItem('clf-lang',l)}catch(e){} };
-    return { store, t, studyDay, themeLabel, toggleTheme, setLang };
+    return { store, t, studyHref, dashHref, themeLabel, toggleTheme, setLang };
   },
   template:`<header><div class="wrap">
-    <a class="logo" href="#dashboard" aria-label="CLF Coach"><span class="m"><Ic n="cloud"/></span>CLF Coach</a>
+    <a class="logo" :href="dashHref()" aria-label="AWS Coach"><span class="m"><Ic n="cloud"/></span>AWS Coach</a>
     <nav class="pnav" aria-label="Pages" style="display:flex">
-      <a href="#dashboard" :aria-current="store.page==='dashboard'?'page':null"><Ic n="grid"/><span>{{ t().dash }}</span></a>
-      <a :href="'#day-'+studyDay" :aria-current="store.page==='study'?'page':null"><Ic n="book"/><span>{{ t().study }}</span></a>
+      <a :href="dashHref()" :aria-current="store.page==='dashboard'?'page':null"><Ic n="grid"/><span>{{ t().dash }}</span></a>
+      <a :href="studyHref" :aria-current="store.page==='study'?'page':null"><Ic n="book"/><span>{{ t().study }}</span></a>
     </nav>
     <button class="tbtn" type="button" @click="toggleTheme" :aria-label="themeLabel" :title="themeLabel" :aria-pressed="store.theme==='dark'">
       <Ic :n="store.theme==='dark' ? 'sun' : 'moon'"/></button>
@@ -141,14 +176,14 @@ const AppHeader = {
 const DashboardPage = {
   components:{Ic},
   setup(){
-    const n = computed(todayN);
+    const n = computed(()=> todayN());
     const doneCount = computed(()=> Object.keys(store.prog.done).filter(k=>store.prog.done[k]).length);
     const ready = computed(()=> Object.keys(store.lessons).length);
-    const bars = computed(()=> ['concepts','security','tech','billing'].map(k=>{
+    const bars = computed(()=> C().domains.map(k=>{
       const days = store.syl.filter(s=>s.domain===k), d = days.filter(s=>store.prog.done[s.day]).length;
       return {k, c:DOM[k].c, label:DOM[k][store.lang]+' · '+DOM[k].w+'%', d, total:days.length, pct: days.length ? d/days.length*100 : 0}; }));
     const quizPct = computed(()=>{ let r=0,a=0; for (const [d,q] of Object.entries(store.prog.quiz)){ const L=store.lessons[d]; if (q && L){ r+=q.right||0; a+=(L.quiz||[]).length; } } return a ? Math.round(r/a*100)+'%' : '–'; });
-    const left = computed(()=> Math.max(0, 90 - Math.max(n.value, 0)));
+    const left = computed(()=> Math.max(0, 90 - n.value));
     /* next lesson: first lesson that exists and is not done, else today's day */
     const nextDay = computed(()=>{
       const ready = Object.keys(store.lessons).map(Number).sort((a,b)=>a-b).find(d=>!store.prog.done[d]);
@@ -156,19 +191,25 @@ const DashboardPage = {
     });
     const nextSyl = computed(()=> store.syl[nextDay.value-1]);
     const weeks = computed(()=>{ const w=[]; for (let i=1;i<=13;i++) w.push({w:i, days: store.syl.filter(s=>s.week===i)}); return w; });
+    const legend = computed(()=> [...C().domains, 'review', 'exam'].map(k=>({k, ...DOM[k]})));
+    const courses = computed(()=> Object.entries(COURSES).map(([k,o])=>({k, href: dashHref(k), code:o.code, name:o.name[store.lang], start: fmt(parseDay(o.start))})));
     const cellLabel = s => { const st = store.prog.done[s.day] ? t().stDone : store.lessons[s.day] ? t().stReady : ''; return `${t().day} ${s.day}: ${pick(s.title)}${st?' ('+st+')':''}`; };
-    return { store, t, pick, fmt, dateOf, clampDay, DOM, n, doneCount, ready, bars, quizPct, left, nextDay, nextSyl, weeks, cellLabel, goDay,
+    return { store, t, pick, fmt, dateOf, clampDay, DOM, legend, courses, H, n, doneCount, ready, bars, quizPct, left, nextDay, nextSyl, weeks, cellLabel, goDay,
       ring: computed(()=> 314.16 * (1 - doneCount.value/90)) };
   },
   template:`<main>
+  <nav class="wrap courses" :aria-label="t().courses">
+    <a v-for="c in courses" :key="c.k" :href="c.href" :aria-current="store.course===c.k?'page':null">
+      <b>{{ c.code }}</b><span>{{ c.name }} · {{ t().startsOnL }} {{ c.start }}</span></a>
+  </nav>
   <section class="wrap hero">
     <div>
       <span class="badge"><Ic n="award"/>{{ t().badge }}</span>
       <h1 v-html="t().title"></h1>
       <p class="lead">{{ t().lead }}</p>
       <div class="ctas">
-        <button class="btn" type="button" @click="goDay(store.lessons[clampDay(n)] ? clampDay(n) : nextDay)"><Ic n="book"/>{{ t().today }}</button>
-        <a class="btn ghost" href="#plan">{{ t().plan }}</a>
+        <button class="btn" type="button" @click="goDay(store.lessons[clampDay(n)] ? clampDay(n) : nextDay)"><Ic n="book"/>{{ n < 1 ? t().preview : t().today }}</button>
+        <a class="btn ghost" :href="'#'+H()+'plan'">{{ t().plan }}</a>
       </div>
       <ul class="checks"><li v-for="c in t().checks" :key="c"><Ic n="check-c"/>{{ c }}</li></ul>
     </div>
@@ -208,7 +249,7 @@ const DashboardPage = {
   <section class="band" id="plan">
     <div class="wrap">
       <div class="head"><span class="badge">{{ t().sBadge }}</span><h2>{{ t().sTitle }}</h2><p>{{ t().sLead }}</p></div>
-      <div class="legend"><span v-for="(o,k) in DOM" :key="k" :style="{'--c':o.c}">{{ o[store.lang] }}{{ o.w ? ' '+o.w+'%' : '' }}</span></div>
+      <div class="legend"><span v-for="o in legend" :key="o.k" :style="{'--c':o.c}">{{ o[store.lang] }}{{ o.w ? ' '+o.w+'%' : '' }}</span></div>
       <div class="grid" id="grid" :aria-label="t().sTitle">
         <template v-for="w in weeks" :key="w.w">
           <span class="wk">{{ t().wk }}{{ w.w }}</span>
@@ -296,7 +337,7 @@ const StudyPage = {
     const L = computed(()=> store.lessons[store.day]);
     const has = k => { const l = L.value; return !!(l && (k==='quiz' ? (l.quiz||[]).length : pick(l[k]))); };
     const tab = computed(()=> has(store.tab) ? store.tab : (TABS.find(has) || 'theory'));
-    const hidden = computed(()=> tab.value==='answer' && !store.revealed[store.day] && !store.prog.done[store.day]);
+    const hidden = computed(()=> tab.value==='answer' && !store.revealed[H()+store.day] && !store.prog.done[store.day]);
     const html = computed(()=> L.value && has(tab.value) ? md(pick(L.value[tab.value]), t().copy) : '');
     const toggleDone = () => { const d = store.day; if (store.prog.done[d]) delete store.prog.done[d]; else store.prog.done[d] = true; saveProg(); };
     const onBody = e => { const b = e.target.closest('button.copy'); if (!b) return;
@@ -304,12 +345,12 @@ const StudyPage = {
     const onKey = e => { if (store.drawer || e.target.closest('input,textarea,select')) return;
       if (e.key==='ArrowLeft' && store.day>1) goDay(store.day-1); if (e.key==='ArrowRight' && store.day<90) goDay(store.day+1); };
     onMounted(()=>addEventListener('keydown', onKey)); onBeforeUnmount(()=>removeEventListener('keydown', onKey));
-    return { store, t, pick, fmt, dateOf, todayN, DOM, TABS, TAB_IC, s, L, has, tab, hidden, html, toggleDone, onBody, goDay,
-      setTab: k => { store.tab = k; }, reveal: () => { store.revealed[store.day] = true; } };
+    return { store, t, C, H, pick, fmt, dateOf, todayN, dashHref, DOM, TABS, TAB_IC, s, L, has, tab, hidden, html, toggleDone, onBody, goDay,
+      setTab: k => { store.tab = k; }, reveal: () => { store.revealed[H()+store.day] = true; } };
   },
   template:`<main class="wrap study" v-if="s">
     <div class="sbar">
-      <a class="ibtn" href="#dashboard"><Ic n="left"/><span class="lbl">{{ t().dash }}</span></a>
+      <a class="ibtn" :href="dashHref()"><Ic n="left"/><span class="lbl">{{ t().dash }}</span></a>
       <button class="ibtn" id="openDays" type="button" @click="store.drawer=true" aria-haspopup="dialog"><Ic n="list"/><span class="lbl">{{ t().days }}</span></button>
       <span class="grow"></span>
       <span class="pos">{{ t().day }} {{ store.day }}/90</span>
@@ -317,7 +358,7 @@ const StudyPage = {
       <button class="ibtn" type="button" :disabled="store.day>=90" @click="goDay(store.day+1)" :aria-label="t().next"><Ic n="right"/></button>
     </div>
     <article class="card focus" aria-live="polite" @click="onBody">
-      <div class="meta"><span class="pill" :style="{'--c':DOM[s.domain].c}">{{ DOM[s.domain][store.lang] }}</span><span>{{ t().day }} {{ store.day }} · {{ t().week }} {{ s.week }} · {{ fmt(dateOf(store.day)) }}</span></div>
+      <div class="meta"><span class="pill" :style="{'--c':DOM[s.domain].c}">{{ DOM[s.domain][store.lang] }}</span><span>{{ C().short }} · {{ t().day }} {{ store.day }} · {{ t().week }} {{ s.week }} · {{ fmt(dateOf(store.day)) }}</span></div>
       <h2 class="t">{{ pick(L?.title) || pick(s.title) }}</h2>
       <template v-if="!L">
         <p class="empty" v-if="store.dbState==='loading'">{{ t().loading }}</p>
@@ -345,23 +386,23 @@ const App = {
   components:{AppHeader, DashboardPage, StudyPage},
   setup(){
     watch(()=>store.lang, l=>{ document.documentElement.lang = l; }, {immediate:true});
-    watch(()=>[store.page, store.day, store.lang], ()=>{
+    watch(()=>[store.page, store.day, store.lang, store.course], ()=>{
       const s = store.syl[store.day-1];
-      document.title = store.page==='study' && s ? `${t().day} ${store.day} · ${pick(s.title)}` : 'AWS Cloud Practitioner 90 ngày';
+      document.title = store.page==='study' && s ? `${C().short} ${t().day} ${store.day} · ${pick(s.title)}` : `AWS Coach · ${C().code}`;
     });
     return { store, t };
   },
   template:`<AppHeader/>
     <DashboardPage v-if="store.page==='dashboard'"/>
     <StudyPage v-else/>
-    <footer><div class="wrap"><span>CLF Coach · AWS Certified Cloud Practitioner (CLF-C02)</span><span>{{ t().foot }} <a href="https://www.youtube.com/watch?v=NhDYbskXRgc" target="_blank" rel="noopener">freeCodeCamp CLF-C02</a></span></div></footer>`
+    <footer><div class="wrap"><span>AWS Coach · CLF-C02 → SAA-C03</span><span>{{ t().foot }} <a href="https://www.youtube.com/watch?v=NhDYbskXRgc" target="_blank" rel="noopener">freeCodeCamp CLF-C02</a></span></div></footer>`
 };
 
 /* ---------- data ---------- */
 async function loadSeed(){
   try {
     const list = await (await fetch('seed/index.json')).json();
-    for (const f of list){ const x = await (await fetch('seed/'+f)).json(); if (x && x.day) store.lessons[x.day] = x; }
+    for (const f of list){ const x = await (await fetch('seed/'+f)).json(); const c = x?.course === 'saa' ? 'saa' : 'clf'; if (x && x.day) store.all[c].lessons[x.day] = x; }
   } catch(e) {}
 }
 
@@ -374,23 +415,26 @@ async function connect(){
     const db = await claude.use('db'); if (!db) throw 0;
     db.collection('lessons').onSnapshot(snap=>{
       clearTimeout(timer); settled = true;
-      const next = {}; snap.docs.forEach(d=>{ const x = d.data(); if (x && x.day) next[x.day] = x; });
-      store.lessons = next; store.dbState = 'on';
+      /* lessons/dNN = CLF day N; lessons/saa-dNN (course "saa") = SAA day N */
+      const next = {clf:{}, saa:{}}; snap.docs.forEach(d=>{ const x = d.data(); const c = x?.course === 'saa' || /^saa-/.test(d.id) ? 'saa' : 'clf'; if (x && x.day) next[c][x.day] = x; });
+      store.all.clf.lessons = next.clf; store.all.saa.lessons = next.saa; store.dbState = 'on';
     }, ()=>{ clearTimeout(timer); fallback(); });
     const user = await claude.use('user'); const id = user && await user.id();
     if (id){
       progRef = db.doc('data/users/'+id+'/progress');
       const s = await progRef.get();
-      if (s.exists){ const x = s.data(); store.prog = {done:{...(x.done||{}), ...store.prog.done}, quiz:{...(x.quiz||{}), ...store.prog.quiz}}; }
-      else if (!s.metadata?.fromCache && (Object.keys(store.prog.done).length || Object.keys(store.prog.quiz).length)) saveProg();
+      const merge = (x, l) => ({done:{...(x?.done||{}), ...l.done}, quiz:{...(x?.quiz||{}), ...l.quiz}});
+      const local = c => Object.keys(store.progAll[c].done).length || Object.keys(store.progAll[c].quiz).length;
+      if (s.exists){ const x = s.data(); store.progAll.clf = merge(x, store.progAll.clf); store.progAll.saa = merge(x.saa, store.progAll.saa); }
+      else if (!s.metadata?.fromCache && (local('clf') || local('saa'))) saveProg();
     }
   } catch(e){ clearTimeout(timer); fallback(); }
 }
 
-/* Markdown export of the page: the 90-day plan with status */
-addEventListener('claude:export', e=>e.detail.setRows('#app', store.syl.map(s=>({
-  Day:s.day, Week:s.week, Domain:DOM[s.domain].en, Title:pick(s.title), Lab:pick(s.lab),
-  Ready: store.lessons[s.day] ? 'yes' : 'no', Done: store.prog.done[s.day] ? 'yes' : 'no' }))));
+/* Markdown export of the page: both 90-day plans with status */
+addEventListener('claude:export', e=>e.detail.setRows('#app', ['clf','saa'].flatMap(c=>store.all[c].syl.map(s=>({
+  Course:COURSES[c].code, Day:s.day, Date:dateOf(s.day, c).toISOString().slice(0,10), Week:s.week, Domain:DOM[s.domain].en, Title:pick(s.title), Lab:pick(s.lab),
+  Ready: store.all[c].lessons[s.day] ? 'yes' : 'no', Done: store.progAll[c].done[s.day] ? 'yes' : 'no' })))));
 
 /* keep the open tab and revealed answers across a republish */
 const hot = window.claude?.hot;
@@ -398,11 +442,11 @@ hot?.snapshot?.(()=>({tab: store.tab, revealed: {...store.revealed}}));
 const start = d => { if (d?.tab) store.tab = d.tab; if (d?.revealed) store.revealed = d.revealed; };
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
 
-fetch('syllabus.json').then(r=>r.json()).then(s=>{
-  store.syl = s;
+Promise.all(Object.values(COURSES).map(o=>fetch(o.syl).then(r=>r.json()))).then(([a, b])=>{
+  store.all.clf.syl = a; store.all.saa.syl = b;
   if (!location.hash) history.replaceState(null, '', '#dashboard');
   readHash();
   createApp(App).mount('#app');
   connect();
-}).catch(()=>{ document.getElementById('app').textContent = 'syllabus.json failed to load'; });
+}).catch(()=>{ document.getElementById('app').textContent = 'syllabus failed to load'; });
 }

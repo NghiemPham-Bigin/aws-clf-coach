@@ -31,3 +31,7 @@ Write a report from the learner's point of view, in English with a short Vietnam
 6. **Daily schedule / digests**: workload, timing, what would keep you motivated.
 7. **Top 10 improvements**, ranked, each with: problem, evidence (file/section or screenshot), proposed change, expected impact. Mark each `content`, `app`, `schedule` or `skill`.
 Be concrete and quote the materials. No generic advice.
+
+## Course
+
+The system has two courses: CLF-C02 (days 1–90, `lessons/dNN`, `syllabus.json`) and SAA-C03 (days 1–90 from 2027-03-22, `lessons/saa-dNN`, `syllabus-saa.json`). The caller names the course and week to evaluate; default CLF-C02. For SAA-C03 use its exam guide (65 questions, 130 minutes, pass 720/1000) and domains.

@@ -25,6 +25,9 @@ Type: **Fraunces** 600/700 for headings, **DM Sans** 400/500/700 for body (16px,
 
 ## Pages (Vue 3, no build step)
 
+Two courses share the pages: CLF-C02 (`#dashboard`, `#plan`, `#day-N`) and SAA-C03 (`#saa`, `#saa-plan`, `#saa-day-N`). Course cards at the top of the dashboard switch between them; progress is kept per course.
+
+
 The app is `index.html` + `styles.css` + `app.js`, with Vue 3.5.46 bundled as `vendor/vue-3.5.46.global.prod.js` (MIT, `vendor/VUE-LICENSE`). Routes are plain hashes, so the browser Back button works:
 
 - **Dashboard `#dashboard`** (also `#plan`, which scrolls to the grid): sticky nav with page tabs (Dashboard / Study), light/dark toggle, VI/EN toggle; hero with "live" progress card (ring + per-domain bars) and two floating stat cards; "Up next" card (first ready lesson not done yet, else today); 90-day grid.

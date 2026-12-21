@@ -1,6 +1,6 @@
 ---
 name: aws-clf-coach
-description: 90-day AWS Certified Cloud Practitioner (CLF-C02) coach for a developer who knows nothing about AWS. Use when the user asks for today's AWS lesson, lab, answers, summary, review, quiz or mock exam, wants to study or practise AWS Cloud Practitioner, asks "AWS day N", or when a scheduled morning/evening AWS digest fires. Writes bilingual (Vietnamese + English) lessons into the "AWS Cloud Practitioner 90 ngày" review web app.
+description: 180-day AWS coach for a developer who knows nothing about AWS. Course 1 is AWS Certified Cloud Practitioner (CLF-C02, 90 days); course 2 follows straight after and is AWS Certified Solutions Architect – Associate (SAA-C03, 90 days). Use when the user asks for today's AWS lesson, lab, answers, summary, review, quiz or mock exam, wants to study or practise AWS Cloud Practitioner or Solutions Architect Associate, asks "AWS day N" or "SAA day N", or when a scheduled morning/evening AWS digest fires. Writes bilingual (Vietnamese + English) lessons into the "AWS Coach" review web app.
 ---
 
 # AWS Cloud Practitioner coach (CLF-C02, 90 days)
@@ -12,20 +12,39 @@ Security & Compliance 30%, Cloud Technology & Services 34%, Billing, Pricing & S
 
 Note: the user wrote "CLF-002"; the current exam code is **CLF-C02**.
 
+Course 2, straight after course 1: **AWS Certified Solutions Architect – Associate (SAA-C03)**, 90 days.
+Goal: design secure, resilient, high-performing and cost-optimized architectures and **pass SAA-C03**
+(65 questions, 130 min, pass 720/1000; domains: Design Secure Architectures 30%, Design Resilient
+Architectures 26%, Design High-Performing Architectures 24%, Design Cost-Optimized Architectures 20%).
+
+## Which course and day is today
+
+Global day **G** = (today in Asia/Ho_Chi_Minh − 2026-12-22) + 1.
+
+| G | Course | Course day | Syllabus | Document path | App link |
+|---|---|---|---|---|---|
+| 1–90 | CLF-C02 | N = G | `references/syllabus.json` / `.txt` (`D<n>|…`) | `lessons/dNN` | `#day-N` |
+| 91–180 | SAA-C03 | S = G − 90 (Day 1 = 2027-03-22) | `references/syllabus-saa.json` / `.txt` (`S<n>|…`) | `lessons/saa-dSS`, with `"course": "saa"` | `#saa-day-S` |
+
+Before G = 1 or after G = 180: say so and offer a review or a mock instead. "Day N" in this file means the
+course day. Backfill (morning step 2) works on global days, so SAA Day 1–3 backfill reaches CLF Days 88–90.
+
 ## Fixed facts
 
-- **Day 1 = 2026-12-22.** Day N = (today in Asia/Ho_Chi_Minh − 2026-12-22) + 1. Before Day 1 or after Day 90: say so and offer a review/mock instead.
+- **CLF Day 1 = 2026-12-22, SAA Day 1 = 2027-03-22** (see the table above).
 - Syllabus: `references/syllabus.json` (`lab` is `{en, vi}`; also `references/syllabus.txt`, one line per day:
   `D<n>|W<week>|<domain>|<title>|LAB: <lab in English>`). Never change a day's topic; the web app shows the same plan.
 - Reference course: freeCodeCamp CLF-C02 video, https://www.youtube.com/watch?v=NhDYbskXRgc —
   point the learner to the matching section by topic name (do not invent timestamps).
 - Review web app (artifact): slug `0681c4cd-ddc0-439f-bbe4-48fbe3a95fc8`,
   url https://claude.ai/artifact/1obyfejqXpi9mxPNoiWNjy. Lessons live in its database, collection `lessons`,
-  one document per day at path `lessons/dNN` (two digits: `lessons/d01` … `lessons/d90`).
+  one document per day at path `lessons/dNN` for CLF (`lessons/d01` … `lessons/d90`) and `lessons/saa-dNN`
+  for SAA (`lessons/saa-d01` … `lessons/saa-d90`).
   Database access: in scheduled/cloud sessions use the built-in **Artifact** tool on
   `https://claude.ai/code/artifact/0681c4cd-ddc0-439f-bbe4-48fbe3a95fc8` with actions `read` (files),
   `read_db` and `write_db`; where the claude-artifacts MCP tools exist, `read_file`, `db_get`, `db_write` do the same.
-  `lessons/d01` is the reference example of tone, depth and format: read it before writing a new day.
+  `lessons/d01` is the reference example of tone, depth and format: read it before writing a new day
+  (for SAA, also the latest `lessons/saa-dNN` that exists).
 
 ## Lesson document schema (`lessons/dNN`)
 
@@ -35,7 +54,9 @@ Every text field is `{ "en": "<markdown>", "vi": "<markdown>" }`. The app's mark
 
 ```json
 {
-  "day": 12, "week": 2, "domain": "concepts|security|tech|billing|review|exam",
+  "course": "saa",                // SAA only; CLF documents have no course field
+  "day": 12, "week": 2, "domain": "concepts|security|tech|billing|review|exam"   // CLF
+                                  // SAA: "secure|resilient|performance|cost|review|exam",
   "title":   {"en": "...", "vi": "..."},
   "theory":  {"en": "...", "vi": "..."},   // morning
   "lab":     {"en": "...", "vi": "..."},   // morning
@@ -48,7 +69,7 @@ Every text field is `{ "en": "<markdown>", "vi": "<markdown>" }`. The app's mark
 
 ## Morning digest (lesson + lab)
 
-1. Compute Day N; take its line from the syllabus.
+1. Compute G, the course and Day N (table at the top); take the day's line from that course's syllabus.
 2. **Backfill first:** read `lessons/dMM` for the three previous days M = N−1, N−2, N−3 (only M ≥ 1). For each one
    whose document is missing or has no `theory`, write that day's full lesson **including `answer` and `summary`**
    (its evening has passed), then continue with today. Mention the backfilled days in the reply.
@@ -63,7 +84,7 @@ Every text field is `{ "en": "<markdown>", "vi": "<markdown>" }`. The app's mark
      it does not hold the only copy of the steps.
    - **review** (from Day 2): spaced repetition. Recap 3–5 key points from days N−1, N−3, N−7, N−14, N−30
      (those that exist), each with one recall question. On review days (domain `review`) cover the whole week.
-   - **quiz**: 5 CLF-C02-style questions (review days: the number in the syllabus title, default 15; exam days:
+   - **quiz**: 5 exam-style questions (CLF-C02 style; SAA-C03 style for SAA days, see below) (review days: the number in the syllabus title, default 15; exam days:
      20 + say the full mock is in chat), at least one "choose 2". `correct` is 0-based. Rules:
      - scenario stems ("A company wants…"), never trivia (passing score, fees, dates);
      - wrong options are **real AWS services or real cloud advantages** that do not fit the scenario, never
@@ -87,17 +108,34 @@ Every text field is `{ "en": "<markdown>", "vi": "<markdown>" }`. The app's mark
 
 ## Evening digest (answers + key points)
 
-1. Compute Day N; read `lessons/dNN`. If the morning lesson is missing, write it first (as above).
+1. Compute G, the course and Day N; read the day's document (`lessons/dNN` or `lessons/saa-dNN`). If the morning lesson is missing, write it first (as above).
 2. Write **answer**: step-by-step solution to the lab (every console click / CLI command, expected output,
    answers to the lab questions, common mistakes, clean-up steps) and **summary**: 5–8 bullets to remember.
 3. Save with `db_write` `merge` + `ifVersion` (never drop the morning fields).
 4. Reply in Vietnamese then English: answers step by step, quiz answers with explanations, "Cần nhớ / Remember"
    bullets, and the clean-up checklist. Link `#day-N`.
 
+## SAA-C03 differences
+
+Everything above applies to SAA days too, with these changes:
+- **Level:** the learner has passed CLF-C02. Do not re-teach basics; link back ("you met S3 on CLF Day 29").
+  Explain *why an architect picks X over Y* under a constraint (cost, latency, RTO/RPO, operational overhead).
+- **theory**: 700–1100 words per language. Always include a reference architecture as a short list or a table
+  (for example "Internet → CloudFront → ALB (2 AZs) → ASG → Aurora Multi-AZ") and an "X vs Y" table of the services the
+  exam pairs together. Keep the "Exam traps" section.
+- **lab**: labs build architectures, so many bill by the hour: mark them ⚠, give a cost estimate for one hour,
+  and make clean-up the last numbered step (delete in dependency order). Prefer CloudFormation or CLI for repeatable builds.
+- **quiz**: 5 SAA-style questions: 3–5 sentence scenarios with a constraint word ("MOST cost-effective",
+  "LEAST operational overhead", "highly available", "without code changes"); all options are workable AWS designs,
+  only one fits the constraint best. Review days: the number in the title, default 15. Mock days: 20 in the app
+  and the full 65-question mock in chat.
+- **summary**: 5–8 bullets including one "If the question says … choose …" rule.
+
 ## On-demand use
 
 - "Bài hôm nay / today's lesson" → morning digest for today.
 - "Đáp án / answers" → evening digest for today.
+- "SAA day N" / "SAA ngày N" → SAA course day N (path `lessons/saa-dNN`).
 - "Day N" / "Ngày N" → that day's lesson (generate if missing, it is fine to work ahead; for a past day also write
   `answer` and `summary`).
 - "Quiz me / Ôn tập" → 10 mixed questions from all days ≤ today, weighted to weak domains.

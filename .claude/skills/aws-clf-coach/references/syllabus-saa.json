@@ -1,0 +1,1172 @@
+[
+{
+"day": 1,
+"week": 1,
+"domain": "exam",
+"title": {
+"en": "SAA-C03 exam guide, question style & thinking like an architect",
+"vi": "Đề cương SAA-C03, dạng câu hỏi & tư duy kiến trúc sư"
+},
+"lab": {
+"en": "Read the exam guide, map each Well-Architected pillar to one exam domain, and redo the Day 1 CLF billing alarm check",
+"vi": "Đọc exam guide, ghép mỗi trụ cột Well-Architected với một domain của đề, và kiểm tra lại billing alarm từ khoá CLF"
+}
+},
+{
+"day": 2,
+"week": 1,
+"domain": "secure",
+"title": {
+"en": "IAM deep dive: policy evaluation logic, identity vs resource policies, permission boundaries",
+"vi": "IAM chuyên sâu: logic đánh giá policy, identity vs resource policy, permission boundary"
+},
+"lab": {
+"en": "Attach a permissions boundary to an IAM user and prove with the policy simulator which actions are denied",
+"vi": "Gắn permissions boundary cho IAM user và chứng minh bằng policy simulator những action nào bị từ chối"
+}
+},
+{
+"day": 3,
+"week": 1,
+"domain": "secure",
+"title": {
+"en": "IAM roles, STS AssumeRole, cross-account access, IAM Identity Center",
+"vi": "IAM role, STS AssumeRole, truy cập chéo tài khoản, IAM Identity Center"
+},
+"lab": {
+"en": "Create a role with a trust policy and assume it from the CLI with aws sts assume-role",
+"vi": "Tạo role với trust policy và assume nó từ CLI bằng aws sts assume-role"
+}
+},
+{
+"day": 4,
+"week": 1,
+"domain": "secure",
+"title": {
+"en": "Multi-account strategy: AWS Organizations, SCPs, Control Tower, RAM",
+"vi": "Chiến lược nhiều tài khoản: AWS Organizations, SCP, Control Tower, RAM"
+},
+"lab": {
+"en": "Create an organization with one member account and an SCP that denies all Regions except two",
+"vi": "Tạo organization với một tài khoản thành viên và một SCP chặn mọi Region trừ hai Region"
+}
+},
+{
+"day": 5,
+"week": 1,
+"domain": "secure",
+"title": {
+"en": "Amazon Cognito: user pools vs identity pools, SAML/OIDC federation",
+"vi": "Amazon Cognito: user pool vs identity pool, liên kết SAML/OIDC"
+},
+"lab": {
+"en": "Create a user pool and an identity pool that gives signed-in users read access to one S3 prefix",
+"vi": "Tạo user pool và identity pool cho người dùng đã đăng nhập quyền đọc một prefix S3"
+}
+},
+{
+"day": 6,
+"week": 1,
+"domain": "secure",
+"title": {
+"en": "AWS KMS deep dive: key policies, envelope encryption, multi-Region keys, CloudHSM",
+"vi": "AWS KMS chuyên sâu: key policy, envelope encryption, multi-Region key, CloudHSM"
+},
+"lab": {
+"en": "Create a customer managed key with a key policy and use it for SSE-KMS on an S3 bucket",
+"vi": "Tạo customer managed key có key policy và dùng nó cho SSE-KMS trên một S3 bucket"
+}
+},
+{
+"day": 7,
+"week": 1,
+"domain": "review",
+"title": {
+"en": "Week 1 review + 15-question scenario quiz (identity & security)",
+"vi": "Ôn tập tuần 1 + quiz 15 câu tình huống (danh tính & bảo mật)"
+},
+"lab": {
+"en": "Policy drill: predict allow/deny for 10 policy combinations, then check them in the policy simulator",
+"vi": "Luyện policy: đoán allow/deny cho 10 tổ hợp policy, rồi kiểm tra bằng policy simulator"
+}
+},
+{
+"day": 8,
+"week": 2,
+"domain": "resilient",
+"title": {
+"en": "VPC design: CIDR planning, 3-tier subnets across AZs, route tables, NAT Gateway per AZ",
+"vi": "Thiết kế VPC: chia CIDR, subnet 3 tầng qua nhiều AZ, route table, NAT Gateway mỗi AZ"
+},
+"lab": {
+"en": "⚠ Build a 3-tier VPC (public, private-app, private-db) in 2 AZs with one NAT Gateway, then delete the NAT Gateway",
+"vi": "⚠ Dựng VPC 3 tầng (public, private-app, private-db) ở 2 AZ với một NAT Gateway, rồi xoá NAT Gateway"
+}
+},
+{
+"day": 9,
+"week": 2,
+"domain": "secure",
+"title": {
+"en": "Security groups vs NACLs, VPC Flow Logs, AWS Network Firewall",
+"vi": "Security group vs NACL, VPC Flow Logs, AWS Network Firewall"
+},
+"lab": {
+"en": "Enable VPC Flow Logs to CloudWatch Logs and find REJECT records with Logs Insights",
+"vi": "Bật VPC Flow Logs vào CloudWatch Logs và tìm bản ghi REJECT bằng Logs Insights"
+}
+},
+{
+"day": 10,
+"week": 2,
+"domain": "secure",
+"title": {
+"en": "VPC endpoints: gateway vs interface, PrivateLink, endpoint policies",
+"vi": "VPC endpoint: gateway vs interface, PrivateLink, endpoint policy"
+},
+"lab": {
+"en": "Let a private instance reach S3 through a gateway endpoint restricted by an endpoint policy",
+"vi": "Cho instance trong private subnet truy cập S3 qua gateway endpoint có endpoint policy giới hạn"
+}
+},
+{
+"day": 11,
+"week": 2,
+"domain": "resilient",
+"title": {
+"en": "Hybrid connectivity: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect",
+"vi": "Kết nối hybrid: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect"
+},
+"lab": {
+"en": "Peer two VPCs, add routes both ways and test connectivity between instances",
+"vi": "Peer hai VPC, thêm route hai chiều và kiểm tra kết nối giữa các instance"
+}
+},
+{
+"day": 12,
+"week": 2,
+"domain": "performance",
+"title": {
+"en": "Route 53 deep dive: routing policies, health checks, failover",
+"vi": "Route 53 chuyên sâu: routing policy, health check, failover"
+},
+"lab": {
+"en": "Create failover routing with a health check between two endpoints and watch it switch",
+"vi": "Tạo failover routing có health check giữa hai endpoint và xem nó chuyển hướng"
+}
+},
+{
+"day": 13,
+"week": 2,
+"domain": "performance",
+"title": {
+"en": "CloudFront deep dive (origins, OAC, cache behaviours, edge functions) & Global Accelerator",
+"vi": "CloudFront chuyên sâu (origin, OAC, cache behaviour, edge function) & Global Accelerator"
+},
+"lab": {
+"en": "Serve a private S3 bucket through CloudFront with Origin Access Control",
+"vi": "Phục vụ một S3 bucket private qua CloudFront với Origin Access Control"
+}
+},
+{
+"day": 14,
+"week": 2,
+"domain": "review",
+"title": {
+"en": "Week 2 review + 15-question scenario quiz (networking)",
+"vi": "Ôn tập tuần 2 + quiz 15 câu tình huống (mạng)"
+},
+"lab": {
+"en": "Draw your Week 2 VPC from memory, then check every route table against the console; delete leftovers",
+"vi": "Vẽ lại VPC tuần 2 theo trí nhớ, rồi đối chiếu từng route table trên console; xoá tài nguyên thừa"
+}
+},
+{
+"day": 15,
+"week": 3,
+"domain": "performance",
+"title": {
+"en": "EC2 for architects: instance families, sizing, placement groups, ENA/EFA, Nitro",
+"vi": "EC2 cho kiến trúc sư: họ instance, chọn cỡ, placement group, ENA/EFA, Nitro"
+},
+"lab": {
+"en": "Compare 4 instance families for one workload and launch two instances in a spread placement group, then stop them",
+"vi": "So sánh 4 họ instance cho một workload và chạy hai instance trong spread placement group, rồi stop"
+}
+},
+{
+"day": 16,
+"week": 3,
+"domain": "cost",
+"title": {
+"en": "EC2 purchasing: Reserved (standard/convertible), Savings Plans, Spot, Dedicated Hosts",
+"vi": "Mua EC2: Reserved (standard/convertible), Savings Plans, Spot, Dedicated Hosts"
+},
+"lab": {
+"en": "Read the Savings Plans recommendations and launch one Spot instance with a stop-on-interruption setting",
+"vi": "Xem gợi ý Savings Plans và chạy một Spot instance với cài đặt stop khi bị gián đoạn"
+}
+},
+{
+"day": 17,
+"week": 3,
+"domain": "resilient",
+"title": {
+"en": "Elastic Load Balancing deep dive: ALB rules, NLB, GWLB, cross-zone, TLS with ACM",
+"vi": "Elastic Load Balancing chuyên sâu: rule của ALB, NLB, GWLB, cross-zone, TLS với ACM"
+},
+"lab": {
+"en": "⚠ Build an ALB with path-based routing to two target groups, then delete it",
+"vi": "⚠ Dựng ALB định tuyến theo path tới hai target group, rồi xoá"
+}
+},
+{
+"day": 18,
+"week": 3,
+"domain": "resilient",
+"title": {
+"en": "Auto Scaling deep dive: policies, lifecycle hooks, warm pools, termination policies",
+"vi": "Auto Scaling chuyên sâu: policy, lifecycle hook, warm pool, termination policy"
+},
+"lab": {
+"en": "Create an ASG with target tracking plus a scheduled action, and a lifecycle hook on launch",
+"vi": "Tạo ASG có target tracking cộng một scheduled action, và một lifecycle hook khi launch"
+}
+},
+{
+"day": 19,
+"week": 3,
+"domain": "performance",
+"title": {
+"en": "Block storage: EBS volume types (gp3, io2, st1, sc1), instance store, snapshots, DLM",
+"vi": "Block storage: loại EBS volume (gp3, io2, st1, sc1), instance store, snapshot, DLM"
+},
+"lab": {
+"en": "Change a gp2 volume to gp3 without downtime and create a Data Lifecycle Manager snapshot policy",
+"vi": "Đổi volume gp2 sang gp3 không gián đoạn và tạo snapshot policy bằng Data Lifecycle Manager"
+}
+},
+{
+"day": 20,
+"week": 3,
+"domain": "performance",
+"title": {
+"en": "File storage: EFS vs FSx (Windows, Lustre, NetApp ONTAP, OpenZFS)",
+"vi": "File storage: EFS vs FSx (Windows, Lustre, NetApp ONTAP, OpenZFS)"
+},
+"lab": {
+"en": "Mount one EFS file system on two instances in two AZs and share a file",
+"vi": "Mount một EFS file system trên hai instance ở hai AZ và dùng chung một file"
+}
+},
+{
+"day": 21,
+"week": 3,
+"domain": "review",
+"title": {
+"en": "Week 3 review + 15-question scenario quiz (compute & block/file storage)",
+"vi": "Ôn tập tuần 3 + quiz 15 câu tình huống (compute & block/file storage)"
+},
+"lab": {
+"en": "Clean up: terminate instances, delete ALBs, unused volumes, snapshots and Elastic IPs; check Cost Explorer",
+"vi": "Dọn dẹp: terminate instance, xoá ALB, volume, snapshot, Elastic IP không dùng; kiểm tra Cost Explorer"
+}
+},
+{
+"day": 22,
+"week": 4,
+"domain": "performance",
+"title": {
+"en": "S3 performance: prefixes, multipart upload, Transfer Acceleration, byte-range fetch",
+"vi": "Hiệu năng S3: prefix, multipart upload, Transfer Acceleration, byte-range fetch"
+},
+"lab": {
+"en": "Upload a large file with multipart from the CLI and run the Transfer Acceleration speed test",
+"vi": "Upload file lớn bằng multipart từ CLI và chạy bài test tốc độ Transfer Acceleration"
+}
+},
+{
+"day": 23,
+"week": 4,
+"domain": "cost",
+"title": {
+"en": "S3 storage classes, Intelligent-Tiering, lifecycle rules, Storage Lens",
+"vi": "Các lớp lưu trữ S3, Intelligent-Tiering, lifecycle rule, Storage Lens"
+},
+"lab": {
+"en": "Add lifecycle rules for current and noncurrent versions and open the Storage Lens dashboard",
+"vi": "Thêm lifecycle rule cho version hiện tại và version cũ, mở dashboard Storage Lens"
+}
+},
+{
+"day": 24,
+"week": 4,
+"domain": "secure",
+"title": {
+"en": "S3 security: bucket policies, Block Public Access, presigned URLs, Object Lock, encryption",
+"vi": "Bảo mật S3: bucket policy, Block Public Access, presigned URL, Object Lock, mã hoá"
+},
+"lab": {
+"en": "Generate a presigned URL and write a bucket policy that denies uploads without encryption over TLS",
+"vi": "Tạo presigned URL và viết bucket policy từ chối upload không mã hoá hoặc không qua TLS"
+}
+},
+{
+"day": 25,
+"week": 4,
+"domain": "resilient",
+"title": {
+"en": "S3 replication (CRR/SRR), versioning, event notifications",
+"vi": "S3 replication (CRR/SRR), versioning, event notification"
+},
+"lab": {
+"en": "Set up cross-Region replication between two versioned buckets and verify a replicated object",
+"vi": "Cấu hình cross-Region replication giữa hai bucket có versioning và kiểm tra object đã được sao chép"
+}
+},
+{
+"day": 26,
+"week": 4,
+"domain": "resilient",
+"title": {
+"en": "Hybrid storage & data transfer: Storage Gateway, DataSync, Snow Family, Transfer Family",
+"vi": "Lưu trữ hybrid & chuyển dữ liệu: Storage Gateway, DataSync, Snow Family, Transfer Family"
+},
+"lab": {
+"en": "Scenario practice: choose the transfer or hybrid storage service for 8 cases with sizes and deadlines",
+"vi": "Luyện tình huống: chọn dịch vụ chuyển dữ liệu hoặc lưu trữ hybrid cho 8 trường hợp có dung lượng và hạn chót"
+}
+},
+{
+"day": 27,
+"week": 4,
+"domain": "resilient",
+"title": {
+"en": "AWS Backup, cross-Region copies, RPO/RTO and the four DR strategies",
+"vi": "AWS Backup, bản sao cross-Region, RPO/RTO và bốn chiến lược DR"
+},
+"lab": {
+"en": "Create an AWS Backup plan with a cross-Region copy rule for an EBS volume",
+"vi": "Tạo AWS Backup plan có rule sao chép cross-Region cho một EBS volume"
+}
+},
+{
+"day": 28,
+"week": 4,
+"domain": "review",
+"title": {
+"en": "Week 4 review + 15-question scenario quiz (S3 & data transfer)",
+"vi": "Ôn tập tuần 4 + quiz 15 câu tình huống (S3 & chuyển dữ liệu)"
+},
+"lab": {
+"en": "Empty and delete test buckets and replication rules; delete backup recovery points you do not need",
+"vi": "Làm rỗng và xoá bucket thử, replication rule; xoá recovery point không cần"
+}
+},
+{
+"day": 29,
+"week": 5,
+"domain": "resilient",
+"title": {
+"en": "Amazon RDS: Multi-AZ (instance vs cluster), read replicas, backups, RDS Proxy",
+"vi": "Amazon RDS: Multi-AZ (instance vs cluster), read replica, backup, RDS Proxy"
+},
+"lab": {
+"en": "⚠ Launch a small RDS MySQL, add a read replica, promote it, then delete both",
+"vi": "⚠ Chạy một RDS MySQL nhỏ, thêm read replica, promote nó, rồi xoá cả hai"
+}
+},
+{
+"day": 30,
+"week": 5,
+"domain": "performance",
+"title": {
+"en": "Amazon Aurora: storage model, replicas, Global Database, Serverless v2",
+"vi": "Amazon Aurora: mô hình lưu trữ, replica, Global Database, Serverless v2"
+},
+"lab": {
+"en": "⚠ Create an Aurora Serverless v2 cluster with min capacity, connect once, then delete it",
+"vi": "⚠ Tạo cluster Aurora Serverless v2 với capacity tối thiểu, kết nối một lần, rồi xoá"
+}
+},
+{
+"day": 31,
+"week": 5,
+"domain": "performance",
+"title": {
+"en": "DynamoDB design: partition keys, GSI/LSI, capacity modes, DAX, Streams, global tables",
+"vi": "Thiết kế DynamoDB: partition key, GSI/LSI, chế độ capacity, DAX, Streams, global table"
+},
+"lab": {
+"en": "Design a table with a GSI for two access patterns and query both from the CLI",
+"vi": "Thiết kế bảng có GSI cho hai access pattern và truy vấn cả hai từ CLI"
+}
+},
+{
+"day": 32,
+"week": 5,
+"domain": "performance",
+"title": {
+"en": "Caching: ElastiCache (Redis OSS / Valkey vs Memcached), lazy loading vs write-through",
+"vi": "Caching: ElastiCache (Redis OSS / Valkey vs Memcached), lazy loading vs write-through"
+},
+"lab": {
+"en": "Scenario practice: pick the cache engine and strategy for 6 workloads",
+"vi": "Luyện tình huống: chọn engine cache và chiến lược cho 6 workload"
+}
+},
+{
+"day": 33,
+"week": 5,
+"domain": "performance",
+"title": {
+"en": "Purpose-built databases: Redshift, Neptune, DocumentDB, Keyspaces, Timestream, MemoryDB",
+"vi": "Database chuyên dụng: Redshift, Neptune, DocumentDB, Keyspaces, Timestream, MemoryDB"
+},
+"lab": {
+"en": "Decision table: the right database for 10 workloads, with one reason each",
+"vi": "Bảng quyết định: database phù hợp cho 10 workload, mỗi cái một lý do"
+}
+},
+{
+"day": 34,
+"week": 5,
+"domain": "secure",
+"title": {
+"en": "Database security: encryption at rest and in transit, IAM DB auth, Secrets Manager rotation",
+"vi": "Bảo mật database: mã hoá at rest và in transit, IAM DB auth, xoay vòng bằng Secrets Manager"
+},
+"lab": {
+"en": "Store database credentials in Secrets Manager with rotation and read them from the CLI",
+"vi": "Lưu thông tin đăng nhập database trong Secrets Manager có rotation và đọc từ CLI"
+}
+},
+{
+"day": 35,
+"week": 5,
+"domain": "review",
+"title": {
+"en": "Week 5 review + 15-question scenario quiz (databases)",
+"vi": "Ôn tập tuần 5 + quiz 15 câu tình huống (database)"
+},
+"lab": {
+"en": "Check that no RDS/Aurora instance, snapshot or ElastiCache node is still billing",
+"vi": "Kiểm tra không còn RDS/Aurora instance, snapshot hay ElastiCache node nào đang tính tiền"
+}
+},
+{
+"day": 36,
+"week": 6,
+"domain": "resilient",
+"title": {
+"en": "Amazon SQS: standard vs FIFO, visibility timeout, DLQ, long polling",
+"vi": "Amazon SQS: standard vs FIFO, visibility timeout, DLQ, long polling"
+},
+"lab": {
+"en": "Create a queue with a dead-letter queue, make a message fail 3 times and redrive it",
+"vi": "Tạo queue có dead-letter queue, cho một message lỗi 3 lần và redrive nó"
+}
+},
+{
+"day": 37,
+"week": 6,
+"domain": "resilient",
+"title": {
+"en": "SNS fan-out and Amazon EventBridge (rules, buses, Pipes, Scheduler)",
+"vi": "SNS fan-out và Amazon EventBridge (rule, bus, Pipes, Scheduler)"
+},
+"lab": {
+"en": "Fan out one SNS topic to two SQS queues, then route an EventBridge rule to the topic",
+"vi": "Fan out một SNS topic tới hai SQS queue, rồi định tuyến một EventBridge rule tới topic"
+}
+},
+{
+"day": 38,
+"week": 6,
+"domain": "performance",
+"title": {
+"en": "AWS Lambda deep dive: concurrency, provisioned concurrency, VPC access, layers, limits",
+"vi": "AWS Lambda chuyên sâu: concurrency, provisioned concurrency, truy cập VPC, layer, giới hạn"
+},
+"lab": {
+"en": "Set reserved concurrency to 1, invoke the function in parallel and observe throttling",
+"vi": "Đặt reserved concurrency = 1, gọi hàm song song và quan sát throttling"
+}
+},
+{
+"day": 39,
+"week": 6,
+"domain": "performance",
+"title": {
+"en": "Amazon API Gateway: REST vs HTTP vs WebSocket, throttling, caching, authorizers",
+"vi": "Amazon API Gateway: REST vs HTTP vs WebSocket, throttling, caching, authorizer"
+},
+"lab": {
+"en": "Build an HTTP API with a Lambda integration and a Cognito JWT authorizer",
+"vi": "Dựng HTTP API tích hợp Lambda và JWT authorizer của Cognito"
+}
+},
+{
+"day": 40,
+"week": 6,
+"domain": "resilient",
+"title": {
+"en": "Orchestration: Step Functions, AppSync, Amazon MQ",
+"vi": "Điều phối: Step Functions, AppSync, Amazon MQ"
+},
+"lab": {
+"en": "Build a Step Functions state machine with Retry and Catch around a failing Lambda",
+"vi": "Dựng state machine Step Functions có Retry và Catch quanh một Lambda bị lỗi"
+}
+},
+{
+"day": 41,
+"week": 6,
+"domain": "performance",
+"title": {
+"en": "Streaming: Kinesis Data Streams vs Data Firehose vs MSK",
+"vi": "Streaming: Kinesis Data Streams vs Data Firehose vs MSK"
+},
+"lab": {
+"en": "Send test records through Data Firehose into S3 and read the delivered files",
+"vi": "Gửi bản ghi thử qua Data Firehose vào S3 và đọc các file được giao"
+}
+},
+{
+"day": 42,
+"week": 6,
+"domain": "review",
+"title": {
+"en": "Week 6 review + 15-question scenario quiz (decoupling & serverless)",
+"vi": "Ôn tập tuần 6 + quiz 15 câu tình huống (decoupling & serverless)"
+},
+"lab": {
+"en": "Delete queues, topics, APIs, state machines and Firehose streams you created",
+"vi": "Xoá queue, topic, API, state machine và Firehose stream đã tạo"
+}
+},
+{
+"day": 43,
+"week": 7,
+"domain": "performance",
+"title": {
+"en": "Containers: ECS on EC2 vs Fargate, EKS, ECR, App Runner",
+"vi": "Container: ECS trên EC2 vs Fargate, EKS, ECR, App Runner"
+},
+"lab": {
+"en": "⚠ Push an image to ECR and run it as an ECS Fargate service behind an ALB, then delete it",
+"vi": "⚠ Đẩy image lên ECR và chạy nó thành ECS Fargate service sau ALB, rồi xoá"
+}
+},
+{
+"day": 44,
+"week": 7,
+"domain": "resilient",
+"title": {
+"en": "Deployment strategies: rolling, blue/green, canary (CodeDeploy, ECS, Lambda aliases)",
+"vi": "Chiến lược triển khai: rolling, blue/green, canary (CodeDeploy, ECS, Lambda alias)"
+},
+"lab": {
+"en": "Shift 10% of traffic to a new Lambda version with a weighted alias, then roll back",
+"vi": "Chuyển 10% lưu lượng sang version Lambda mới bằng alias có trọng số, rồi rollback"
+}
+},
+{
+"day": 45,
+"week": 7,
+"domain": "resilient",
+"title": {
+"en": "Infrastructure as Code for architects: CloudFormation stacks, StackSets, drift, Beanstalk",
+"vi": "IaC cho kiến trúc sư: CloudFormation stack, StackSets, drift, Beanstalk"
+},
+"lab": {
+"en": "Deploy a VPC + EC2 stack, change a resource by hand, detect drift, then delete the stack",
+"vi": "Triển khai stack VPC + EC2, sửa tay một tài nguyên, phát hiện drift, rồi xoá stack"
+}
+},
+{
+"day": 46,
+"week": 7,
+"domain": "performance",
+"title": {
+"en": "Analytics architectures: Athena, Glue, Lake Formation, EMR, Redshift Spectrum, QuickSight",
+"vi": "Kiến trúc analytics: Athena, Glue, Lake Formation, EMR, Redshift Spectrum, QuickSight"
+},
+"lab": {
+"en": "Run a Glue crawler on CSV files in S3 and query the table with Athena",
+"vi": "Chạy Glue crawler trên file CSV trong S3 và truy vấn bảng bằng Athena"
+}
+},
+{
+"day": 47,
+"week": 7,
+"domain": "performance",
+"title": {
+"en": "AI/ML services for architects: SageMaker, Bedrock, Rekognition, Textract, Comprehend, Transcribe",
+"vi": "Dịch vụ AI/ML cho kiến trúc sư: SageMaker, Bedrock, Rekognition, Textract, Comprehend, Transcribe"
+},
+"lab": {
+"en": "Extract text from a sample invoice with Textract from the CLI",
+"vi": "Trích văn bản từ một hoá đơn mẫu bằng Textract qua CLI"
+}
+},
+{
+"day": 48,
+"week": 7,
+"domain": "cost",
+"title": {
+"en": "Migration: 7 Rs, Application Migration Service, DMS & SCT, Migration Hub",
+"vi": "Migration: 7 R, Application Migration Service, DMS & SCT, Migration Hub"
+},
+"lab": {
+"en": "Scenario practice: pick the R strategy and the migration service for 8 applications",
+"vi": "Luyện tình huống: chọn chiến lược R và dịch vụ migration cho 8 ứng dụng"
+}
+},
+{
+"day": 49,
+"week": 7,
+"domain": "review",
+"title": {
+"en": "Week 7 review + 15-question scenario quiz (containers, IaC, analytics, migration)",
+"vi": "Ôn tập tuần 7 + quiz 15 câu tình huống (container, IaC, analytics, migration)"
+},
+"lab": {
+"en": "Delete ECS services, ECR images, CloudFormation stacks and Glue/Athena test resources",
+"vi": "Xoá ECS service, image ECR, CloudFormation stack và tài nguyên thử Glue/Athena"
+}
+},
+{
+"day": 50,
+"week": 8,
+"domain": "secure",
+"title": {
+"en": "Edge and network protection: AWS WAF, Shield Advanced, Firewall Manager",
+"vi": "Bảo vệ edge và mạng: AWS WAF, Shield Advanced, Firewall Manager"
+},
+"lab": {
+"en": "Attach a WAF web ACL with a rate-based rule to a CloudFront distribution",
+"vi": "Gắn WAF web ACL có rate-based rule vào một CloudFront distribution"
+}
+},
+{
+"day": 51,
+"week": 8,
+"domain": "secure",
+"title": {
+"en": "Threat detection: GuardDuty, Inspector, Macie, Security Hub, Detective",
+"vi": "Phát hiện mối đe doạ: GuardDuty, Inspector, Macie, Security Hub, Detective"
+},
+"lab": {
+"en": "Enable GuardDuty (trial), generate sample findings and send high-severity ones to SNS via EventBridge",
+"vi": "Bật GuardDuty (dùng thử), tạo finding mẫu và gửi finding mức cao tới SNS qua EventBridge"
+}
+},
+{
+"day": 52,
+"week": 8,
+"domain": "secure",
+"title": {
+"en": "Secrets and certificates: ACM, Secrets Manager vs Parameter Store",
+"vi": "Secret và chứng chỉ: ACM, Secrets Manager vs Parameter Store"
+},
+"lab": {
+"en": "Store one value in Parameter Store and one in Secrets Manager; compare cost, rotation and access",
+"vi": "Lưu một giá trị trong Parameter Store và một trong Secrets Manager; so sánh chi phí, rotation và truy cập"
+}
+},
+{
+"day": 53,
+"week": 8,
+"domain": "secure",
+"title": {
+"en": "Auditing: CloudTrail (organization trails, data events), AWS Config rules and remediation",
+"vi": "Kiểm toán: CloudTrail (organization trail, data event), AWS Config rule và khắc phục"
+},
+"lab": {
+"en": "Add a Config rule for public S3 buckets with automatic remediation",
+"vi": "Thêm Config rule cho S3 bucket công khai với khắc phục tự động"
+}
+},
+{
+"day": 54,
+"week": 8,
+"domain": "resilient",
+"title": {
+"en": "Observability: CloudWatch metrics, alarms, Logs Insights, composite alarms, X-Ray",
+"vi": "Quan sát hệ thống: CloudWatch metric, alarm, Logs Insights, composite alarm, X-Ray"
+},
+"lab": {
+"en": "Create a composite alarm from two alarms and a Logs Insights query for errors",
+"vi": "Tạo composite alarm từ hai alarm và một truy vấn Logs Insights tìm lỗi"
+}
+},
+{
+"day": 55,
+"week": 8,
+"domain": "secure",
+"title": {
+"en": "Data protection architectures: encryption everywhere, data classification, least privilege at scale",
+"vi": "Kiến trúc bảo vệ dữ liệu: mã hoá mọi nơi, phân loại dữ liệu, least privilege ở quy mô lớn"
+},
+"lab": {
+"en": "Scenario practice: secure a 3-tier app end to end and list every control you used",
+"vi": "Luyện tình huống: bảo mật một app 3 tầng từ đầu đến cuối và liệt kê mọi biện pháp đã dùng"
+}
+},
+{
+"day": 56,
+"week": 8,
+"domain": "review",
+"title": {
+"en": "Week 8 review + 15-question scenario quiz (security services)",
+"vi": "Ôn tập tuần 8 + quiz 15 câu tình huống (dịch vụ bảo mật)"
+},
+"lab": {
+"en": "Disable trials you do not want to keep (GuardDuty, Macie, Inspector) and remove WAF web ACLs",
+"vi": "Tắt các bản dùng thử không muốn giữ (GuardDuty, Macie, Inspector) và xoá WAF web ACL"
+}
+},
+{
+"day": 57,
+"week": 9,
+"domain": "resilient",
+"title": {
+"en": "Designing for high availability: multi-AZ, stateless tiers, session state, multi-Region",
+"vi": "Thiết kế high availability: multi-AZ, tầng stateless, session state, multi-Region"
+},
+"lab": {
+"en": "Move web sessions into DynamoDB so any instance in the ASG can serve any user",
+"vi": "Chuyển session web vào DynamoDB để mọi instance trong ASG phục vụ được mọi người dùng"
+}
+},
+{
+"day": 58,
+"week": 9,
+"domain": "resilient",
+"title": {
+"en": "DR in depth: backup & restore, pilot light, warm standby, multi-site active/active",
+"vi": "DR chuyên sâu: backup & restore, pilot light, warm standby, multi-site active/active"
+},
+"lab": {
+"en": "Build a pilot-light copy in a second Region and fail over with Route 53",
+"vi": "Dựng bản pilot light ở Region thứ hai và failover bằng Route 53"
+}
+},
+{
+"day": 59,
+"week": 9,
+"domain": "resilient",
+"title": {
+"en": "Loose coupling patterns: queues, events, idempotency, retries with backoff",
+"vi": "Mẫu loose coupling: queue, event, idempotency, retry với backoff"
+},
+"lab": {
+"en": "Scenario practice: redesign 5 tightly coupled systems with queues or events",
+"vi": "Luyện tình huống: thiết kế lại 5 hệ thống gắn chặt bằng queue hoặc event"
+}
+},
+{
+"day": 60,
+"week": 9,
+"domain": "resilient",
+"title": {
+"en": "Capstone A: highly available 3-tier web app (ALB + ASG + Aurora + ElastiCache)",
+"vi": "Capstone A: web app 3 tầng high availability (ALB + ASG + Aurora + ElastiCache)"
+},
+"lab": {
+"en": "⚠ Build it with CloudFormation, kill one AZ's instances, watch it recover, then delete the stack",
+"vi": "⚠ Dựng bằng CloudFormation, tắt instance ở một AZ, xem hệ thống tự phục hồi, rồi xoá stack"
+}
+},
+{
+"day": 61,
+"week": 9,
+"domain": "performance",
+"title": {
+"en": "Caching at every layer: CloudFront, API Gateway, ElastiCache, DAX",
+"vi": "Caching ở mọi tầng: CloudFront, API Gateway, ElastiCache, DAX"
+},
+"lab": {
+"en": "Scenario practice: place the right cache for 6 latency problems",
+"vi": "Luyện tình huống: đặt cache đúng chỗ cho 6 vấn đề độ trễ"
+}
+},
+{
+"day": 62,
+"week": 9,
+"domain": "performance",
+"title": {
+"en": "Edge and hybrid compute: Outposts, Local Zones, Wavelength, Snow edge compute",
+"vi": "Compute edge và hybrid: Outposts, Local Zones, Wavelength, Snow edge compute"
+},
+"lab": {
+"en": "Scenario practice: choose edge or hybrid compute for 6 latency and data-residency cases",
+"vi": "Luyện tình huống: chọn compute edge hoặc hybrid cho 6 trường hợp về độ trễ và lưu trú dữ liệu"
+}
+},
+{
+"day": 63,
+"week": 9,
+"domain": "review",
+"title": {
+"en": "Week 9 review + 15-question scenario quiz (resilient design)",
+"vi": "Ôn tập tuần 9 + quiz 15 câu tình huống (thiết kế resilient)"
+},
+"lab": {
+"en": "Confirm the capstone stack and second-Region resources are deleted",
+"vi": "Xác nhận stack capstone và tài nguyên ở Region thứ hai đã được xoá"
+}
+},
+{
+"day": 64,
+"week": 10,
+"domain": "cost",
+"title": {
+"en": "Cost-optimized compute: right-sizing, Compute Optimizer, Graviton, Spot, Savings Plans",
+"vi": "Tối ưu chi phí compute: right-sizing, Compute Optimizer, Graviton, Spot, Savings Plans"
+},
+"lab": {
+"en": "Open Compute Optimizer, read one recommendation and price the change",
+"vi": "Mở Compute Optimizer, đọc một gợi ý và tính giá của thay đổi đó"
+}
+},
+{
+"day": 65,
+"week": 10,
+"domain": "cost",
+"title": {
+"en": "Cost-optimized storage: S3 classes, EBS gp3, EFS lifecycle, archive tiers",
+"vi": "Tối ưu chi phí lưu trữ: lớp S3, EBS gp3, EFS lifecycle, tầng lưu trữ archive"
+},
+"lab": {
+"en": "Price 10 TB for one year in 4 storage options with the Pricing Calculator",
+"vi": "Tính giá 10 TB trong một năm với 4 lựa chọn lưu trữ bằng Pricing Calculator"
+}
+},
+{
+"day": 66,
+"week": 10,
+"domain": "cost",
+"title": {
+"en": "Network costs: data transfer pricing, NAT Gateway vs VPC endpoints, CloudFront",
+"vi": "Chi phí mạng: giá truyền dữ liệu, NAT Gateway vs VPC endpoint, CloudFront"
+},
+"lab": {
+"en": "Estimate the monthly cost of 1 TB S3 traffic through a NAT Gateway vs a gateway endpoint",
+"vi": "Ước tính chi phí hằng tháng của 1 TB lưu lượng S3 qua NAT Gateway so với gateway endpoint"
+}
+},
+{
+"day": 67,
+"week": 10,
+"domain": "cost",
+"title": {
+"en": "Cost-optimized databases: Aurora Serverless, DynamoDB on-demand vs provisioned, reserved DB instances",
+"vi": "Tối ưu chi phí database: Aurora Serverless, DynamoDB on-demand vs provisioned, reserved DB instance"
+},
+"lab": {
+"en": "Compare DynamoDB on-demand and provisioned cost for a steady and a spiky workload",
+"vi": "So sánh chi phí DynamoDB on-demand và provisioned cho workload ổn định và workload tăng đột biến"
+}
+},
+{
+"day": 68,
+"week": 10,
+"domain": "cost",
+"title": {
+"en": "Cost governance: Cost Explorer, Budgets actions, Cost and Usage Reports, tags, Anomaly Detection",
+"vi": "Quản trị chi phí: Cost Explorer, Budgets action, Cost and Usage Report, tag, Anomaly Detection"
+},
+"lab": {
+"en": "Create a budget action that applies a deny policy when a test budget is exceeded",
+"vi": "Tạo budget action áp một deny policy khi budget thử bị vượt"
+}
+},
+{
+"day": 69,
+"week": 10,
+"domain": "cost",
+"title": {
+"en": "Capstone B: serverless app (CloudFront + S3 + API Gateway + Lambda + DynamoDB) with a cost estimate",
+"vi": "Capstone B: app serverless (CloudFront + S3 + API Gateway + Lambda + DynamoDB) kèm ước tính chi phí"
+},
+"lab": {
+"en": "Deploy it with SAM or CloudFormation, write its monthly cost estimate, then delete it",
+"vi": "Triển khai bằng SAM hoặc CloudFormation, viết ước tính chi phí hằng tháng, rồi xoá"
+}
+},
+{
+"day": 70,
+"week": 10,
+"domain": "review",
+"title": {
+"en": "Week 10 review + 15-question scenario quiz (cost optimization)",
+"vi": "Ôn tập tuần 10 + quiz 15 câu tình huống (tối ưu chi phí)"
+},
+"lab": {
+"en": "Final cost check of everything from Weeks 1–10; remove budget actions you no longer need",
+"vi": "Kiểm tra chi phí lần cuối cho mọi thứ từ tuần 1–10; xoá budget action không còn cần"
+}
+},
+{
+"day": 71,
+"week": 11,
+"domain": "secure",
+"title": {
+"en": "Scenario mastery: secure architectures (20 questions)",
+"vi": "Luyện tình huống: kiến trúc bảo mật (20 câu)"
+},
+"lab": {
+"en": "Write a one-line rule for every question you missed",
+"vi": "Viết một quy tắc một dòng cho mỗi câu đã sai"
+}
+},
+{
+"day": 72,
+"week": 11,
+"domain": "resilient",
+"title": {
+"en": "Scenario mastery: resilient architectures (20 questions)",
+"vi": "Luyện tình huống: kiến trúc resilient (20 câu)"
+},
+"lab": {
+"en": "Write a one-line rule for every question you missed",
+"vi": "Viết một quy tắc một dòng cho mỗi câu đã sai"
+}
+},
+{
+"day": 73,
+"week": 11,
+"domain": "performance",
+"title": {
+"en": "Scenario mastery: high-performing architectures (20 questions)",
+"vi": "Luyện tình huống: kiến trúc hiệu năng cao (20 câu)"
+},
+"lab": {
+"en": "Write a one-line rule for every question you missed",
+"vi": "Viết một quy tắc một dòng cho mỗi câu đã sai"
+}
+},
+{
+"day": 74,
+"week": 11,
+"domain": "cost",
+"title": {
+"en": "Scenario mastery: cost-optimized architectures (20 questions)",
+"vi": "Luyện tình huống: kiến trúc tối ưu chi phí (20 câu)"
+},
+"lab": {
+"en": "Write a one-line rule for every question you missed",
+"vi": "Viết một quy tắc một dòng cho mỗi câu đã sai"
+}
+},
+{
+"day": 75,
+"week": 11,
+"domain": "performance",
+"title": {
+"en": "Service comparisons: the 'X vs Y' pairs that decide SAA questions",
+"vi": "So sánh dịch vụ: các cặp 'X vs Y' quyết định câu hỏi SAA"
+},
+"lab": {
+"en": "Build a comparison sheet of 20 pairs (SQS vs SNS vs EventBridge, EFS vs FSx, ALB vs NLB…)",
+"vi": "Làm bảng so sánh 20 cặp (SQS vs SNS vs EventBridge, EFS vs FSx, ALB vs NLB…)"
+}
+},
+{
+"day": 76,
+"week": 11,
+"domain": "secure",
+"title": {
+"en": "Governance at scale: Control Tower guardrails, SCP patterns, RAM sharing, tagging strategy",
+"vi": "Quản trị ở quy mô lớn: guardrail Control Tower, mẫu SCP, chia sẻ RAM, chiến lược tag"
+},
+"lab": {
+"en": "Design an OU structure with SCPs and shared VPC subnets for a 3-team company",
+"vi": "Thiết kế cấu trúc OU với SCP và subnet VPC dùng chung cho công ty có 3 nhóm"
+}
+},
+{
+"day": 77,
+"week": 11,
+"domain": "review",
+"title": {
+"en": "Week 11 review + 30-question mixed scenario quiz",
+"vi": "Ôn tập tuần 11 + quiz 30 câu tình huống tổng hợp"
+},
+"lab": {
+"en": "Speed drill: 40 scenario stems in 20 minutes, name the key requirement only",
+"vi": "Luyện tốc độ: 40 đề bài tình huống trong 20 phút, chỉ nêu yêu cầu chính"
+}
+},
+{
+"day": 78,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock exam 1 (65 questions, 130 minutes)",
+"vi": "Thi thử 1 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề thi thử trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 79,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock 1 review: Design Secure Architectures",
+"vi": "Chữa thi thử 1: Design Secure Architectures"
+},
+"lab": {
+"en": "Rewrite notes for every missed security question",
+"vi": "Viết lại ghi chú cho mọi câu bảo mật đã sai"
+}
+},
+{
+"day": 80,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock 1 review: Design Resilient Architectures",
+"vi": "Chữa thi thử 1: Design Resilient Architectures"
+},
+"lab": {
+"en": "Rewrite notes for every missed resilience question",
+"vi": "Viết lại ghi chú cho mọi câu resilient đã sai"
+}
+},
+{
+"day": 81,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock exam 2 (65 questions, 130 minutes)",
+"vi": "Thi thử 2 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Target ≥ 75%; compare your domain scores with Mock 1",
+"vi": "Mục tiêu ≥ 75%; so sánh điểm từng domain với thi thử 1"
+}
+},
+{
+"day": 82,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock 2 review: High-Performing & Cost-Optimized Architectures",
+"vi": "Chữa thi thử 2: High-Performing & Cost-Optimized Architectures"
+},
+"lab": {
+"en": "Rewrite notes for every missed performance and cost question",
+"vi": "Viết lại ghi chú cho mọi câu hiệu năng và chi phí đã sai"
+}
+},
+{
+"day": 83,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Architecture diagrams: redraw the 10 reference architectures from memory",
+"vi": "Sơ đồ kiến trúc: vẽ lại 10 kiến trúc tham chiếu theo trí nhớ"
+},
+"lab": {
+"en": "Redraw each capstone and DR pattern, then check it against your notes",
+"vi": "Vẽ lại từng capstone và mẫu DR, rồi đối chiếu với ghi chú"
+}
+},
+{
+"day": 84,
+"week": 12,
+"domain": "review",
+"title": {
+"en": "Week 12 review: weakest domain deep dive",
+"vi": "Ôn tập tuần 12: đào sâu domain yếu nhất"
+},
+"lab": {
+"en": "Redo the 30 hardest questions you have missed so far",
+"vi": "Làm lại 30 câu khó nhất bạn từng sai"
+}
+},
+{
+"day": 85,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Mock exam 3 (65 questions, 130 minutes)",
+"vi": "Thi thử 3 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Target ≥ 80%; log the time you spent per question",
+"vi": "Mục tiêu ≥ 80%; ghi lại thời gian mỗi câu"
+}
+},
+{
+"day": 86,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Weak-area review: the services you still mix up",
+"vi": "Ôn phần yếu: các dịch vụ bạn vẫn còn nhầm"
+},
+"lab": {
+"en": "Make flashcards for every pair you confused in Mock 3",
+"vi": "Làm flashcard cho mọi cặp bạn đã nhầm ở thi thử 3"
+}
+},
+{
+"day": 87,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Final mock exam 4 (65 questions, 130 minutes)",
+"vi": "Thi thử cuối 4 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Target ≥ 80% under the full 130 minutes",
+"vi": "Mục tiêu ≥ 80% trong đủ 130 phút"
+}
+},
+{
+"day": 88,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Key numbers & limits summary sheet",
+"vi": "Bảng tóm tắt các con số & giới hạn quan trọng"
+},
+"lab": {
+"en": "One page: retention periods, timeouts, sizes and SLAs the exam uses",
+"vi": "Một trang: thời gian lưu, timeout, kích thước và SLA mà đề hay dùng"
+}
+},
+{
+"day": 89,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Exam-day strategy and booking",
+"vi": "Chiến lược ngày thi và đặt lịch"
+},
+"lab": {
+"en": "Book the exam (Pearson VUE), check your ID and plan time: about 2 minutes per question",
+"vi": "Đặt lịch thi (Pearson VUE), kiểm tra giấy tờ và chia thời gian: khoảng 2 phút mỗi câu"
+}
+},
+{
+"day": 90,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Exam day: light review & take SAA-C03",
+"vi": "Ngày thi: ôn nhẹ & thi SAA-C03"
+},
+"lab": {
+"en": "Read your summary sheet once, then pass the exam (720/1000)",
+"vi": "Đọc bảng tóm tắt một lần, rồi đi thi và đậu (720/1000)"
+}
+}
+]

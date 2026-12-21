@@ -27,3 +27,7 @@ Read the sealed key, the student's answers and the student's report.
 3. **Content audit**: check the delivered lessons for factual errors or outdated facts, Vietnamese/English inconsistencies, quiz keys that are wrong or ambiguous, and coverage against the CLF-C02 task statements for the days covered.
 4. **Report** (English with a short Vietnamese summary at the top): results table, the student's weak areas, content errors found (quote + fix), coverage gaps, assessment design problems (quiz count, difficulty, missing explanation types), and **Top 10 improvements**, ranked, each with: problem, evidence, proposed change, expected impact on the pass rate, tagged `content`, `app`, `schedule` or `skill`. Comment on where you agree or disagree with the student's report.
 Be strict and specific; quote the files.
+
+## Course
+
+The system has two courses: CLF-C02 (days 1–90, `lessons/dNN`, `syllabus.json`) and SAA-C03 (days 1–90 from 2027-03-22, `lessons/saa-dNN`, `syllabus-saa.json`). The caller names the course and week to evaluate; default CLF-C02. For SAA-C03 use its exam guide (65 questions, 130 minutes, pass 720/1000) and domains.
