@@ -1,7 +1,7 @@
 D1|W1|concepts|What is cloud computing? CLF-C02 exam overview|LAB: Create an AWS account, enable MFA on root, create a billing alarm ($5) and a zero-spend budget
 D2|W1|concepts|Deployment models & service models (IaaS/PaaS/SaaS)|LAB: Map 10 real products to IaaS/PaaS/SaaS and public/private/hybrid in a table
 D3|W1|concepts|Six advantages of cloud & economics (CapEx vs OpEx)|LAB: Use AWS Pricing Calculator to estimate a 2-server web app vs on-prem cost
-D4|W1|concepts|AWS Global Infrastructure: Regions, AZs, Edge, Local Zones|LAB: Explore the console region selector; list 3 services that are global vs regional
+D4|W1|tech|AWS Global Infrastructure: Regions, AZs, Edge, Local Zones|LAB: Explore the console region selector; list 3 services that are global vs regional
 D5|W1|security|IAM fundamentals: users, groups, policies|LAB: Create an admin IAM user + group, stop using root, sign in with the IAM user
 D6|W1|tech|Ways to access AWS: Console, CLI, SDK, CloudShell|LAB: Install AWS CLI v2, create access keys for the IAM user, run aws sts get-caller-identity
 D7|W1|review|Week 1 review + 15-question quiz|LAB: Redo: billing alarm check, IAM user login, CLI identity
@@ -12,7 +12,7 @@ D11|W2|security|Shared Responsibility Model|LAB: Classify 12 tasks (patch OS, ph
 D12|W2|concepts|AWS Well-Architected Framework: 6 pillars|LAB: Open the Well-Architected Tool and start a review of a sample workload
 D13|W2|concepts|AWS Cloud Adoption Framework (CAF) perspectives|LAB: Write 1 sentence per CAF perspective for a company moving to AWS
 D14|W2|review|Week 2 review + 20-question quiz|LAB: Audit your IAM: who has admin? is MFA on everywhere?
-D15|W3|tech|Amazon EC2 basics: instances, AMIs, instance types|LAB: Launch a t2.micro/t3.micro Amazon Linux instance (Free Tier)
+D15|W3|tech|Amazon EC2 basics: instances, AMIs, instance types|LAB: Launch a micro Amazon Linux instance of a Free Tier eligible type (t3.micro or the type the console marks), then stop it
 D16|W3|tech|EC2 user data: host a website on EC2|LAB: Launch EC2 with user data installing nginx + custom index.html, attach the Day 9 role
 D17|W3|security|Security Groups, key pairs, SSH & Session Manager|LAB: Restrict SSH to your IP, then connect with EC2 Instance Connect / Session Manager
 D18|W3|tech|EBS volumes, snapshots, AMIs, instance store|LAB: Create a snapshot, build a custom AMI from your web server, launch a copy
@@ -41,7 +41,7 @@ D40|W6|tech|Amazon Route 53: DNS, routing policies, health checks|LAB: Create a 
 D41|W6|tech|CloudFront & Global Accelerator|LAB: Put CloudFront in front of your S3 website (Day 31)
 D42|W6|review|Week 6 review + quiz; delete NAT Gateway|LAB: Delete NAT gateways and EIPs (they cost money hourly)
 D43|W7|tech|Databases on AWS: relational vs NoSQL, managed vs self-managed|LAB: Decision table: which DB for 8 workloads
-D44|W7|tech|Amazon RDS & Aurora: Multi-AZ, read replicas, backups|LAB: Launch a Free Tier RDS MySQL, connect from EC2
+D44|W7|tech|Amazon RDS & Aurora: Multi-AZ, read replicas, backups|LAB: Launch the smallest Free Tier eligible RDS MySQL, connect from EC2, check your credit balance, then delete it
 D45|W7|tech|Amazon DynamoDB: tables, keys, on-demand capacity|LAB: Create a DynamoDB table, put/get items with the CLI
 D46|W7|tech|ElastiCache, Redshift, Neptune, DocumentDB, Keyspaces, QLDB, Timestream|LAB: Flashcards: one use case per database service
 D47|W7|tech|Database Migration Service & Schema Conversion Tool|LAB: Scenario practice: homogeneous vs heterogeneous migration
@@ -75,9 +75,9 @@ D74|W11|tech|Developer tools: CodeCommit/CodeBuild/CodeDeploy/CodePipeline, X-Ra
 D75|W11|tech|End-user & business apps: WorkSpaces, AppStream, Connect, SES, Pinpoint|LAB: Flashcards for 10 'odd' services that appear on the exam
 D76|W11|tech|IoT, Outposts, Wavelength, Local Zones, Ground Station|LAB: Scenario practice: edge & hybrid services
 D77|W11|review|Week 11 review + quiz|LAB: Service-name speed drill: 60 services in 10 minutes
-D78|W12|billing|Pricing fundamentals & AWS Free Tier|LAB: Find 5 always-free and 5 12-month-free offers
+D78|W12|billing|Pricing fundamentals & AWS Free Tier (credit-based since July 2025)|LAB: Check your Free Tier plan and remaining credits; list 5 always-free offers and what is charged by the hour
 D79|W12|billing|Billing tools: Cost Explorer, Budgets, CUR, Cost Anomaly Detection, tags|LAB: Activate cost allocation tags, view cost by tag in Cost Explorer
-D80|W12|billing|AWS Support plans, TAM, Concierge, IQ, Marketplace, Partner Network|LAB: Compare Basic/Developer/Business/Enterprise On-Ramp/Enterprise in a table
+D80|W12|billing|AWS Support plans, TAM, Concierge, IQ, Marketplace, Partner Network|LAB: Compare the current AWS Support plans in a table (check the live AWS Support page, plans change)
 D81|W12|billing|Consolidated billing, Organizations pricing, Savings Plans strategy|LAB: Calculate savings for a 1-year Compute Savings Plan scenario
 D82|W12|tech|Capstone 1: auto-scaling web app (ALB + ASG + RDS + S3 + CloudFront)|LAB: Build the full stack, load test, watch scaling, document the architecture
 D83|W12|tech|Capstone 2: serverless backend (API Gateway + Lambda + DynamoDB + Cognito)|LAB: Add auth with Cognito, deploy with CloudFormation/SAM, then tear everything down

@@ -7,7 +7,10 @@
 "en": "What is cloud computing? CLF-C02 exam overview",
 "vi": "Điện toán đám mây là gì? Tổng quan kỳ thi CLF-C02"
 },
-"lab": "Create an AWS account, enable MFA on root, create a billing alarm ($5) and a zero-spend budget"
+"lab": {
+"en": "Create an AWS account, enable MFA on root, create a billing alarm ($5) and a zero-spend budget",
+"vi": "Tạo tài khoản AWS, bật MFA cho root, tạo billing alarm ($5) và zero-spend budget"
+}
 },
 {
 "day": 2,
@@ -17,7 +20,10 @@
 "en": "Deployment models & service models (IaaS/PaaS/SaaS)",
 "vi": "Mô hình triển khai & mô hình dịch vụ (IaaS/PaaS/SaaS)"
 },
-"lab": "Map 10 real products to IaaS/PaaS/SaaS and public/private/hybrid in a table"
+"lab": {
+"en": "Map 10 real products to IaaS/PaaS/SaaS and public/private/hybrid in a table",
+"vi": "Xếp 10 sản phẩm thực tế vào IaaS/PaaS/SaaS và public/private/hybrid trong một bảng"
+}
 },
 {
 "day": 3,
@@ -27,17 +33,23 @@
 "en": "Six advantages of cloud & economics (CapEx vs OpEx)",
 "vi": "6 lợi ích của cloud & kinh tế học (CapEx vs OpEx)"
 },
-"lab": "Use AWS Pricing Calculator to estimate a 2-server web app vs on-prem cost"
+"lab": {
+"en": "Use AWS Pricing Calculator to estimate a 2-server web app vs on-prem cost",
+"vi": "Dùng AWS Pricing Calculator ước tính chi phí web app 2 server so với on-premises"
+}
 },
 {
 "day": 4,
 "week": 1,
-"domain": "concepts",
+"domain": "tech",
 "title": {
 "en": "AWS Global Infrastructure: Regions, AZs, Edge, Local Zones",
 "vi": "Hạ tầng toàn cầu AWS: Region, AZ, Edge, Local Zone"
 },
-"lab": "Explore the console region selector; list 3 services that are global vs regional"
+"lab": {
+"en": "Explore the console region selector; list 3 services that are global vs regional",
+"vi": "Khám phá bộ chọn Region trên console; liệt kê 3 dịch vụ global và 3 dịch vụ regional"
+}
 },
 {
 "day": 5,
@@ -47,7 +59,10 @@
 "en": "IAM fundamentals: users, groups, policies",
 "vi": "IAM cơ bản: user, group, policy"
 },
-"lab": "Create an admin IAM user + group, stop using root, sign in with the IAM user"
+"lab": {
+"en": "Create an admin IAM user + group, stop using root, sign in with the IAM user",
+"vi": "Tạo IAM user quản trị + group, ngừng dùng root, đăng nhập bằng IAM user"
+}
 },
 {
 "day": 6,
@@ -57,7 +72,10 @@
 "en": "Ways to access AWS: Console, CLI, SDK, CloudShell",
 "vi": "Cách truy cập AWS: Console, CLI, SDK, CloudShell"
 },
-"lab": "Install AWS CLI v2, create access keys for the IAM user, run aws sts get-caller-identity"
+"lab": {
+"en": "Install AWS CLI v2, create access keys for the IAM user, run aws sts get-caller-identity",
+"vi": "Cài AWS CLI v2, tạo access key cho IAM user, chạy aws sts get-caller-identity"
+}
 },
 {
 "day": 7,
@@ -67,7 +85,10 @@
 "en": "Week 1 review + 15-question quiz",
 "vi": "Ôn tập tuần 1 + quiz 15 câu"
 },
-"lab": "Redo: billing alarm check, IAM user login, CLI identity"
+"lab": {
+"en": "Redo: billing alarm check, IAM user login, CLI identity",
+"vi": "Làm lại: kiểm tra billing alarm, đăng nhập IAM user, danh tính CLI"
+}
 },
 {
 "day": 8,
@@ -77,7 +98,10 @@
 "en": "IAM policies in depth: JSON, least privilege",
 "vi": "IAM policy chi tiết: JSON, quyền tối thiểu"
 },
-"lab": "Write a custom policy allowing read-only access to one S3 bucket; test with policy simulator"
+"lab": {
+"en": "Write a custom policy allowing read-only access to one S3 bucket; test with policy simulator",
+"vi": "Viết policy tự tạo chỉ cho đọc một S3 bucket; kiểm tra bằng policy simulator"
+}
 },
 {
 "day": 9,
@@ -87,7 +111,10 @@
 "en": "IAM roles & temporary credentials (STS)",
 "vi": "IAM role & thông tin xác thực tạm thời (STS)"
 },
-"lab": "Create a role for EC2 with S3 read access (used later on Day 16)"
+"lab": {
+"en": "Create a role for EC2 with S3 read access (used later on Day 16)",
+"vi": "Tạo role cho EC2 có quyền đọc S3 (dùng lại ở Ngày 16)"
+}
 },
 {
 "day": 10,
@@ -97,7 +124,10 @@
 "en": "MFA, password policy, IAM Access Analyzer, credential report",
 "vi": "MFA, chính sách mật khẩu, IAM Access Analyzer, credential report"
 },
-"lab": "Set an account password policy, download the credential report"
+"lab": {
+"en": "Set an account password policy, download the credential report",
+"vi": "Đặt password policy cho tài khoản, tải credential report"
+}
 },
 {
 "day": 11,
@@ -107,7 +137,10 @@
 "en": "Shared Responsibility Model",
 "vi": "Mô hình trách nhiệm chia sẻ"
 },
-"lab": "Classify 12 tasks (patch OS, physical security, encryption…) into AWS vs customer for EC2, RDS, Lambda"
+"lab": {
+"en": "Classify 12 tasks (patch OS, physical security, encryption…) into AWS vs customer for EC2, RDS, Lambda",
+"vi": "Phân loại 12 việc (vá OS, an ninh vật lý, mã hoá…) cho AWS hay khách hàng với EC2, RDS, Lambda"
+}
 },
 {
 "day": 12,
@@ -117,7 +150,10 @@
 "en": "AWS Well-Architected Framework: 6 pillars",
 "vi": "AWS Well-Architected Framework: 6 trụ cột"
 },
-"lab": "Open the Well-Architected Tool and start a review of a sample workload"
+"lab": {
+"en": "Open the Well-Architected Tool and start a review of a sample workload",
+"vi": "Mở Well-Architected Tool và bắt đầu review một workload mẫu"
+}
 },
 {
 "day": 13,
@@ -127,7 +163,10 @@
 "en": "AWS Cloud Adoption Framework (CAF) perspectives",
 "vi": "AWS Cloud Adoption Framework (CAF)"
 },
-"lab": "Write 1 sentence per CAF perspective for a company moving to AWS"
+"lab": {
+"en": "Write 1 sentence per CAF perspective for a company moving to AWS",
+"vi": "Viết 1 câu cho mỗi perspective của CAF cho một công ty chuyển lên AWS"
+}
 },
 {
 "day": 14,
@@ -137,7 +176,10 @@
 "en": "Week 2 review + 20-question quiz",
 "vi": "Ôn tập tuần 2 + quiz 20 câu"
 },
-"lab": "Audit your IAM: who has admin? is MFA on everywhere?"
+"lab": {
+"en": "Audit your IAM: who has admin? is MFA on everywhere?",
+"vi": "Rà soát IAM: ai có quyền admin? MFA đã bật ở mọi nơi chưa?"
+}
 },
 {
 "day": 15,
@@ -147,7 +189,10 @@
 "en": "Amazon EC2 basics: instances, AMIs, instance types",
 "vi": "EC2 cơ bản: instance, AMI, loại instance"
 },
-"lab": "Launch a t2.micro/t3.micro Amazon Linux instance (Free Tier)"
+"lab": {
+"en": "Launch a micro Amazon Linux instance of a Free Tier eligible type (t3.micro or the type the console marks), then stop it",
+"vi": "Chạy một instance Amazon Linux loại micro thuộc Free Tier (t3.micro hoặc loại console đánh dấu), rồi stop"
+}
 },
 {
 "day": 16,
@@ -157,7 +202,10 @@
 "en": "EC2 user data: host a website on EC2",
 "vi": "EC2 user data: host website trên EC2"
 },
-"lab": "Launch EC2 with user data installing nginx + custom index.html, attach the Day 9 role"
+"lab": {
+"en": "Launch EC2 with user data installing nginx + custom index.html, attach the Day 9 role",
+"vi": "Chạy EC2 với user data cài nginx + index.html riêng, gắn role của Ngày 9"
+}
 },
 {
 "day": 17,
@@ -167,7 +215,10 @@
 "en": "Security Groups, key pairs, SSH & Session Manager",
 "vi": "Security Group, key pair, SSH & Session Manager"
 },
-"lab": "Restrict SSH to your IP, then connect with EC2 Instance Connect / Session Manager"
+"lab": {
+"en": "Restrict SSH to your IP, then connect with EC2 Instance Connect / Session Manager",
+"vi": "Giới hạn SSH theo IP của bạn, rồi kết nối bằng EC2 Instance Connect / Session Manager"
+}
 },
 {
 "day": 18,
@@ -177,7 +228,10 @@
 "en": "EBS volumes, snapshots, AMIs, instance store",
 "vi": "EBS volume, snapshot, AMI, instance store"
 },
-"lab": "Create a snapshot, build a custom AMI from your web server, launch a copy"
+"lab": {
+"en": "Create a snapshot, build a custom AMI from your web server, launch a copy",
+"vi": "Tạo snapshot, dựng AMI riêng từ web server, chạy một bản sao"
+}
 },
 {
 "day": 19,
@@ -187,7 +241,10 @@
 "en": "EC2 pricing: On-Demand, Reserved, Savings Plans, Spot, Dedicated",
 "vi": "Giá EC2: On-Demand, Reserved, Savings Plans, Spot, Dedicated"
 },
-"lab": "Compare prices of one instance type across 5 purchasing options in the pricing page"
+"lab": {
+"en": "Compare prices of one instance type across 5 purchasing options in the pricing page",
+"vi": "So sánh giá một instance type qua 5 cách mua trên trang pricing"
+}
 },
 {
 "day": 20,
@@ -197,7 +254,10 @@
 "en": "Elastic IP, placement groups, EC2 Image Builder",
 "vi": "Elastic IP, placement group, EC2 Image Builder"
 },
-"lab": "Attach and release an Elastic IP (release it to avoid charges!)"
+"lab": {
+"en": "Attach and release an Elastic IP (release it to avoid charges!)",
+"vi": "Gắn rồi release một Elastic IP (nhớ release để khỏi bị tính tiền!)"
+}
 },
 {
 "day": 21,
@@ -207,7 +267,10 @@
 "en": "Week 3 review + quiz; clean up EC2 resources",
 "vi": "Ôn tập tuần 3 + quiz; dọn dẹp tài nguyên EC2"
 },
-"lab": "Terminate instances, delete unused volumes/EIPs, check billing"
+"lab": {
+"en": "Terminate instances, delete unused volumes/EIPs, check billing",
+"vi": "Terminate instance, xoá volume/EIP không dùng, kiểm tra billing"
+}
 },
 {
 "day": 22,
@@ -217,7 +280,10 @@
 "en": "Scalability vs elasticity vs high availability",
 "vi": "Scalability vs elasticity vs high availability"
 },
-"lab": "Draw a 2-AZ architecture diagram for a web app"
+"lab": {
+"en": "Draw a 2-AZ architecture diagram for a web app",
+"vi": "Vẽ sơ đồ kiến trúc web app trải trên 2 AZ"
+}
 },
 {
 "day": 23,
@@ -227,7 +293,10 @@
 "en": "Elastic Load Balancing: ALB, NLB, GWLB",
 "vi": "Elastic Load Balancing: ALB, NLB, GWLB"
 },
-"lab": "Create an ALB + target group with 2 EC2 web servers in 2 AZs"
+"lab": {
+"en": "Create an ALB + target group with 2 EC2 web servers in 2 AZs",
+"vi": "Tạo ALB + target group với 2 web server EC2 ở 2 AZ"
+}
 },
 {
 "day": 24,
@@ -237,7 +306,10 @@
 "en": "Launch templates & Auto Scaling Groups",
 "vi": "Launch template & Auto Scaling Group"
 },
-"lab": "Create a launch template from your web server config and an ASG (min 1, desired 2, max 4)"
+"lab": {
+"en": "Create a launch template from your web server config and an ASG (min 1, desired 2, max 4)",
+"vi": "Tạo launch template từ cấu hình web server và một ASG (min 1, desired 2, max 4)"
+}
 },
 {
 "day": 25,
@@ -247,7 +319,10 @@
 "en": "Scaling policies: target tracking, step, scheduled, predictive",
 "vi": "Chính sách scaling: target tracking, step, scheduled, predictive"
 },
-"lab": "Add a target-tracking policy (CPU 50%), stress the CPU and watch it scale out"
+"lab": {
+"en": "Add a target-tracking policy (CPU 50%), stress the CPU and watch it scale out",
+"vi": "Thêm target-tracking policy (CPU 50%), tạo tải CPU và xem ASG scale out"
+}
 },
 {
 "day": 26,
@@ -257,7 +332,10 @@
 "en": "ASG + ALB full lab: self-healing web tier",
 "vi": "Lab đầy đủ ASG + ALB: web tier tự phục hồi"
 },
-"lab": "Terminate an instance manually and watch the ASG replace it; check ALB health checks"
+"lab": {
+"en": "Terminate an instance manually and watch the ASG replace it; check ALB health checks",
+"vi": "Tự terminate một instance và xem ASG thay thế; kiểm tra health check của ALB"
+}
 },
 {
 "day": 27,
@@ -267,7 +345,10 @@
 "en": "Disaster recovery basics: backup, pilot light, warm standby, multi-site",
 "vi": "Khôi phục thảm họa: backup, pilot light, warm standby, multi-site"
 },
-"lab": "Map RPO/RTO to each DR strategy"
+"lab": {
+"en": "Map RPO/RTO to each DR strategy",
+"vi": "Ghép RPO/RTO với từng chiến lược DR"
+}
 },
 {
 "day": 28,
@@ -277,7 +358,10 @@
 "en": "Week 4 review + quiz; delete ASG/ALB",
 "vi": "Ôn tập tuần 4 + quiz; xóa ASG/ALB"
 },
-"lab": "Clean up: ASG, ALB, target groups, launch templates"
+"lab": {
+"en": "Clean up: ASG, ALB, target groups, launch templates",
+"vi": "Dọn dẹp: ASG, ALB, target group, launch template"
+}
 },
 {
 "day": 29,
@@ -287,7 +371,10 @@
 "en": "Amazon S3 basics: buckets, objects, keys",
 "vi": "S3 cơ bản: bucket, object, key"
 },
-"lab": "Create a bucket, upload/download with console and CLI"
+"lab": {
+"en": "Create a bucket, upload/download with console and CLI",
+"vi": "Tạo bucket, upload/download bằng console và CLI"
+}
 },
 {
 "day": 30,
@@ -297,7 +384,10 @@
 "en": "S3 storage classes & lifecycle rules",
 "vi": "S3 storage class & lifecycle rule"
 },
-"lab": "Add a lifecycle rule: Standard → Standard-IA (30d) → Glacier (90d)"
+"lab": {
+"en": "Add a lifecycle rule: Standard → Standard-IA (30d) → Glacier (90d)",
+"vi": "Thêm lifecycle rule: Standard → Standard-IA (30 ngày) → Glacier (90 ngày)"
+}
 },
 {
 "day": 31,
@@ -307,7 +397,10 @@
 "en": "S3 static website hosting",
 "vi": "Host website tĩnh trên S3"
 },
-"lab": "Host a static site on S3 with a bucket policy for public read"
+"lab": {
+"en": "Host a static site on S3 with a bucket policy for public read",
+"vi": "Host một trang tĩnh trên S3 với bucket policy cho đọc công khai"
+}
 },
 {
 "day": 32,
@@ -317,7 +410,10 @@
 "en": "S3 security: Block Public Access, bucket policies, encryption, versioning",
 "vi": "Bảo mật S3: Block Public Access, bucket policy, mã hóa, versioning"
 },
-"lab": "Enable versioning, restore a deleted file, check default encryption"
+"lab": {
+"en": "Enable versioning, restore a deleted file, check default encryption",
+"vi": "Bật versioning, khôi phục file đã xoá, kiểm tra mã hoá mặc định"
+}
 },
 {
 "day": 33,
@@ -327,7 +423,10 @@
 "en": "EFS, FSx, Storage Gateway, AWS Backup",
 "vi": "EFS, FSx, Storage Gateway, AWS Backup"
 },
-"lab": "Create an AWS Backup plan for an EBS volume"
+"lab": {
+"en": "Create an AWS Backup plan for an EBS volume",
+"vi": "Tạo AWS Backup plan cho một EBS volume"
+}
 },
 {
 "day": 34,
@@ -337,7 +436,10 @@
 "en": "Snow Family, DataSync, Transfer Family",
 "vi": "Snow Family, DataSync, Transfer Family"
 },
-"lab": "Scenario practice: choose the right transfer service for 6 cases"
+"lab": {
+"en": "Scenario practice: choose the right transfer service for 6 cases",
+"vi": "Luyện tình huống: chọn dịch vụ chuyển dữ liệu đúng cho 6 trường hợp"
+}
 },
 {
 "day": 35,
@@ -347,7 +449,10 @@
 "en": "Week 5 review + quiz",
 "vi": "Ôn tập tuần 5 + quiz"
 },
-"lab": "Empty and delete test buckets you no longer need"
+"lab": {
+"en": "Empty and delete test buckets you no longer need",
+"vi": "Làm rỗng và xoá các bucket thử không còn dùng"
+}
 },
 {
 "day": 36,
@@ -357,7 +462,10 @@
 "en": "Amazon VPC: CIDR, subnets, route tables",
 "vi": "VPC: CIDR, subnet, route table"
 },
-"lab": "Create a VPC with 1 public + 1 private subnet in each of 2 AZs"
+"lab": {
+"en": "Create a VPC with 1 public + 1 private subnet in each of 2 AZs",
+"vi": "Tạo VPC với 1 public + 1 private subnet ở mỗi AZ trong 2 AZ"
+}
 },
 {
 "day": 37,
@@ -367,7 +475,10 @@
 "en": "Internet Gateway, NAT Gateway, VPC endpoints",
 "vi": "Internet Gateway, NAT Gateway, VPC endpoint"
 },
-"lab": "Add an IGW route for public subnets and an S3 gateway endpoint"
+"lab": {
+"en": "Add an IGW route for public subnets and an S3 gateway endpoint",
+"vi": "Thêm route tới IGW cho public subnet và một S3 gateway endpoint"
+}
 },
 {
 "day": 38,
@@ -377,7 +488,10 @@
 "en": "Security Groups vs Network ACLs",
 "vi": "Security Group vs Network ACL"
 },
-"lab": "Block one IP with a NACL; compare stateful vs stateless behaviour"
+"lab": {
+"en": "Block one IP with a NACL; compare stateful vs stateless behaviour",
+"vi": "Chặn một IP bằng NACL; so sánh hành vi stateful và stateless"
+}
 },
 {
 "day": 39,
@@ -387,7 +501,10 @@
 "en": "VPC Peering, Transit Gateway, Site-to-Site VPN, Direct Connect",
 "vi": "VPC Peering, Transit Gateway, VPN, Direct Connect"
 },
-"lab": "Scenario practice: hybrid connectivity choices"
+"lab": {
+"en": "Scenario practice: hybrid connectivity choices",
+"vi": "Luyện tình huống: lựa chọn kết nối hybrid"
+}
 },
 {
 "day": 40,
@@ -397,7 +514,10 @@
 "en": "Amazon Route 53: DNS, routing policies, health checks",
 "vi": "Route 53: DNS, routing policy, health check"
 },
-"lab": "Create a private hosted zone and a record pointing to an EC2 private IP"
+"lab": {
+"en": "Create a private hosted zone and a record pointing to an EC2 private IP",
+"vi": "Tạo private hosted zone và một record trỏ tới private IP của EC2"
+}
 },
 {
 "day": 41,
@@ -407,7 +527,10 @@
 "en": "CloudFront & Global Accelerator",
 "vi": "CloudFront & Global Accelerator"
 },
-"lab": "Put CloudFront in front of your S3 website (Day 31)"
+"lab": {
+"en": "Put CloudFront in front of your S3 website (Day 31)",
+"vi": "Đặt CloudFront trước website S3 (Ngày 31)"
+}
 },
 {
 "day": 42,
@@ -417,7 +540,10 @@
 "en": "Week 6 review + quiz; delete NAT Gateway",
 "vi": "Ôn tập tuần 6 + quiz; xóa NAT Gateway"
 },
-"lab": "Delete NAT gateways and EIPs (they cost money hourly)"
+"lab": {
+"en": "Delete NAT gateways and EIPs (they cost money hourly)",
+"vi": "Xoá NAT gateway và EIP (chúng tính tiền theo giờ)"
+}
 },
 {
 "day": 43,
@@ -427,7 +553,10 @@
 "en": "Databases on AWS: relational vs NoSQL, managed vs self-managed",
 "vi": "Database trên AWS: quan hệ vs NoSQL, managed vs tự quản"
 },
-"lab": "Decision table: which DB for 8 workloads"
+"lab": {
+"en": "Decision table: which DB for 8 workloads",
+"vi": "Bảng quyết định: chọn database nào cho 8 workload"
+}
 },
 {
 "day": 44,
@@ -437,7 +566,10 @@
 "en": "Amazon RDS & Aurora: Multi-AZ, read replicas, backups",
 "vi": "RDS & Aurora: Multi-AZ, read replica, backup"
 },
-"lab": "Launch a Free Tier RDS MySQL, connect from EC2"
+"lab": {
+"en": "Launch the smallest Free Tier eligible RDS MySQL, connect from EC2, check your credit balance, then delete it",
+"vi": "Chạy RDS MySQL nhỏ nhất thuộc Free Tier, kết nối từ EC2, kiểm tra credit, rồi xoá"
+}
 },
 {
 "day": 45,
@@ -447,7 +579,10 @@
 "en": "Amazon DynamoDB: tables, keys, on-demand capacity",
 "vi": "DynamoDB: table, key, on-demand capacity"
 },
-"lab": "Create a DynamoDB table, put/get items with the CLI"
+"lab": {
+"en": "Create a DynamoDB table, put/get items with the CLI",
+"vi": "Tạo bảng DynamoDB, put/get item bằng CLI"
+}
 },
 {
 "day": 46,
@@ -457,7 +592,10 @@
 "en": "ElastiCache, Redshift, Neptune, DocumentDB, Keyspaces, QLDB, Timestream",
 "vi": "ElastiCache, Redshift, Neptune, DocumentDB và các DB khác"
 },
-"lab": "Flashcards: one use case per database service"
+"lab": {
+"en": "Flashcards: one use case per database service",
+"vi": "Flashcard: một use case cho mỗi dịch vụ database"
+}
 },
 {
 "day": 47,
@@ -467,7 +605,10 @@
 "en": "Database Migration Service & Schema Conversion Tool",
 "vi": "DMS & Schema Conversion Tool"
 },
-"lab": "Scenario practice: homogeneous vs heterogeneous migration"
+"lab": {
+"en": "Scenario practice: homogeneous vs heterogeneous migration",
+"vi": "Luyện tình huống: migration đồng nhất và không đồng nhất"
+}
 },
 {
 "day": 48,
@@ -477,7 +618,10 @@
 "en": "Lab: 2-tier app (EC2 web + RDS) and clean-up",
 "vi": "Lab: ứng dụng 2 tầng (EC2 + RDS) và dọn dẹp"
 },
-"lab": "Deploy a small PHP/Node app on EC2 that writes to RDS, then delete RDS"
+"lab": {
+"en": "Deploy a small PHP/Node app on EC2 that writes to RDS, then delete RDS",
+"vi": "Triển khai app PHP/Node nhỏ trên EC2 ghi vào RDS, rồi xoá RDS"
+}
 },
 {
 "day": 49,
@@ -487,7 +631,10 @@
 "en": "Week 7 review + quiz",
 "vi": "Ôn tập tuần 7 + quiz"
 },
-"lab": "Check that no RDS instance or snapshot is still billing"
+"lab": {
+"en": "Check that no RDS instance or snapshot is still billing",
+"vi": "Kiểm tra không còn RDS instance hay snapshot nào đang tính tiền"
+}
 },
 {
 "day": 50,
@@ -497,7 +644,10 @@
 "en": "Serverless concepts & AWS Lambda basics",
 "vi": "Khái niệm serverless & AWS Lambda cơ bản"
 },
-"lab": "Create a Python Lambda 'hello', test it, read its CloudWatch logs"
+"lab": {
+"en": "Create a Python Lambda 'hello', test it, read its CloudWatch logs",
+"vi": "Tạo Lambda Python 'hello', chạy thử, đọc log trên CloudWatch"
+}
 },
 {
 "day": 51,
@@ -507,7 +657,10 @@
 "en": "Lambda triggers: S3 events, schedules (EventBridge)",
 "vi": "Trigger Lambda: S3 event, lịch (EventBridge)"
 },
-"lab": "Lambda that runs when a file lands in S3 and writes metadata to DynamoDB"
+"lab": {
+"en": "Lambda that runs when a file lands in S3 and writes metadata to DynamoDB",
+"vi": "Lambda chạy khi có file vào S3 và ghi metadata vào DynamoDB"
+}
 },
 {
 "day": 52,
@@ -517,7 +670,10 @@
 "en": "API Gateway + Lambda: a serverless REST API",
 "vi": "API Gateway + Lambda: REST API serverless"
 },
-"lab": "Build GET/POST /notes API with API Gateway + Lambda + DynamoDB"
+"lab": {
+"en": "Build GET/POST /notes API with API Gateway + Lambda + DynamoDB",
+"vi": "Xây API GET/POST /notes bằng API Gateway + Lambda + DynamoDB"
+}
 },
 {
 "day": 53,
@@ -527,7 +683,10 @@
 "en": "Decoupling: SQS, SNS, EventBridge, Step Functions",
 "vi": "Decoupling: SQS, SNS, EventBridge, Step Functions"
 },
-"lab": "SNS topic → SQS queue → Lambda consumer"
+"lab": {
+"en": "SNS topic → SQS queue → Lambda consumer",
+"vi": "SNS topic → SQS queue → Lambda xử lý"
+}
 },
 {
 "day": 54,
@@ -537,7 +696,10 @@
 "en": "Containers: ECS, EKS, Fargate, ECR, App Runner",
 "vi": "Container: ECS, EKS, Fargate, ECR, App Runner"
 },
-"lab": "Run a public nginx image on ECS Fargate"
+"lab": {
+"en": "Run a public nginx image on ECS Fargate",
+"vi": "Chạy image nginx công khai trên ECS Fargate"
+}
 },
 {
 "day": 55,
@@ -547,7 +709,10 @@
 "en": "Elastic Beanstalk, Lightsail, Amplify",
 "vi": "Elastic Beanstalk, Lightsail, Amplify"
 },
-"lab": "Deploy a sample app with Elastic Beanstalk, then terminate the environment"
+"lab": {
+"en": "Deploy a sample app with Elastic Beanstalk, then terminate the environment",
+"vi": "Triển khai app mẫu bằng Elastic Beanstalk, rồi terminate environment"
+}
 },
 {
 "day": 56,
@@ -557,7 +722,10 @@
 "en": "Week 8 review + quiz",
 "vi": "Ôn tập tuần 8 + quiz"
 },
-"lab": "Delete ECS services, Beanstalk envs, API Gateway stages"
+"lab": {
+"en": "Delete ECS services, Beanstalk envs, API Gateway stages",
+"vi": "Xoá ECS service, Beanstalk env, API Gateway stage"
+}
 },
 {
 "day": 57,
@@ -567,7 +735,10 @@
 "en": "Amazon CloudWatch: metrics, alarms, logs, dashboards",
 "vi": "CloudWatch: metric, alarm, log, dashboard"
 },
-"lab": "Create a dashboard and a CPU alarm with SNS email"
+"lab": {
+"en": "Create a dashboard and a CPU alarm with SNS email",
+"vi": "Tạo dashboard và CPU alarm gửi email qua SNS"
+}
 },
 {
 "day": 58,
@@ -577,7 +748,10 @@
 "en": "AWS CloudTrail & AWS Config",
 "vi": "CloudTrail & AWS Config"
 },
-"lab": "Find who deleted a resource in CloudTrail event history; enable a Config rule"
+"lab": {
+"en": "Find who deleted a resource in CloudTrail event history; enable a Config rule",
+"vi": "Tìm ai đã xoá tài nguyên trong CloudTrail event history; bật một Config rule"
+}
 },
 {
 "day": 59,
@@ -587,7 +761,10 @@
 "en": "AWS Systems Manager: Session Manager, Parameter Store, Patch Manager",
 "vi": "Systems Manager: Session Manager, Parameter Store, Patch Manager"
 },
-"lab": "Store a parameter and read it from Lambda"
+"lab": {
+"en": "Store a parameter and read it from Lambda",
+"vi": "Lưu một parameter và đọc nó từ Lambda"
+}
 },
 {
 "day": 60,
@@ -597,7 +774,10 @@
 "en": "Infrastructure as Code: CloudFormation & CDK",
 "vi": "Infrastructure as Code: CloudFormation & CDK"
 },
-"lab": "Deploy an S3 bucket + EC2 with a CloudFormation template, then delete the stack"
+"lab": {
+"en": "Deploy an S3 bucket + EC2 with a CloudFormation template, then delete the stack",
+"vi": "Triển khai S3 bucket + EC2 bằng template CloudFormation, rồi xoá stack"
+}
 },
 {
 "day": 61,
@@ -607,7 +787,10 @@
 "en": "Lab: Auto Scaling web tier with CloudFormation",
 "vi": "Lab: web tier auto scaling bằng CloudFormation"
 },
-"lab": "Template: launch template + ASG + ALB; update desired capacity via stack update"
+"lab": {
+"en": "Template: launch template + ASG + ALB; update desired capacity via stack update",
+"vi": "Template: launch template + ASG + ALB; đổi desired capacity bằng stack update"
+}
 },
 {
 "day": 62,
@@ -617,7 +800,10 @@
 "en": "Trusted Advisor, Health Dashboard, Compute Optimizer",
 "vi": "Trusted Advisor, Health Dashboard, Compute Optimizer"
 },
-"lab": "Read your Trusted Advisor checks and act on one"
+"lab": {
+"en": "Read your Trusted Advisor checks and act on one",
+"vi": "Đọc các check của Trusted Advisor và xử lý một mục"
+}
 },
 {
 "day": 63,
@@ -627,7 +813,10 @@
 "en": "Week 9 review + 30-question quiz",
 "vi": "Ôn tập tuần 9 + quiz 30 câu"
 },
-"lab": "Delete all CloudFormation stacks you created"
+"lab": {
+"en": "Delete all CloudFormation stacks you created",
+"vi": "Xoá mọi CloudFormation stack bạn đã tạo"
+}
 },
 {
 "day": 64,
@@ -637,7 +826,10 @@
 "en": "Encryption: KMS, CloudHSM, ACM, Secrets Manager",
 "vi": "Mã hóa: KMS, CloudHSM, ACM, Secrets Manager"
 },
-"lab": "Create a KMS key and encrypt/decrypt a file with the CLI"
+"lab": {
+"en": "Create a KMS key and encrypt/decrypt a file with the CLI",
+"vi": "Tạo KMS key và mã hoá/giải mã một file bằng CLI"
+}
 },
 {
 "day": 65,
@@ -647,7 +839,10 @@
 "en": "Network protection: Shield, WAF, Firewall Manager, Network Firewall",
 "vi": "Bảo vệ mạng: Shield, WAF, Firewall Manager, Network Firewall"
 },
-"lab": "Attach a WAF rate-limit rule to an ALB or CloudFront distribution"
+"lab": {
+"en": "Attach a WAF rate-limit rule to an ALB or CloudFront distribution",
+"vi": "Gắn WAF rule giới hạn tốc độ vào ALB hoặc CloudFront distribution"
+}
 },
 {
 "day": 66,
@@ -657,7 +852,10 @@
 "en": "Threat detection: GuardDuty, Inspector, Macie, Security Hub, Detective",
 "vi": "Phát hiện mối đe dọa: GuardDuty, Inspector, Macie, Security Hub, Detective"
 },
-"lab": "Enable GuardDuty (30-day trial) and review sample findings"
+"lab": {
+"en": "Enable GuardDuty (30-day trial) and review sample findings",
+"vi": "Bật GuardDuty (dùng thử 30 ngày) và xem các finding mẫu"
+}
 },
 {
 "day": 67,
@@ -667,7 +865,10 @@
 "en": "Identity: IAM Identity Center, Cognito, Directory Service",
 "vi": "Định danh: IAM Identity Center, Cognito, Directory Service"
 },
-"lab": "Create a Cognito user pool with hosted UI"
+"lab": {
+"en": "Create a Cognito user pool with hosted UI",
+"vi": "Tạo Cognito user pool có hosted UI"
+}
 },
 {
 "day": 68,
@@ -677,7 +878,10 @@
 "en": "Compliance: AWS Artifact, Audit Manager, compliance programs",
 "vi": "Tuân thủ: AWS Artifact, Audit Manager, chương trình compliance"
 },
-"lab": "Download a SOC report from AWS Artifact"
+"lab": {
+"en": "Download a SOC report from AWS Artifact",
+"vi": "Tải một báo cáo SOC từ AWS Artifact"
+}
 },
 {
 "day": 69,
@@ -687,7 +891,10 @@
 "en": "AWS Organizations, SCPs, Control Tower",
 "vi": "AWS Organizations, SCP, Control Tower"
 },
-"lab": "Design an OU structure (Prod/Dev/Sandbox) with one SCP"
+"lab": {
+"en": "Design an OU structure (Prod/Dev/Sandbox) with one SCP",
+"vi": "Thiết kế cấu trúc OU (Prod/Dev/Sandbox) với một SCP"
+}
 },
 {
 "day": 70,
@@ -697,7 +904,10 @@
 "en": "Week 10 review + 30-question security quiz",
 "vi": "Ôn tập tuần 10 + quiz bảo mật 30 câu"
 },
-"lab": "Disable trials you don't want to keep (GuardDuty, Macie)"
+"lab": {
+"en": "Disable trials you don't want to keep (GuardDuty, Macie)",
+"vi": "Tắt các bản dùng thử bạn không muốn giữ (GuardDuty, Macie)"
+}
 },
 {
 "day": 71,
@@ -707,7 +917,10 @@
 "en": "Analytics: Athena, Glue, Kinesis, EMR, QuickSight, OpenSearch",
 "vi": "Analytics: Athena, Glue, Kinesis, EMR, QuickSight, OpenSearch"
 },
-"lab": "Query a CSV in S3 with Athena"
+"lab": {
+"en": "Query a CSV in S3 with Athena",
+"vi": "Truy vấn file CSV trong S3 bằng Athena"
+}
 },
 {
 "day": 72,
@@ -717,7 +930,10 @@
 "en": "AI/ML: SageMaker, Bedrock, Rekognition, Comprehend, Polly, Lex, Q",
 "vi": "AI/ML: SageMaker, Bedrock, Rekognition, Comprehend, Polly, Lex, Q"
 },
-"lab": "Call Rekognition DetectLabels or Comprehend from the CLI"
+"lab": {
+"en": "Call Rekognition DetectLabels or Comprehend from the CLI",
+"vi": "Gọi Rekognition DetectLabels hoặc Comprehend từ CLI"
+}
 },
 {
 "day": 73,
@@ -727,7 +943,10 @@
 "en": "Migration: 7 Rs, Migration Hub, Application Migration Service, Migration Evaluator",
 "vi": "Di chuyển: 7 R, Migration Hub, MGN, Migration Evaluator"
 },
-"lab": "Classify 7 apps into the right 'R' strategy"
+"lab": {
+"en": "Classify 7 apps into the right 'R' strategy",
+"vi": "Xếp 7 ứng dụng vào đúng chiến lược 'R'"
+}
 },
 {
 "day": 74,
@@ -737,7 +956,10 @@
 "en": "Developer tools: CodeCommit/CodeBuild/CodeDeploy/CodePipeline, X-Ray, Cloud9",
 "vi": "Công cụ dev: CodeBuild, CodeDeploy, CodePipeline, X-Ray"
 },
-"lab": "Build a CodePipeline that deploys your S3 static site from GitHub"
+"lab": {
+"en": "Build a CodePipeline that deploys your S3 static site from GitHub",
+"vi": "Dựng CodePipeline triển khai website S3 từ GitHub"
+}
 },
 {
 "day": 75,
@@ -747,7 +969,10 @@
 "en": "End-user & business apps: WorkSpaces, AppStream, Connect, SES, Pinpoint",
 "vi": "Ứng dụng người dùng: WorkSpaces, AppStream, Connect, SES, Pinpoint"
 },
-"lab": "Flashcards for 10 'odd' services that appear on the exam"
+"lab": {
+"en": "Flashcards for 10 'odd' services that appear on the exam",
+"vi": "Flashcard cho 10 dịch vụ 'lạ' hay ra trong đề"
+}
 },
 {
 "day": 76,
@@ -757,7 +982,10 @@
 "en": "IoT, Outposts, Wavelength, Local Zones, Ground Station",
 "vi": "IoT, Outposts, Wavelength, Local Zones, Ground Station"
 },
-"lab": "Scenario practice: edge & hybrid services"
+"lab": {
+"en": "Scenario practice: edge & hybrid services",
+"vi": "Luyện tình huống: dịch vụ edge & hybrid"
+}
 },
 {
 "day": 77,
@@ -767,17 +995,23 @@
 "en": "Week 11 review + quiz",
 "vi": "Ôn tập tuần 11 + quiz"
 },
-"lab": "Service-name speed drill: 60 services in 10 minutes"
+"lab": {
+"en": "Service-name speed drill: 60 services in 10 minutes",
+"vi": "Luyện tốc độ tên dịch vụ: 60 dịch vụ trong 10 phút"
+}
 },
 {
 "day": 78,
 "week": 12,
 "domain": "billing",
 "title": {
-"en": "Pricing fundamentals & AWS Free Tier",
-"vi": "Nguyên tắc định giá & AWS Free Tier"
+"en": "Pricing fundamentals & AWS Free Tier (credit-based since July 2025)",
+"vi": "Cơ bản về giá & AWS Free Tier (theo credit từ 07/2025)"
 },
-"lab": "Find 5 always-free and 5 12-month-free offers"
+"lab": {
+"en": "Check your Free Tier plan and remaining credits; list 5 always-free offers and what is charged by the hour",
+"vi": "Kiểm tra gói Free Tier và credit còn lại; liệt kê 5 ưu đãi luôn miễn phí và những gì tính tiền theo giờ"
+}
 },
 {
 "day": 79,
@@ -787,7 +1021,10 @@
 "en": "Billing tools: Cost Explorer, Budgets, CUR, Cost Anomaly Detection, tags",
 "vi": "Công cụ billing: Cost Explorer, Budgets, CUR, Anomaly Detection, tag"
 },
-"lab": "Activate cost allocation tags, view cost by tag in Cost Explorer"
+"lab": {
+"en": "Activate cost allocation tags, view cost by tag in Cost Explorer",
+"vi": "Kích hoạt cost allocation tag, xem chi phí theo tag trong Cost Explorer"
+}
 },
 {
 "day": 80,
@@ -797,7 +1034,10 @@
 "en": "AWS Support plans, TAM, Concierge, IQ, Marketplace, Partner Network",
 "vi": "Gói hỗ trợ AWS, TAM, Concierge, IQ, Marketplace, Partner Network"
 },
-"lab": "Compare Basic/Developer/Business/Enterprise On-Ramp/Enterprise in a table"
+"lab": {
+"en": "Compare the current AWS Support plans in a table (check the live AWS Support page, plans change)",
+"vi": "So sánh các gói AWS Support hiện tại trong một bảng (xem trang AWS Support, gói có thể thay đổi)"
+}
 },
 {
 "day": 81,
@@ -807,7 +1047,10 @@
 "en": "Consolidated billing, Organizations pricing, Savings Plans strategy",
 "vi": "Consolidated billing, giá trong Organizations, chiến lược Savings Plans"
 },
-"lab": "Calculate savings for a 1-year Compute Savings Plan scenario"
+"lab": {
+"en": "Calculate savings for a 1-year Compute Savings Plan scenario",
+"vi": "Tính khoản tiết kiệm cho tình huống Compute Savings Plan 1 năm"
+}
 },
 {
 "day": 82,
@@ -817,7 +1060,10 @@
 "en": "Capstone 1: auto-scaling web app (ALB + ASG + RDS + S3 + CloudFront)",
 "vi": "Capstone 1: web app tự scale (ALB + ASG + RDS + S3 + CloudFront)"
 },
-"lab": "Build the full stack, load test, watch scaling, document the architecture"
+"lab": {
+"en": "Build the full stack, load test, watch scaling, document the architecture",
+"vi": "Dựng toàn bộ stack, load test, xem scaling, ghi lại kiến trúc"
+}
 },
 {
 "day": 83,
@@ -827,7 +1073,10 @@
 "en": "Capstone 2: serverless backend (API Gateway + Lambda + DynamoDB + Cognito)",
 "vi": "Capstone 2: backend serverless (API Gateway + Lambda + DynamoDB + Cognito)"
 },
-"lab": "Add auth with Cognito, deploy with CloudFormation/SAM, then tear everything down"
+"lab": {
+"en": "Add auth with Cognito, deploy with CloudFormation/SAM, then tear everything down",
+"vi": "Thêm xác thực bằng Cognito, triển khai bằng CloudFormation/SAM, rồi xoá hết"
+}
 },
 {
 "day": 84,
@@ -837,7 +1086,10 @@
 "en": "Week 12 review: billing & support quiz",
 "vi": "Ôn tập tuần 12: quiz billing & support"
 },
-"lab": "Final cost check; delete all capstone resources"
+"lab": {
+"en": "Final cost check; delete all capstone resources",
+"vi": "Kiểm tra chi phí lần cuối; xoá mọi tài nguyên capstone"
+}
 },
 {
 "day": 85,
@@ -847,7 +1099,10 @@
 "en": "Mock exam 1 (65 questions, 90 minutes)",
 "vi": "Thi thử 1 (65 câu, 90 phút)"
 },
-"lab": "Take the mock under exam conditions; log every wrong answer"
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer",
+"vi": "Làm đề thi thử trong điều kiện thật; ghi lại mọi câu sai"
+}
 },
 {
 "day": 86,
@@ -857,7 +1112,10 @@
 "en": "Weak-area review: Cloud Concepts & Security",
 "vi": "Ôn điểm yếu: Cloud Concepts & Security"
 },
-"lab": "Rewrite notes for every missed question"
+"lab": {
+"en": "Rewrite notes for every missed question",
+"vi": "Viết lại ghi chú cho mọi câu đã sai"
+}
 },
 {
 "day": 87,
@@ -867,7 +1125,10 @@
 "en": "Mock exam 2 (65 questions)",
 "vi": "Thi thử 2 (65 câu)"
 },
-"lab": "Target ≥ 80%"
+"lab": {
+"en": "Target ≥ 80%",
+"vi": "Mục tiêu ≥ 80%"
+}
 },
 {
 "day": 88,
@@ -877,7 +1138,10 @@
 "en": "Weak-area review: Technology & Billing",
 "vi": "Ôn điểm yếu: Technology & Billing"
 },
-"lab": "Service comparison sheet: 'X vs Y' pairs"
+"lab": {
+"en": "Service comparison sheet: 'X vs Y' pairs",
+"vi": "Bảng so sánh dịch vụ: các cặp 'X vs Y'"
+}
 },
 {
 "day": 89,
@@ -887,7 +1151,10 @@
 "en": "Final mock exam 3 + exam-day strategy",
 "vi": "Thi thử cuối 3 + chiến lược ngày thi"
 },
-"lab": "Book the exam (Pearson VUE), check ID, plan time: ~80s per question"
+"lab": {
+"en": "Book the exam (Pearson VUE), check ID, plan time: ~80s per question",
+"vi": "Đặt lịch thi (Pearson VUE), kiểm tra giấy tờ, chia thời gian: ~80 giây mỗi câu"
+}
 },
 {
 "day": 90,
@@ -897,6 +1164,9 @@
 "en": "Exam day: light review & take CLF-C02",
 "vi": "Ngày thi: ôn nhẹ & thi CLF-C02"
 },
-"lab": "Read your summary sheet once, then pass the exam (700/1000)"
+"lab": {
+"en": "Read your summary sheet once, then pass the exam (700/1000)",
+"vi": "Đọc bảng tóm tắt một lần, rồi đi thi và đậu (700/1000)"
+}
 }
 ]

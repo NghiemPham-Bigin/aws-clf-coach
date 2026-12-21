@@ -15,8 +15,8 @@ Note: the user wrote "CLF-002"; the current exam code is **CLF-C02**.
 ## Fixed facts
 
 - **Day 1 = 2026-12-22.** Day N = (today in Asia/Ho_Chi_Minh − 2026-12-22) + 1. Before Day 1 or after Day 90: say so and offer a review/mock instead.
-- Syllabus: `references/syllabus.json` (also `references/syllabus.txt`, one line per day:
-  `D<n>|W<week>|<domain>|<title>|LAB: <lab>`). Never change a day's topic; the web app shows the same plan.
+- Syllabus: `references/syllabus.json` (`lab` is `{en, vi}`; also `references/syllabus.txt`, one line per day:
+  `D<n>|W<week>|<domain>|<title>|LAB: <lab in English>`). Never change a day's topic; the web app shows the same plan.
 - Reference course: freeCodeCamp CLF-C02 video, https://www.youtube.com/watch?v=NhDYbskXRgc —
   point the learner to the matching section by topic name (do not invent timestamps).
 - Review web app (artifact): slug `0681c4cd-ddc0-439f-bbe4-48fbe3a95fc8`,
@@ -49,19 +49,40 @@ Every text field is `{ "en": "<markdown>", "vi": "<markdown>" }`. The app's mark
 ## Morning digest (lesson + lab)
 
 1. Compute Day N; take its line from the syllabus.
-2. Read `lessons/dNN` with `db_get`. If it already has `theory`, reuse it; do not regenerate.
-3. Otherwise write:
+2. **Backfill first:** read `lessons/dMM` for the three previous days M = N−1, N−2, N−3 (only M ≥ 1). For each one
+   whose document is missing or has no `theory`, write that day's full lesson **including `answer` and `summary`**
+   (its evening has passed), then continue with today. Mention the backfilled days in the reply.
+3. Read `lessons/dNN` with `db_get`. If it already has `theory`, reuse it; do not regenerate.
+4. Otherwise write:
    - **theory**: 600–1000 words per language. Plain explanations first, then exam-style facts, a comparison
      table where services are easily confused, and "exam traps". Developer-friendly analogies.
-   - **lab**: goal, time estimate, numbered steps, CLI commands where useful, 2–3 questions to answer,
-     and a **clean-up / cost** note. Free Tier only; warn about anything that bills hourly (NAT Gateway, EIP, RDS, ALB).
+   - **lab**: goal, time estimate, cost line, **click-by-click numbered steps** (console path with `→`, or CLI
+     commands) so a beginner can finish it in the morning, a **"Check you are done"** list (what the learner should
+     see), a **clean-up** section, and 2–3 questions to answer before the evening. Mark anything that bills by the
+     hour with ⚠ (NAT Gateway, public IPv4 / Elastic IP, ALB, RDS, Fargate…). The evening `answer` explains *why*,
+     it does not hold the only copy of the steps.
    - **review** (from Day 2): spaced repetition. Recap 3–5 key points from days N−1, N−3, N−7, N−14, N−30
      (those that exist), each with one recall question. On review days (domain `review`) cover the whole week.
-   - **quiz**: 5 CLF-C02-style questions (review days: 15, exam days: 20 + say the full mock is in chat),
-     at least one "choose 2". `correct` is 0-based. `explain` says why the right answer is right and why the
-     tempting wrong one is wrong.
-4. Save with `db_write` (`set` if the document does not exist, otherwise `merge` with `ifVersion`).
-5. Reply with the digest in **Vietnamese first, then English**: title, theory (short form), lab, review,
+   - **quiz**: 5 CLF-C02-style questions (review days: the number in the syllabus title, default 15; exam days:
+     20 + say the full mock is in chat), at least one "choose 2". `correct` is 0-based. Rules:
+     - scenario stems ("A company wants…"), never trivia (passing score, fees, dates);
+     - wrong options are **real AWS services or real cloud advantages** that do not fit the scenario, never
+       made-up or silly options; if a wrong option is a real advantage/service, `explain` says so;
+     - do **not** write "(Choose 2)" / "(Chọn 2)" in `q`: the app adds that label from `correct`;
+       write "Which TWO…" / "HAI … nào" instead;
+     - `explain` says why the right answer is right and why the most tempting wrong one is wrong.
+5. **Quality gate** — check every item before saving, fix and re-check if one fails:
+   - [ ] theory is 600–1000 words in **each** language, and en and vi say the same thing (same tables, same facts);
+   - [ ] theory has an "Exam traps" section and every AWS term used in the lab is defined in the theory or earlier;
+   - [ ] lab has click-by-click steps, "Check you are done", clean-up, and ⚠ on hourly-billed resources;
+   - [ ] no promise that something is free; Free Tier, sign-up flow, Support plans and instance types are stated
+     as of the current AWS pages (new accounts since 15 July 2025 get a credit-based Free Tier with a Free plan /
+     Paid plan choice; when unsure, say "check the current AWS page");
+   - [ ] precise exam wording: elasticity = scale **out/in**; measured service = usage is **metered**, not
+     "pay for what you use"; global vs regional services correct;
+   - [ ] quiz follows the rules above; the `vi` options are in the same order as `en`.
+6. Save with `db_write` (`set` if the document does not exist, otherwise `merge` with `ifVersion`).
+7. Reply with the digest in **Vietnamese first, then English**: title, theory (short form), lab, review,
    quiz questions **without answers**, and the web-app link `…/1obyfejqXpi9mxPNoiWNjy#day-N`.
 
 ## Evening digest (answers + key points)
@@ -77,7 +98,8 @@ Every text field is `{ "en": "<markdown>", "vi": "<markdown>" }`. The app's mark
 
 - "Bài hôm nay / today's lesson" → morning digest for today.
 - "Đáp án / answers" → evening digest for today.
-- "Day N" / "Ngày N" → that day's lesson (generate if missing, it is fine to work ahead).
+- "Day N" / "Ngày N" → that day's lesson (generate if missing, it is fine to work ahead; for a past day also write
+  `answer` and `summary`).
 - "Quiz me / Ôn tập" → 10 mixed questions from all days ≤ today, weighted to weak domains.
 - "Mock exam / Thi thử" → 65 questions in exam proportions, scored at the end with explanations.
 

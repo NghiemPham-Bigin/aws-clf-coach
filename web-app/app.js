@@ -25,7 +25,7 @@ const T = {
     stDone:'Đã xong',stReady:'Đã có bài',
     day:'Ngày',week:'Tuần',wk:'T',search:'Tìm bài học…',days:'Danh sách ngày',close:'Đóng',
     tabs:{theory:'Lý thuyết',lab:'Thực hành',answer:'Đáp án',summary:'Cần nhớ',review:'Ôn tập',quiz:'Quiz'},
-    notYet:'Bài này sẽ được gửi vào buổi sáng',planned:'Bài thực hành dự kiến',answerLater:'Đáp án sẽ có vào buổi tối.',
+    notYet:'Bài này sẽ được gửi vào buổi sáng',missed:'Bài của ngày này chưa được tạo (lần gửi buổi sáng bị lỡ). Lần chạy tiếp theo của coach sẽ tạo bù các ngày còn thiếu.',answered:(a,b)=>`Đã trả lời ${a}/${b} câu`,needAll:'Hãy trả lời hết các câu trước khi kiểm tra.',planned:'Bài thực hành dự kiến',answerLater:'Đáp án sẽ có vào buổi tối.',
     reveal:'Hiện đáp án',spoil:'Hãy tự làm bài thực hành trước khi xem đáp án.',mark:'Đánh dấu hoàn thành',unmark:'Bỏ đánh dấu',
     check:'Kiểm tra',score:'Đúng',retry:'Làm lại',right:'Đúng',wrong:'Sai',prev:'Ngày trước',next:'Ngày sau',loading:'Đang tải bài học…',
     offline:'Đang xem ngoài claude.ai: chỉ có các bài mẫu đi kèm, tiến độ chỉ lưu trên trình duyệt này.',
@@ -42,7 +42,7 @@ const T = {
     stDone:'Done',stReady:'Lesson ready',
     day:'Day',week:'Week',wk:'W',search:'Search lessons…',days:'All days',close:'Close',
     tabs:{theory:'Theory',lab:'Lab',answer:'Answers',summary:'Key points',review:'Review',quiz:'Quiz'},
-    notYet:'This lesson will be sent on the morning of',planned:'Planned lab',answerLater:'Answers arrive in the evening.',
+    notYet:'This lesson will be sent on the morning of',missed:'This day\'s lesson has not been created yet (the morning run was missed). The coach\'s next run will backfill the missing days.',answered:(a,b)=>`${a} of ${b} answered`,needAll:'Answer every question before checking.',planned:'Planned lab',answerLater:'Answers arrive in the evening.',
     reveal:'Show answers',spoil:'Try the lab yourself before you look.',mark:'Mark as done',unmark:'Unmark',
     check:'Check',score:'Correct',retry:'Try again',right:'Right',wrong:'Wrong',prev:'Previous day',next:'Next day',loading:'Loading lessons…',
     offline:'Viewing outside claude.ai: only the bundled sample lessons are shown, and progress is kept in this browser only.',
@@ -157,7 +157,7 @@ const DashboardPage = {
     const nextSyl = computed(()=> store.syl[nextDay.value-1]);
     const weeks = computed(()=>{ const w=[]; for (let i=1;i<=13;i++) w.push({w:i, days: store.syl.filter(s=>s.week===i)}); return w; });
     const cellLabel = s => { const st = store.prog.done[s.day] ? t().stDone : store.lessons[s.day] ? t().stReady : ''; return `${t().day} ${s.day}: ${pick(s.title)}${st?' ('+st+')':''}`; };
-    return { store, t, pick, fmt, dateOf, DOM, n, doneCount, ready, bars, quizPct, left, nextDay, nextSyl, weeks, cellLabel, goDay,
+    return { store, t, pick, fmt, dateOf, clampDay, DOM, n, doneCount, ready, bars, quizPct, left, nextDay, nextSyl, weeks, cellLabel, goDay,
       ring: computed(()=> 314.16 * (1 - doneCount.value/90)) };
   },
   template:`<main>
@@ -167,7 +167,7 @@ const DashboardPage = {
       <h1 v-html="t().title"></h1>
       <p class="lead">{{ t().lead }}</p>
       <div class="ctas">
-        <button class="btn" type="button" @click="goDay(n)"><Ic n="book"/>{{ t().today }}</button>
+        <button class="btn" type="button" @click="goDay(store.lessons[clampDay(n)] ? clampDay(n) : nextDay)"><Ic n="book"/>{{ t().today }}</button>
         <a class="btn ghost" href="#plan">{{ t().plan }}</a>
       </div>
       <ul class="checks"><li v-for="c in t().checks" :key="c"><Ic n="check-c"/>{{ c }}</li></ul>
@@ -198,7 +198,7 @@ const DashboardPage = {
           <span class="kick"><Ic n="trend"/>{{ t().nextK }} · {{ t().day }} {{ nextDay }} · {{ fmt(dateOf(nextDay)) }}</span>
           <h3>{{ pick(store.lessons[nextDay]?.title) || pick(nextSyl.title) }}</h3>
           <span class="pill" :style="{'--c':DOM[nextSyl.domain].c}">{{ DOM[nextSyl.domain][store.lang] }}</span>
-          <p class="lab"><Ic n="flask"/><span><b>{{ t().nextLab }}:</b> {{ nextSyl.lab }}</span></p>
+          <p class="lab"><Ic n="flask"/><span><b>{{ t().nextLab }}:</b> {{ pick(nextSyl.lab) }}</span></p>
         </div>
         <button class="btn" type="button" @click="goDay(nextDay)">{{ t().nextGo }}<Ic n="right"/></button>
       </div>
@@ -231,20 +231,23 @@ const QuizPanel = {
     const saved = computed(()=> store.prog.quiz[props.day] || null);
     const qs = computed(()=> props.lesson.quiz || []);
     const multi = q => (q.correct||[]).length > 1;
+    const noteNeeded = q => multi(q) && !/\((choose|chọn)\s*\d/i.test(pick(q.q)||'');
+    const answered = computed(()=> qs.value.filter((q,i)=> (sel[i]||[]).length).length);
+    const complete = computed(()=> answered.value === qs.value.length);
     const toggle = (i, j, q) => { if (multi(q)){ const a = sel[i] ? [...sel[i]] : []; const k = a.indexOf(j); k<0 ? a.push(j) : a.splice(k,1); sel[i] = a; } else sel[i] = [j]; };
     const isSel = (i,j) => saved.value ? (saved.value.ans[i]||[]).includes(j) : (sel[i]||[]).includes(j);
     const state = (i,j,q) => { if (!saved.value) return ''; const ok = (q.correct||[]).includes(j); return ok ? 'ok' : isSel(i,j) ? 'bad' : ''; };
-    const submit = () => { const ans = {}; let right = 0;
+    const submit = () => { if (!complete.value) return; const ans = {}; let right = 0;
       qs.value.forEach((q,i)=>{ const v = (sel[i]||[]).slice(); ans[i] = v; if (v.slice().sort().join() === (q.correct||[]).slice().sort().join()) right++; });
       store.prog.quiz[props.day] = {ans, right, at: Date.now()}; saveProg(); };
     const retry = () => { delete store.prog.quiz[props.day]; for (const k in sel) delete sel[k]; saveProg(); };
-    return { t, pick, md:(s)=>md(s,t().copy), qs, multi, toggle, isSel, state, saved, submit, retry };
+    return { t, pick, md:(s)=>md(s,t().copy), qs, multi, noteNeeded, answered, complete, toggle, isSel, state, saved, submit, retry };
   },
   template:`<form @submit.prevent="submit">
     <p v-if="!qs.length" class="empty">{{ t().noQuiz }}</p>
     <fieldset class="q" v-for="(q,i) in qs" :key="i">
       <legend class="sr">{{ pick(q.q) }}</legend>
-      <p>{{ i+1 }}. {{ pick(q.q) }} <span v-if="multi(q)" class="note">({{ t().choose(q.correct.length) }})</span></p>
+      <p>{{ i+1 }}. {{ pick(q.q) }} <span v-if="noteNeeded(q)" class="note">({{ t().choose(q.correct.length) }})</span></p>
       <label v-for="(o,j) in pick(q.options)" :key="j" :class="state(i,j,q)">
         <input :type="multi(q)?'checkbox':'radio'" :name="'q'+i" :value="j" :checked="isSel(i,j)" :disabled="!!saved" @change="toggle(i,j,q)">
         <span>{{ o }}</span>
@@ -253,7 +256,7 @@ const QuizPanel = {
       </label>
       <div class="ex" v-if="saved" v-html="md(pick(q.explain))"></div>
     </fieldset>
-    <button v-if="qs.length && !saved" class="btn" type="submit">{{ t().check }}</button>
+    <div v-if="qs.length && !saved" class="qsub"><button class="btn" type="submit" :aria-disabled="!complete" :class="{off:!complete}">{{ t().check }}</button><span class="note" aria-live="polite">{{ complete ? t().answered(answered, qs.length) : t().needAll+' '+t().answered(answered, qs.length) }}</span></div>
     <div v-if="saved" class="score"><strong>{{ t().score }}: {{ saved.right }}/{{ qs.length }}</strong><button class="btn ghost sm" type="button" @click="retry"><Ic n="repeat"/>{{ t().retry }}</button></div>
   </form>`
 };
@@ -263,7 +266,7 @@ const DayDrawer = {
   setup(){
     const panel = ref(null), input = ref(null);
     const list = computed(()=>{ const q = store.query.trim().toLowerCase();
-      return store.syl.filter(s=>{ if(!q) return true; const L=store.lessons[s.day]; return [s.title.en,s.title.vi,s.lab,L&&pick(L.theory)].join(' ').toLowerCase().includes(q); }); });
+      return store.syl.filter(s=>{ if(!q) return true; const L=store.lessons[s.day]; return [s.title.en,s.title.vi,pick(s.lab),s.lab?.en,L&&pick(L.theory)].join(' ').toLowerCase().includes(q); }); });
     const close = () => { store.drawer = false; nextTick(()=>document.getElementById('openDays')?.focus()); };
     const onKey = e => { if (e.key === 'Escape' && store.drawer) close(); };
     onMounted(()=>addEventListener('keydown', onKey)); onBeforeUnmount(()=>removeEventListener('keydown', onKey));
@@ -301,7 +304,7 @@ const StudyPage = {
     const onKey = e => { if (store.drawer || e.target.closest('input,textarea,select')) return;
       if (e.key==='ArrowLeft' && store.day>1) goDay(store.day-1); if (e.key==='ArrowRight' && store.day<90) goDay(store.day+1); };
     onMounted(()=>addEventListener('keydown', onKey)); onBeforeUnmount(()=>removeEventListener('keydown', onKey));
-    return { store, t, pick, fmt, dateOf, DOM, TABS, TAB_IC, s, L, has, tab, hidden, html, toggleDone, onBody, goDay,
+    return { store, t, pick, fmt, dateOf, todayN, DOM, TABS, TAB_IC, s, L, has, tab, hidden, html, toggleDone, onBody, goDay,
       setTab: k => { store.tab = k; }, reveal: () => { store.revealed[store.day] = true; } };
   },
   template:`<main class="wrap study" v-if="s">
@@ -318,7 +321,7 @@ const StudyPage = {
       <h2 class="t">{{ pick(L?.title) || pick(s.title) }}</h2>
       <template v-if="!L">
         <p class="empty" v-if="store.dbState==='loading'">{{ t().loading }}</p>
-        <div class="empty" v-else><p>{{ t().notYet }} <strong>{{ fmt(dateOf(store.day)) }}</strong>.</p><p>{{ t().planned }}: <strong>{{ s.lab }}</strong></p></div>
+        <div class="empty" v-else><p v-if="store.day < todayN()">{{ t().missed }}</p><p v-else>{{ t().notYet }} <strong>{{ fmt(dateOf(store.day)) }}</strong>.</p><p>{{ t().planned }}: <strong>{{ pick(s.lab) }}</strong></p></div>
       </template>
       <template v-else>
         <div class="tabs" role="tablist">
@@ -386,7 +389,7 @@ async function connect(){
 
 /* Markdown export of the page: the 90-day plan with status */
 addEventListener('claude:export', e=>e.detail.setRows('#app', store.syl.map(s=>({
-  Day:s.day, Week:s.week, Domain:DOM[s.domain].en, Title:pick(s.title), Lab:s.lab,
+  Day:s.day, Week:s.week, Domain:DOM[s.domain].en, Title:pick(s.title), Lab:pick(s.lab),
   Ready: store.lessons[s.day] ? 'yes' : 'no', Done: store.prog.done[s.day] ? 'yes' : 'no' }))));
 
 /* keep the open tab and revealed answers across a republish */

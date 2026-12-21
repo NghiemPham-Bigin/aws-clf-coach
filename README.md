@@ -16,6 +16,8 @@ Học AWS Cloud Practitioner (CLF-C02) trong 90 ngày: bài học buổi sáng, 
 | `.claude/skills/aws-clf-coach/references/syllabus.json` / `.txt` | The 90-day plan aligned to the four CLF-C02 domains (Cloud Concepts 24%, Security 30%, Technology 34%, Billing 12%). |
 | `web-app/index.html`, `app.js`, `styles.css`, `syllabus.json` | Source of the review web app (Vue 3, two pages: dashboard and study; see `web-app/DESIGN.md`) (artifact `0681c4cd-ddc0-439f-bbe4-48fbe3a95fc8`). Lessons are stored in its database, collection `lessons`, documents `lessons/d01` … `lessons/d90`. |
 | `web-app/seed/d01.json` | The full Day 1 lesson, the reference example for every later day. |
+| `.claude/agents/student.md`, `.claude/agents/examiner.md` | Two evaluation subagents. **student** studies only what the course delivered and takes an exam, marking what was not taught; **examiner** writes the exam with a sealed key, grades it (the *taught score* is the headline) and audits the content. |
+| `evaluation/` | Week 1 evaluation: exam, answers, grading, both reports, and `improvement-spec.md` (what was changed because of them). |
 | `scheduled-tasks/morning.md`, `scheduled-tasks/evening.md` | The prompts and schedules of the two daily scheduled tasks (06:47 and 20:47 Vietnam time). |
 
 ## Cách dùng / How to use
