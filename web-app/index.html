@@ -79,6 +79,7 @@ article h2{font-size:clamp(26px,3.6vw,36px);margin:10px 0 14px}
 .q input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--o)}
 .q label.ok{background:color-mix(in srgb,var(--t) 25%,transparent)}
 .q label.bad{background:color-mix(in srgb,var(--r) 25%,transparent)}
+.q .ex p{font-weight:400;margin:0 0 6px}
 .q .ex{margin-top:10px;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
 .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
 .note{font-size:13px;color:var(--mute)}
@@ -281,7 +282,15 @@ async function connect(){
       if (s.exists){ const x=s.data(); prog = {done:{...(x.done||{}),...prog.done}, quiz:{...(x.quiz||{}),...prog.quiz}}; render(); }
       else if (!s.metadata?.fromCache && (Object.keys(prog.done).length||Object.keys(prog.quiz).length)) saveProg();
     }
-  } catch(e){ clearTimeout(timer); dbState='off'; render(); }
+  } catch(e){ clearTimeout(timer); dbState='off'; await loadSeed(); render(); }
+}
+
+/* outside claude.ai there is no database: show the lessons bundled in seed/ */
+async function loadSeed(){
+  try {
+    const list = await (await fetch('seed/index.json')).json();
+    for (const f of list){ const x = await (await fetch('seed/'+f)).json(); if (x && x.day) lessons[x.day] = x; }
+  } catch(e) {}
 }
 
 fetch('syllabus.json').then(r=>r.json()).then(s=>{
