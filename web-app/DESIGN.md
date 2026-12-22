@@ -25,6 +25,8 @@ Type: **Fraunces** 600/700 for headings, **DM Sans** 400/500/700 for body (16px,
 
 ## Pages (Vue 3, no build step)
 
+**Coach (`#coach`)**: a chat with the AWS Coach (artifact capability `sample`, declared without web search). Starter questions per course, streamed answers rendered with the app's escaped markdown, Stop and Clear, history kept in this browser (`clf-coach-chat`). "Hỏi Coach về bài này" on a study page adds that day's title and key points as context. Off-topic questions get a fixed bilingual refusal.
+
 Two courses share the pages: CLF-C02 (`#dashboard`, `#plan`, `#day-N`) and SAA-C03 (`#saa`, `#saa-plan`, `#saa-day-N`). Course cards at the top of the dashboard switch between them; progress is kept per course. A course without an active `enroll/<course>` document shows a start card (date picker → `requested`, then the sentence to send Claude).
 
 

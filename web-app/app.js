@@ -1,5 +1,5 @@
 /* AWS Coach: Vue 3 app, two courses (CLF-C02 then SAA-C03), each with a Dashboard and a Study page.
-   Routes: CLF #dashboard #plan #day-N; SAA #saa #saa-plan #saa-day-N. */
+   Routes: CLF #dashboard #plan #day-N; SAA #saa #saa-plan #saa-day-N; chatbot #coach. */
 {
 const { createApp, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount, ref } = Vue;
 
@@ -37,7 +37,13 @@ const COURSES = {
 const TABS = ['theory','lab','answer','summary','review','quiz'];
 const TAB_IC = {theory:'book',lab:'flask',answer:'key',summary:'bookmark',review:'repeat',quiz:'help'};
 const T = {
-  vi:{dash:'Tổng quan',study:'Học',today:'Học bài hôm nay',plan:'Xem lộ trình',
+  vi:{coach:'Hỏi Coach',coachT:'Hỏi Coach về AWS',coachL:'Một người thầy cho CLF-C02 và SAA-C03. Coach chỉ trả lời về AWS và hai chứng chỉ này, từ kiến thức của Claude và nội dung khoá học: không tìm web, không dùng dữ liệu nào khác.',
+    coachPh:'Hỏi về dịch vụ, kiến trúc, bài lab hay cách ôn thi…',send:'Gửi',stop:'Dừng',clear:'Xoá hội thoại',thinking:'Coach đang suy nghĩ…',
+    you:'Bạn',bot:'Coach',tryAsk:'Thử hỏi',askLesson:'Hỏi Coach về bài này',ctxL:'Đang hỏi về',ctxNone:'Câu hỏi chung',ctxClear:'Bỏ ngữ cảnh bài học',
+    coachOff:'Coach chỉ chạy khi mở app trên claude.ai.',coachDenied:'Coach chưa được cấp quyền gọi Claude. Hãy cho phép khi trình duyệt hỏi, rồi thử lại.',
+    coachBusy:'Coach đang quá tải, bạn đợi một chút rồi thử lại.',coachErr:'Coach gặp lỗi:',cut:'(câu trả lời bị cắt ngắn)',
+    coachNote:'Coach có thể sai. Với giá, giới hạn và Free Tier, hãy kiểm tra trang AWS chính thức.',
+    dash:'Tổng quan',study:'Học',today:'Học bài hôm nay',plan:'Xem lộ trình',
     courses:'Khoá học',startsOnL:'Bắt đầu',preview:'Xem trước Ngày 1',
     st:{none:'Chưa bắt đầu',requested:'Chờ bật lịch',active:'Đang học',paused:'Tạm dừng'},
     enK:'Bắt đầu khoá này',enT:'Chọn ngày bắt đầu',enL:'Khi bạn bắt đầu, Claude tạo lịch gửi bài cho khoá này: lý thuyết + lab lúc 06:47 và đáp án lúc 20:47 mỗi ngày.',
@@ -58,7 +64,13 @@ const T = {
     offline:'Đang xem ngoài claude.ai: chỉ có các bài mẫu đi kèm, tiến độ chỉ lưu trên trình duyệt này.',
     copy:'Sao chép',copied:'Đã chép',noQuiz:'Chưa có câu hỏi cho ngày này.',noTab:'Chưa có nội dung.',choose:n=>`chọn ${n}`,
     toDark:'Chuyển sang giao diện tối',toLight:'Chuyển sang giao diện sáng',foot:'Video tham khảo:'},
-  en:{dash:'Dashboard',study:'Study',today:"Start today's lesson",plan:'View the plan',
+  en:{coach:'Ask Coach',coachT:'Ask the AWS Coach',coachL:'A teacher for CLF-C02 and SAA-C03. The coach only answers about AWS and these two certifications, from Claude\'s own knowledge and the course content: no web search and no other data.',
+    coachPh:'Ask about a service, an architecture, a lab or how to study…',send:'Send',stop:'Stop',clear:'Clear chat',thinking:'Coach is thinking…',
+    you:'You',bot:'Coach',tryAsk:'Try asking',askLesson:'Ask Coach about this lesson',ctxL:'Asking about',ctxNone:'General question',ctxClear:'Remove lesson context',
+    coachOff:'The coach runs only when the app is opened on claude.ai.',coachDenied:'The coach is not allowed to call Claude yet. Allow it when your browser asks, then try again.',
+    coachBusy:'The coach is busy. Wait a moment and try again.',coachErr:'The coach hit an error:',cut:'(the answer was cut short)',
+    coachNote:'The coach can be wrong. For prices, quotas and the Free Tier, check the official AWS page.',
+    dash:'Dashboard',study:'Study',today:"Start today's lesson",plan:'View the plan',
     courses:'Courses',startsOnL:'Starts',preview:'Preview Day 1',
     st:{none:'Not started',requested:'Waiting for schedule',active:'In progress',paused:'Paused'},
     enK:'Start this course',enT:'Choose your start date',enL:'When you start, Claude creates this course\'s daily digests: theory + lab at 06:47 and answers at 20:47.',
@@ -119,7 +131,7 @@ const store = reactive({
   lang: 'vi', theme: window.__clfTheme === 'dark' ? 'dark' : 'light', course: 'clf',
   all: {clf:{syl:[], lessons:{}}, saa:{syl:[], lessons:{}}},
   progAll: {clf:{done:{}, quiz:{}}, saa:{done:{}, quiz:{}}}, enroll: {}, dbState: 'loading',
-  page: 'dashboard', day: 1, tab: 'theory', revealed: {}, drawer: false, query: '',
+  page: 'dashboard', day: 1, tab: 'theory', revealed: {}, drawer: false, query: '', coachCtx: null,
   get syl(){ return this.all[this.course].syl; },
   get lessons(){ return this.all[this.course].lessons; },
   get prog(){ return this.progAll[this.course]; }
@@ -166,8 +178,10 @@ function readHash(){
   if (m){ const c = m[1] ? 'saa' : 'clf', d = clampDay(+m[2]);
     if (store.page !== 'study' || store.day !== d || store.course !== c){ store.course = c; store.page = 'study'; store.day = d; store.tab = 'theory'; store.query = ''; }
     store.drawer = false; nextTick(()=>scrollTo(0,0)); return; }
+  store.drawer = false;
+  if (h === '#coach'){ store.page = 'coach'; nextTick(()=>scrollTo(0,0)); return; }
   store.course = /^#saa/.test(h) ? 'saa' : 'clf';
-  store.page = 'dashboard'; store.drawer = false;
+  store.page = 'dashboard';
   nextTick(()=>{ if (/plan$/.test(h)) document.getElementById('plan')?.scrollIntoView(); else scrollTo(0,0); });
 }
 const goDay = d => { location.hash = '#' + H() + 'day-' + clampDay(d); };
@@ -191,6 +205,7 @@ const AppHeader = {
     <nav class="pnav" aria-label="Pages" style="display:flex">
       <a :href="dashHref()" :aria-current="store.page==='dashboard'?'page':null"><Ic n="grid"/><span>{{ t().dash }}</span></a>
       <a :href="studyHref" :aria-current="store.page==='study'?'page':null"><Ic n="book"/><span>{{ t().study }}</span></a>
+      <a href="#coach" :aria-current="store.page==='coach'?'page':null"><Ic n="chat"/><span>{{ t().coach }}</span></a>
     </nav>
     <button class="tbtn" type="button" @click="toggleTheme" :aria-label="themeLabel" :title="themeLabel" :aria-pressed="store.theme==='dark'">
       <Ic :n="store.theme==='dark' ? 'sun' : 'moon'"/></button>
@@ -410,7 +425,8 @@ const StudyPage = {
       if (e.key==='ArrowLeft' && store.day>1) goDay(store.day-1); if (e.key==='ArrowRight' && store.day<daysOf()) goDay(store.day+1); };
     onMounted(()=>addEventListener('keydown', onKey)); onBeforeUnmount(()=>removeEventListener('keydown', onKey));
     return { store, t, C, H, pick, fmt, dateOf, todayN, daysOf, startOf, dashHref, DOM, TABS, TAB_IC, s, L, has, tab, hidden, html, toggleDone, onBody, goDay,
-      setTab: k => { store.tab = k; }, reveal: () => { store.revealed[H()+store.day] = true; } };
+      setTab: k => { store.tab = k; }, reveal: () => { store.revealed[H()+store.day] = true; },
+      askCoach: () => { store.coachCtx = {course: store.course, day: store.day}; location.hash = '#coach'; } };
   },
   template:`<main class="wrap study" v-if="s">
     <div class="sbar">
@@ -438,6 +454,7 @@ const StudyPage = {
       </template>
       <div class="foot">
         <div><button class="btn ghost sm" type="button" :disabled="store.day<=1" @click="goDay(store.day-1)"><Ic n="left"/>{{ t().prev }}</button><button class="btn ghost sm" type="button" :disabled="store.day>=daysOf()" @click="goDay(store.day+1)">{{ t().next }}<Ic n="right"/></button></div>
+        <button class="btn ghost sm" type="button" @click="askCoach"><Ic n="chat"/>{{ t().askLesson }}</button>
         <button v-if="L" class="btn sm" type="button" @click="toggleDone"><Ic n="check"/>{{ store.prog.done[store.day] ? t().unmark : t().mark }}</button>
       </div>
       <p v-if="store.dbState==='off'" class="note">{{ t().offline }}</p>
@@ -446,18 +463,117 @@ const StudyPage = {
   </main>`
 };
 
+/* ---------- coach chatbot ---------- */
+const CP = window.CoachPrompts;
+const chat = reactive({ msgs: [], busy: false, status: '' });
+try { const x = JSON.parse(localStorage.getItem('clf-coach-chat')||'[]'); if (Array.isArray(x)) chat.msgs = x.filter(m=>m && (m.role==='user'||m.role==='assistant') && typeof m.text==='string').slice(-40); } catch(e) {}
+const saveChat = () => { try { localStorage.setItem('clf-coach-chat', JSON.stringify(chat.msgs.filter(m=>!m.local).slice(-40))); } catch(e) {} };
+let samplePromise = null;
+const getSample = () => samplePromise || (samplePromise = (window.claude?.use ? claude.use('sample') : Promise.resolve(null)).catch(()=>null));
+
+/* lesson context: course + day title + the day's key points (course content only) */
+function coachContext(){
+  const c = store.coachCtx;
+  if (!c) return 'The learner is asking a general question; they study CLF-C02 and SAA-C03 in this app.';
+  const o = COURSES[c.course], syl = store.all[c.course].syl[c.day-1], L = store.all[c.course].lessons[c.day];
+  const title = syl ? syl.title.en : '';
+  const key = L ? String((L.summary && (L.summary.en || L.summary.vi)) || '').slice(0, 1500) : '';
+  return `The learner is studying ${o.code}, Day ${c.day}: "${title}". Lab: "${syl ? (syl.lab.en || '') : ''}".` + (key ? `\nThe lesson's key points:\n${key}` : '');
+}
+
+const CoachPage = {
+  components:{Ic},
+  setup(){
+    const input = ref(''), box = ref(null), field = ref(null);
+    let ctrl = null;
+    const avail = ref(null);
+    getSample().then(s=>{ avail.value = !!s; });
+    const ctxLabel = computed(()=>{ const c = store.coachCtx; if (!c) return ''; const s = store.all[c.course].syl[c.day-1];
+      return `${COURSES[c.course].code} · ${t().day} ${c.day}${s ? ': '+pick(s.title) : ''}`; });
+    const starters = computed(()=> CP.starters[store.coachCtx?.course || store.course][store.lang]);
+    const scroll = () => nextTick(()=>{ const el = box.value; if (el) el.scrollTop = el.scrollHeight; });
+    const html = m => md(m.text, t().copy);
+    const refuse = () => CP.refusal[store.lang];
+    const fail = e => { const code = e?.code;
+      return code === 'not_granted' ? t().coachDenied : code === 'rate_limited' ? t().coachBusy : t().coachErr + ' ' + String(e?.message || e || ''); };
+    async function ask(text){
+      text = String(text || '').trim(); if (!text || chat.busy) return;
+      const sample = await getSample();
+      chat.msgs.push({role:'user', text}); input.value = ''; saveChat(); scroll();
+      if (!sample){ chat.msgs.push({role:'assistant', text:t().coachOff, local:true}); scroll(); return; }
+      chat.busy = true; chat.status = t().thinking; ctrl = new AbortController();
+      const history = chat.msgs.filter(m=>!m.local);
+      const bot = reactive({role:'assistant', text:'', pending:true});
+      try {
+        /* 1. quick scope check; when it fails or is unsure, the coach's own rules still apply */
+        let inScope = true;
+        try { const v = await sample.json(CP.scopeCheck(history), {modelTier:'quick', cache:false, signal: ctrl.signal}); if (v && v.inScope === false) inScope = false; }
+        catch(e){ if (e?.name === 'AbortError') throw e; if (e?.code === 'not_granted' || e?.code === 'rate_limited') throw e; }
+        chat.msgs.push(bot); scroll();
+        if (!inScope){ bot.text = refuse(); bot.refused = true; return; }
+        /* 2. the coach: no web search, no tools */
+        const r = await sample(CP.messages(history, coachContext()), {cache:false, signal: ctrl.signal,
+          onText: ({text}) => { bot.text = String(text||'').trim().startsWith(CP.OUT) ? '' : text; scroll(); }});
+        const out = String(r?.text || '').trim();
+        if (!out || out.startsWith(CP.OUT)){ bot.text = refuse(); bot.refused = true; }
+        else { bot.text = out + (r.truncated ? '\n\n' + t().cut : ''); }
+      } catch(e){
+        if (e?.name === 'AbortError'){ if (!bot.text) bot.text = '…'; if (!chat.msgs.includes(bot)) chat.msgs.push(bot); }
+        else { const msg = {role:'assistant', text: fail(e), local:true}; if (chat.msgs.includes(bot)) chat.msgs.splice(chat.msgs.indexOf(bot), 1, msg); else chat.msgs.push(msg); }
+      } finally {
+        bot.pending = false; chat.busy = false; chat.status = ''; ctrl = null; saveChat(); scroll();
+        nextTick(()=>field.value?.focus());
+      }
+    }
+    const stop = () => ctrl?.abort();
+    const clear = () => { stop(); chat.msgs = []; saveChat(); };
+    const onKey = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); ask(input.value); } };
+    onMounted(()=>{ scroll(); field.value?.focus(); });
+    return { store, t, chat, input, box, field, avail, ctxLabel, starters, html, ask, stop, clear, onKey,
+      dropCtx: () => { store.coachCtx = null; } };
+  },
+  template:`<main class="wrap coachp">
+    <div class="chead">
+      <div><span class="badge"><Ic n="chat"/>AWS Coach · CLF-C02 · SAA-C03</span><h1>{{ t().coachT }}</h1><p class="lead">{{ t().coachL }}</p></div>
+      <button v-if="chat.msgs.length" class="btn ghost sm" type="button" @click="clear"><Ic n="trash"/>{{ t().clear }}</button>
+    </div>
+    <div class="card chat">
+      <div class="ctx" v-if="ctxLabel"><span><Ic n="book"/>{{ t().ctxL }}: <b>{{ ctxLabel }}</b></span><button class="ibtn" type="button" @click="dropCtx" :aria-label="t().ctxClear" :title="t().ctxClear"><Ic n="x"/></button></div>
+      <div class="msgs" ref="box" aria-live="polite">
+        <div v-if="!chat.msgs.length" class="starters">
+          <p class="note">{{ t().tryAsk }}</p>
+          <button v-for="q in starters" :key="q" type="button" class="chip" @click="ask(q)" :disabled="chat.busy">{{ q }}</button>
+        </div>
+        <div v-for="(m,i) in chat.msgs" :key="i" class="msg" :class="[m.role, {refused:m.refused, local:m.local}]">
+          <span class="who">{{ m.role==='user' ? t().you : t().bot }}</span>
+          <div v-if="m.role==='user'" class="bubble"><p>{{ m.text }}</p></div>
+          <div v-else class="bubble md" v-html="m.text ? html(m) : '<p class=note>'+t().thinking+'</p>'"></div>
+        </div>
+      </div>
+      <form class="ask" @submit.prevent="ask(input)">
+        <textarea ref="field" v-model="input" rows="2" maxlength="2000" :placeholder="t().coachPh" :aria-label="t().coachPh" @keydown="onKey" :disabled="avail===false"></textarea>
+        <button v-if="chat.busy" class="btn" type="button" @click="stop"><Ic n="x"/>{{ t().stop }}</button>
+        <button v-else class="btn" type="submit" :disabled="!input.trim() || avail===false"><Ic n="send"/>{{ t().send }}</button>
+      </form>
+      <p class="note" v-if="avail===false">{{ t().coachOff }}</p>
+      <p class="note" v-else>{{ t().coachNote }}</p>
+    </div>
+  </main>`
+};
+
 const App = {
-  components:{AppHeader, DashboardPage, StudyPage},
+  components:{AppHeader, DashboardPage, StudyPage, CoachPage},
   setup(){
     watch(()=>store.lang, l=>{ document.documentElement.lang = l; }, {immediate:true});
     watch(()=>[store.page, store.day, store.lang, store.course], ()=>{
       const s = store.syl[store.day-1];
-      document.title = store.page==='study' && s ? `${C().short} ${t().day} ${store.day} · ${pick(s.title)}` : `AWS Coach · ${C().code}`;
-    });
+      document.title = store.page==='coach' ? `${t().coach} · AWS Coach` : store.page==='study' && s ? `${C().short} ${t().day} ${store.day} · ${pick(s.title)}` : `AWS Coach · ${C().code}`;
+    }, {immediate:true});
     return { store, t };
   },
   template:`<AppHeader/>
     <DashboardPage v-if="store.page==='dashboard'"/>
+    <CoachPage v-else-if="store.page==='coach'"/>
     <StudyPage v-else/>
     <footer><div class="wrap"><span>AWS Coach · CLF-C02 → SAA-C03</span><span>{{ t().foot }} <a href="https://www.youtube.com/watch?v=NhDYbskXRgc" target="_blank" rel="noopener">freeCodeCamp CLF-C02</a></span></div></footer>`
 };

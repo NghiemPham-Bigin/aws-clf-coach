@@ -259,3 +259,33 @@ a.ibtn{text-decoration:none}
 .enroll .ask code{flex:1 1 260px;background:var(--bg-alt);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ink)}
 .courses a span{white-space:nowrap}
 @media(max-width:520px){.courses a span{white-space:normal}}
+/* coach chatbot */
+.coachp{padding-block:28px 48px}
+.chead{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.chead h1{font-family:Fraunces,serif;font-size:clamp(30px,4vw,44px);margin:10px 0 6px;color:var(--ink)}
+.chead .lead{margin:0;max-width:70ch}
+.chat{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.chat .ctx{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 18px;background:var(--tint);border-bottom:1px solid var(--line);color:var(--ink);font-size:14px}
+.chat .ctx span{display:flex;align-items:center;gap:8px}
+.msgs{display:flex;flex-direction:column;gap:18px;padding:22px;min-height:340px;max-height:min(62vh,640px);overflow-y:auto}
+.starters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.starters .note{width:100%;margin:0 0 2px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--pill);padding:10px 16px;min-height:44px;font:inherit;font-size:15px;text-align:left;cursor:pointer;transition:border-color var(--t),background var(--t)}
+.chip:hover:not(:disabled){border-color:var(--primary);background:var(--tint)}
+.msg{display:flex;flex-direction:column;gap:4px;max-width:86%}
+.msg .who{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.msg .bubble{border-radius:18px;padding:12px 16px;line-height:1.6;overflow-wrap:anywhere}
+.msg .bubble>:first-child{margin-top:0}.msg .bubble>:last-child{margin-bottom:0}
+.msg.user{align-self:flex-end;align-items:flex-end}
+.msg.user .bubble{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary);border-bottom-right-radius:6px}
+.msg.user .bubble p{margin:0;white-space:pre-wrap}
+.msg.assistant{align-self:flex-start}
+.msg.assistant .bubble{background:var(--bg-alt);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:6px}
+.msg.refused .bubble{background:var(--card);border-style:dashed}
+.msg.local .bubble{border-color:#c2502a}
+.chat form.ask{display:flex;gap:10px;align-items:flex-end;padding:14px;border-top:1px solid var(--line);background:var(--card)}
+.chat textarea{flex:1;resize:vertical;min-height:52px;max-height:200px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.chat textarea:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.chat>.note{margin:0;padding:0 16px 14px}
+@media(max-width:560px){.msg{max-width:100%}.msgs{padding:16px;max-height:none}.chat form.ask{flex-direction:column;align-items:stretch}}
+@media(max-width:420px){.logo .m{display:none}.logo{min-width:0}}
