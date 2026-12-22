@@ -2,7 +2,7 @@
 import { computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
 import { LANG, TV, S, LEVELS, LEARN, COURSES, narrow, save, costFrom, costLabel, levelsOf, numOf, nextOf, tr } from '../store.js';
 import Board from '../play/Board.js';
-import { SyncBadge, Tile } from '../ui.js';
+import { SyncBadge, Tile, LangSwitch } from '../ui.js';
 import FloatPanel from '../play/FloatPanel.js';
 import ContextMenu from '../play/ContextMenu.js';
 import { BriefBody, PalBody, LvlsBody, HelpBody, SetBody, ResBody, AnsBody, WireBody, TodoLine } from '../play/panels.js';
@@ -19,7 +19,7 @@ const EVN = LANG === 'en' ? {spike: 'traffic spike', ramp: 'load ramps up', zone
 const okColor = v => v >= .99 ? 'var(--ok)' : v >= .95 ? 'var(--warm)' : 'var(--bad)';
 
 export default {
-  components: {SyncBadge, Tile, Board, FloatPanel, ContextMenu, BriefBody, PalBody, LvlsBody, HelpBody, SetBody, ResBody, AnsBody, WireBody, TodoLine},
+  components: {SyncBadge, Tile, LangSwitch, Board, FloatPanel, ContextMenu, BriefBody, PalBody, LvlsBody, HelpBody, SetBody, ResBody, AnsBody, WireBody, TodoLine},
   props: {id: String},
   setup(props){
     const load = async id => {
@@ -98,6 +98,7 @@ export default {
       <button :class="['btn', 'sm', 'skip', {idle: !busy}]" :disabled="!busy" @click="skip">{{ tr('Xem kết quả', 'See results') }}</button>
       <select v-model.number="G.speed" :aria-label="tr('Tốc độ chạy', 'Run speed')"><option :value="6">{{ tr('Chậm', 'Slow') }}</option><option :value="14">{{ tr('Vừa', 'Normal') }}</option><option :value="30">{{ tr('Nhanh', 'Fast') }}</option></select>
       <button class="ib" :disabled="busy" @click="clearAll" :aria-label="tr('Xoá hết', 'Clear all')" :title="tr('Xoá hết', 'Clear all')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+      <LangSwitch compact/>
     </div>
   </div>
 
