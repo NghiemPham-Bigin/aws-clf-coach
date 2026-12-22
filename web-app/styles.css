@@ -310,3 +310,9 @@ footer .wrap{padding-bottom:84px}
 @media(max-width:420px){.logo .m{display:none}.logo{min-width:0}}
 /* wide screens: the open chat sits beside the lesson instead of over it */
 @media(min-width:1180px){body.coach-open #app>main{margin-right:456px;margin-left:max(22px,calc((100vw - 456px - 1200px)/2));transition:margin .2s ease}}
+
+/* game link on a study page */
+.gamecta{display:flex;gap:14px;align-items:flex-start;margin:22px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--tint)}
+.gamecta .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary)}
+.gamecta b{color:var(--ink)}.gamecta p{margin:2px 0 10px;color:var(--mute);font-size:14px}
+.gamecta .btn{margin:0 8px 8px 0}

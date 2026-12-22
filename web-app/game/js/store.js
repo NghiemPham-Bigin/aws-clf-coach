@@ -1,0 +1,101 @@
+// Trạng thái dùng chung: tiến độ, thiết kế từng màn, vị trí ô nổi, thông báo nhanh
+import { reactive, ref, toRaw, watch } from 'vue';
+
+export const TV = window.TV;
+export const { TYPES, TIERS, BUY, ZONES, CONC, ASG, FLAVORS, ALLOWED, PORTS, portFor, ORDER, LEVELS, KNAME, COMPUTE, STORE } = TV;
+export const NW = 150, NH = 64;
+export const LEARN = {};
+for (const l of LEVELS) LEARN[l.id] = l.learn;
+// Hai lộ trình: mỗi chứng chỉ một bộ màn. Ngày học liên quan mở trong app AWS Coach (../index.html)
+export const COURSES = {
+  clf: {code: 'CLF-C02', name: 'Cloud Practitioner', day: d => `../index.html#day-${d}`},
+  saa: {code: 'SAA-C03', name: 'Solutions Architect – Associate', day: d => `../index.html#saa-day-${d}`},
+};
+export const levelsOf = c => LEVELS.filter(l => l.course === c);
+export const numOf = l => levelsOf(l.course).indexOf(l) + 1;
+export const nextOf = l => { const a = levelsOf(l.course); return a[a.indexOf(l) + 1] || null; };
+
+const KEY = 'truvung-aws.v1';
+export const blank = () => ({nodes:[{id:'c', type:'client', x:330, y:40, s:{}}], edges:[]});
+
+function load(){
+  let v = null;
+  try { v = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!v || !v.designs) v = {lv:0, designs:{}, stars:{}};
+  return fix(v);
+}
+function fix(v){
+  v.stars ||= {};
+  v.tries ||= {};   // số lần chạy chưa qua của từng màn
+  v.hints ||= {};   // số gợi ý đã mở của từng màn
+  v.ui ||= {};
+  v.ui.open ||= {brief:true, pal:true, lvls:false, help:false};
+  v.ui.pos ||= {};
+  if (!('coach' in v.ui)) v.ui.coach = true;            // dòng nhắc bước nối tiếp theo
+  v.at ||= 0;       // thời điểm lưu gần nhất, để so bản trên máy với bản trên tài khoản
+  if (!COURSES[v.course]) v.course = 'clf';   // lộ trình đang xem
+  return v;
+}
+export const S = reactive(load());
+export const plain = () => JSON.parse(JSON.stringify(toRaw(S)));
+// Lưu: ghi ngay vào trình duyệt, rồi báo cho phần lưu lên tài khoản (cloud.js)
+let pushers = [];
+export const onSave = f => pushers.push(f);
+export function save(){
+  S.at = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(toRaw(S))); } catch (e) {}
+  pushers.forEach(f => f());
+}
+export function restore(data){ if (data && data.designs) Object.assign(S, fix(data)); }
+export { fix };
+// Trạng thái lưu: local (chỉ trình duyệt), loading, saving, saved, error
+export const sync = ref('local');
+window.claude?.hot?.snapshot?.(plain);
+
+export const totalStars = () => LEVELS.reduce((a, l) => a + (S.stars[l.id] || 0), 0);
+export const nextLevel = (c = S.course) => levelsOf(c).find(l => !S.stars[l.id]) || levelsOf(c)[0];
+export const starsOf = c => levelsOf(c).reduce((a, l) => a + (S.stars[l.id] || 0), 0);
+export const designOf = id => S.designs[id] ||= blank();
+// Các loại thử thách riêng của một màn
+export const twists = l => [l.start && 'Sửa hệ thống có sẵn', l.rules.some(r => r.m === 'cost') && 'Hạn mức hoá đơn', l.tiers && 'Giới hạn instance type',
+  l.events.some(e => e.e === 'spotReclaim') && 'Spot bị thu hồi', l.events.some(e => e.e === 'zoneDown') && 'Mất một AZ'].filter(Boolean);
+
+// Thông báo nhanh ở đáy màn hình
+export const toastMsg = ref('');
+let th = 0;
+export function toast(m){ toastMsg.value = m; clearTimeout(th); th = setTimeout(() => toastMsg.value = '', 3200); }
+
+// Đường đi hiện tại (#home, #levels, #guide, #play-<id>)
+export const route = ref(location.hash.slice(1) || 'home');
+addEventListener('hashchange', () => route.value = location.hash.slice(1) || 'home');
+
+export const narrow = ref(matchMedia('(max-width:860px)').matches);
+matchMedia('(max-width:860px)').addEventListener('change', e => narrow.value = e.matches);
+
+export const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Vị trí cổng ra (cạnh dưới) và cổng vào (giữa cạnh trên) của một khối
+export const portsOf = t => (PORTS[t] || []).map((x, i, a) => ({...x, x: Math.round(NW * (i + 1) / (a.length + 1)), y: NH}));
+export const outPt = (n, bType) => { const q = portsOf(n.type).find(x => x.to.includes(bType)); return {x: n.x + (q ? q.x : NW / 2), y: n.y + NH}; };
+export const inPt = n => ({x: n.x + NW / 2, y: n.y});
+export const portTip = q => `Cổng ${q.p}: nối tới ${q.to.map(t => TYPES[t].name).join(', ')}`;
+export const costFrom = t => TIERS[t] ? Object.values(TIERS[t])[0].cost : TYPES[t].cost || 0;
+export const costLabel = t => TYPES[t].usage ? 'theo dùng' : `từ $${costFrom(t)}`;
+export const tierName = n => TIERS[n.type] ? TIERS[n.type][n.s.tier || 'S'].n : '';
+export function sub(n){
+  const s = n.s;
+  const spot = s.buy === 'spot' ? ' · Spot' : s.buy === 'ri' ? ' · SP' : '';
+  const z = (ZONES[s.zone || 'A'] || '').replace('AZ ', '').replace(' + ', '+');
+  if (n.type === 'client') return 'lưu lượng vào';
+  if (n.type === 'app') return s.asg ? `ASG ${s.min || 1}–${s.max || 4} · ${z}${spot}` : `${s.count || 1}× ${tierName(n)} · ${z}${spot}`;
+  if (n.type === 'lambda') return `concurrency ${s.conc || 1000}`;
+  if (n.type === 'worker') return `${s.count || 1} instance${spot}`;
+  if (n.type === 'replica') return `${s.count || 1}× ${tierName(n).replace('db.', '')}`;
+  if (n.type === 'db') return `${tierName(n).replace('db.', '')}${s.standby ? ' · Multi-AZ' : ''}`;
+  if (n.type === 'cache') return tierName(n).replace('cache.', '');
+  if (n.type === 'ddb') return 'on-demand';
+  if (n.type === 'apigw') return 'REST API';
+  if (n.type === 'cdn') return 'S3 + edge';
+  if (n.type === 'prov') return s.flavor || FLAVORS[0];
+  return '';
+}
+export { watch };

@@ -37,7 +37,8 @@ const COURSES = {
 const TABS = ['theory','lab','answer','summary','review','quiz'];
 const TAB_IC = {theory:'book',lab:'flask',answer:'key',summary:'bookmark',review:'repeat',quiz:'help'};
 const T = {
-  vi:{coach:'Hỏi Coach',coachT:'Hỏi Coach về AWS',coachL:'Một người thầy cho CLF-C02 và SAA-C03. Coach chỉ trả lời về AWS và hai chứng chỉ này, từ kiến thức của Claude và nội dung khoá học: không tìm web, không dùng dữ liệu nào khác.',
+  vi:{game:'Game',gameT:'Luyện bằng game',gameL:'Màn chơi Trụ Vững AWS cho bài hôm nay: dựng kiến trúc bằng dịch vụ AWS rồi chạy mô phỏng có sự cố.',gamePlay:'Chơi màn',
+    coach:'Hỏi Coach',coachT:'Hỏi Coach về AWS',coachL:'Một người thầy cho CLF-C02 và SAA-C03. Coach chỉ trả lời về AWS và hai chứng chỉ này, từ kiến thức của Claude và nội dung khoá học: không tìm web, không dùng dữ liệu nào khác.',
     coachPh:'Hỏi về dịch vụ, kiến trúc, bài lab hay cách ôn thi…',send:'Gửi',stop:'Dừng',clear:'Xoá hội thoại',thinking:'Coach đang suy nghĩ…',
     you:'Bạn',bot:'Coach',tryAsk:'Thử hỏi',askLesson:'Hỏi Coach về bài này',ctxL:'Đang hỏi về',ctxNone:'Câu hỏi chung',ctxClear:'Bỏ ngữ cảnh bài học',
     coachOff:'Coach chỉ chạy khi mở app trên claude.ai.',coachDenied:'Coach chưa được cấp quyền gọi Claude. Hãy cho phép khi trình duyệt hỏi, rồi thử lại.',
@@ -64,7 +65,8 @@ const T = {
     offline:'Đang xem ngoài claude.ai: chỉ có các bài mẫu đi kèm, tiến độ chỉ lưu trên trình duyệt này.',
     copy:'Sao chép',copied:'Đã chép',noQuiz:'Chưa có câu hỏi cho ngày này.',noTab:'Chưa có nội dung.',choose:n=>`chọn ${n}`,
     toDark:'Chuyển sang giao diện tối',toLight:'Chuyển sang giao diện sáng',foot:'Video tham khảo:'},
-  en:{coach:'Ask Coach',coachT:'Ask the AWS Coach',coachL:'A teacher for CLF-C02 and SAA-C03. The coach only answers about AWS and these two certifications, from Claude\'s own knowledge and the course content: no web search and no other data.',
+  en:{game:'Game',gameT:'Practise with the game',gameL:'A Trụ Vững AWS level for this lesson (in Vietnamese): build the architecture from AWS services, then run a simulation with failures.',gamePlay:'Play level',
+    coach:'Ask Coach',coachT:'Ask the AWS Coach',coachL:'A teacher for CLF-C02 and SAA-C03. The coach only answers about AWS and these two certifications, from Claude\'s own knowledge and the course content: no web search and no other data.',
     coachPh:'Ask about a service, an architecture, a lab or how to study…',send:'Send',stop:'Stop',clear:'Clear chat',thinking:'Coach is thinking…',
     you:'You',bot:'Coach',tryAsk:'Try asking',askLesson:'Ask Coach about this lesson',ctxL:'Asking about',ctxNone:'General question',ctxClear:'Remove lesson context',
     coachOff:'The coach runs only when the app is opened on claude.ai.',coachDenied:'The coach is not allowed to call Claude yet. Allow it when your browser asks, then try again.',
@@ -205,6 +207,7 @@ const AppHeader = {
     <nav class="pnav" aria-label="Pages" style="display:flex">
       <a :href="dashHref()" :aria-current="store.page==='dashboard'?'page':null"><Ic n="grid"/><span>{{ t().dash }}</span></a>
       <a :href="studyHref" :aria-current="store.page==='study'?'page':null"><Ic n="book"/><span>{{ t().study }}</span></a>
+      <a href="game/index.html" :title="t().gameT"><Ic n="game"/><span>{{ t().game }}</span></a>
       <a href="#coach" role="button" :aria-expanded="store.coachOpen" aria-controls="coach" @click.prevent="store.coachOpen=!store.coachOpen"><Ic n="chat"/><span>{{ t().coach }}</span></a>
     </nav>
     <button class="tbtn" type="button" @click="toggleTheme" :aria-label="themeLabel" :title="themeLabel" :aria-pressed="store.theme==='dark'">
@@ -418,13 +421,14 @@ const StudyPage = {
     const tab = computed(()=> has(store.tab) ? store.tab : (TABS.find(has) || 'theory'));
     const hidden = computed(()=> tab.value==='answer' && !store.revealed[H()+store.day] && !store.prog.done[store.day]);
     const html = computed(()=> L.value && has(tab.value) ? md(pick(L.value[tab.value]), t().copy) : '');
+    const games = computed(()=> (window.GAME_LEVELS || []).filter(g => g.course === store.course && g.day === store.day));
     const toggleDone = () => { const d = store.day; if (store.prog.done[d]) delete store.prog.done[d]; else store.prog.done[d] = true; saveProg(); };
     const onBody = e => { const b = e.target.closest('button.copy'); if (!b) return;
       navigator.clipboard?.writeText(b.nextElementSibling.textContent).then(()=>{ b.textContent = t().copied; setTimeout(()=>b.textContent = t().copy, 1500); }).catch(()=>{}); };
     const onKey = e => { if (store.drawer || e.target.closest('input,textarea,select')) return;
       if (e.key==='ArrowLeft' && store.day>1) goDay(store.day-1); if (e.key==='ArrowRight' && store.day<daysOf()) goDay(store.day+1); };
     onMounted(()=>addEventListener('keydown', onKey)); onBeforeUnmount(()=>removeEventListener('keydown', onKey));
-    return { store, t, C, H, pick, fmt, dateOf, todayN, daysOf, startOf, dashHref, DOM, TABS, TAB_IC, s, L, has, tab, hidden, html, toggleDone, onBody, goDay,
+    return { store, t, C, H, pick, fmt, dateOf, todayN, daysOf, startOf, dashHref, DOM, TABS, TAB_IC, s, L, has, tab, hidden, html, toggleDone, onBody, goDay, games,
       setTab: k => { store.tab = k; }, reveal: () => { store.revealed[H()+store.day] = true; },
       askCoach: () => { store.coachNoCtx = false; store.coachOpen = true; } };
   },
@@ -452,6 +456,8 @@ const StudyPage = {
         <QuizPanel v-else-if="tab==='quiz'" :lesson="L" :day="store.day" :key="'q'+store.day"/>
         <div v-else class="md" v-html="html || '<p class=empty>'+(tab==='answer'?t().answerLater:t().noTab)+'</p>'"></div>
       </template>
+      <div v-if="games.length" class="gamecta"><span class="ic"><Ic n="game"/></span><div><b>{{ t().gameT }}</b><p>{{ t().gameL }}</p>
+        <a v-for="g in games" :key="g.id" class="btn sm" :href="'game/index.html#play-' + g.id"><Ic n="game"/>{{ t().gamePlay }}: {{ g.name }}</a></div></div>
       <div class="foot">
         <div><button class="btn ghost sm" type="button" :disabled="store.day<=1" @click="goDay(store.day-1)"><Ic n="left"/>{{ t().prev }}</button><button class="btn ghost sm" type="button" :disabled="store.day>=daysOf()" @click="goDay(store.day+1)">{{ t().next }}<Ic n="right"/></button></div>
         <button class="btn ghost sm" type="button" @click="askCoach"><Ic n="chat"/>{{ t().askLesson }}</button>
