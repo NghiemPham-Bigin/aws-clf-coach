@@ -109,7 +109,7 @@ export default {
   <FloatPanel v-if="P.open.brief" p="brief" mark="01" :title="tr('Đề bài', 'Brief')" @close="setOpen('brief', false)"><BriefBody/></FloatPanel>
   <FloatPanel v-if="!narrow" p="pal" mark="02" :title="tr('Thêm khối', 'Add blocks')" fixed><PalBody/></FloatPanel>
   <div v-else class="float palstrip" :aria-label="tr('Thêm khối', 'Add blocks')">
-    <button v-for="t in L.palette" :key="t" :disabled="busy" @click="addNode(t)"><Tile :t="t" :size="28"/><span>{{ TYPES[t].name }}<small>{{ costLabel(t) }}</small></span></button>
+    <button v-for="t in L.palette" :key="t" :disabled="busy" @click="addNode(t)" :title="(TYPES[t].full || TYPES[t].name) + ': ' + TYPES[t].desc"><Tile :t="t" :size="28"/><span>{{ TYPES[t].name }}<small>{{ costLabel(t) }}</small></span></button>
   </div>
   <FloatPanel v-if="P.open.wire" p="wire" extra="wirep" mark="⇣" :title="tr('Nối dây', 'Wiring')" @close="setOpen('wire', false)"><WireBody/></FloatPanel>
   <FloatPanel v-if="P.open.lvls" p="lvls" mark="03" :title="tr('Màn chơi', 'Levels')" @close="setOpen('lvls', false)"><LvlsBody/></FloatPanel>

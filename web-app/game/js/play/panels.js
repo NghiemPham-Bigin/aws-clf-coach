@@ -1,6 +1,6 @@
 // Nội dung các ô nổi trên trang chơi
-import { computed } from 'vue';
-import { LANG, TV, S, LEVELS, TYPES, TIERS, BUY, ZONES, CONC, ASG, FLAVORS, KNAME, LEARN, COURSES, narrow, costFrom, costLabel, tierName, twists, levelsOf, numOf, nextOf, tr } from '../store.js';
+import { computed, reactive } from 'vue';
+import { LANG, TV, S, LEVELS, TYPES, TIERS, BUY, ZONES, CONC, ASG, FLAVORS, KNAME, LEARN, COURSES, narrow, costFrom, costLabel, capText, tierName, twists, levelsOf, numOf, nextOf, tr } from '../store.js';
 import { Tile, Stars, Diagram, PortCard } from '../ui.js';
 import { G, L, D, byId, addNode, setProp, removeNode, removeEdge, duplicate, setOpen, hintsOpen, answerReady, wiringTodo, moreHint, answerLaidOut, useAnswer, TRIES_FOR_ANSWER } from './game.js';
 import { NW, NH, PORTS } from '../store.js';
@@ -62,15 +62,33 @@ export const BriefBody = {
   </div>`,
 };
 
+// Thông tin cho tooltip của ô Thêm khối
+const palInfo = t => { const T = TYPES[t];
+  const ports = (PORTS[t] || []).map(q => `${q.p} → ${q.to.map(x => TYPES[x].name).join(', ')}`).join(' · ');
+  const cap = capText(t), cost = costLabel(t);
+  return {name: T.full || T.name, desc: T.desc, cap, cost, ports,
+    title: `${T.full || T.name}: ${T.desc}${cap ? '\n' + tr('Sức chịu', 'Capacity') + ': ' + cap : ''}\n${tr('Giá', 'Price')}: ${cost}`}; };
+
 export const PalBody = {
   components: {Tile},
   setup(){
     const add = t => { addNode(t); if (narrow.value) setOpen('pal', false); };
-    return {L, TYPES, costLabel, add};
+    const tip = reactive({t: null, x: 0, y: 0});
+    const show = (t, ev) => { const r = ev.currentTarget.getBoundingClientRect();
+      Object.assign(tip, {t, x: Math.max(8, r.left - 300), y: Math.min(innerHeight - 240, Math.max(8, r.top))}); };
+    const hide = () => { tip.t = null; };
+    return {L, TYPES, costLabel, add, tip, show, hide, info: palInfo};
   },
   template: `<div class="pb"><div class="pal">
-      <button v-for="t in L.palette" :key="t" @click="add(t)"><Tile :t="t" :size="34"/><span>{{ TYPES[t].name }}<small>{{ costLabel(t) }}</small></span></button>
-    </div><p class="note">{{ tr('Bấm để đặt khối lên bảng. Kéo từ cổng nhỏ ở cạnh dưới khối để nối. Chuột phải vào khối để nhân bản hoặc xoá.', 'Click to place a block on the board. Drag from a small port on the bottom edge to connect. Right-click a block to duplicate or delete it.') }}</p></div>`,
+      <button v-for="t in L.palette" :key="t" @click="add(t)" @mouseenter="show(t, $event)" @mouseleave="hide" @focus="show(t, $event)" @blur="hide" :aria-describedby="tip.t === t ? 'paltip' : null"><Tile :t="t" :size="34"/><span>{{ TYPES[t].name }}<small>{{ costLabel(t) }}</small></span></button>
+    </div>
+    <Teleport to="body"><div v-if="tip.t" id="paltip" class="paltip" role="tooltip" :style="{left: tip.x + 'px', top: tip.y + 'px'}">
+      <b>{{ info(tip.t).name }}</b><p>{{ info(tip.t).desc }}</p>
+      <dl><template v-if="info(tip.t).cap"><dt>{{ tr('Sức chịu', 'Capacity') }}</dt><dd>{{ info(tip.t).cap }}</dd></template>
+        <dt>{{ tr('Giá', 'Price') }}</dt><dd>{{ info(tip.t).cost }}</dd>
+        <template v-if="info(tip.t).ports"><dt>{{ tr('Cổng ra', 'Output ports') }}</dt><dd>{{ info(tip.t).ports }}</dd></template></dl>
+      <small>{{ tr('Bấm để thêm vào bảng', 'Click to add to the board') }}</small>
+    </div></Teleport><p class="note">{{ tr('Bấm để đặt khối lên bảng. Kéo từ cổng nhỏ ở cạnh dưới khối để nối. Chuột phải vào khối để nhân bản hoặc xoá.', 'Click to place a block on the board. Drag from a small port on the bottom edge to connect. Right-click a block to duplicate or delete it.') }}</p></div>`,
 };
 
 export const LvlsBody = {

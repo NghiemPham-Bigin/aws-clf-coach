@@ -3,7 +3,7 @@ import { reactive, ref, toRaw, watch } from 'vue';
 
 export const TV = window.TV;
 export const { TYPES, TIERS, BUY, ZONES, CONC, ASG, FLAVORS, ALLOWED, PORTS, portFor, ORDER, LEVELS, KNAME, COMPUTE, STORE } = TV;
-export const NW = 150, NH = 64;
+export const NW = 196, NH = 64;   // đủ rộng cho dòng phụ dài nhất, như "2× m7g.large · 1a · Spot"
 // Ngôn ngữ và theme dùng chung với app AWS Coach (localStorage clf-lang, clf-theme)
 export const LANG = TV.LANG, tr = TV.tr;
 export const setLang = l => { try { localStorage.setItem('clf-lang', l); } catch (e) {} location.reload(); };
@@ -86,6 +86,9 @@ export const inPt = n => ({x: n.x + NW / 2, y: n.y});
 export const portTip = q => tr(`Cổng ${q.p}: nối tới `, `Port ${q.p}: connects to `) + q.to.map(t => TYPES[t].name).join(', ');
 export const costFrom = t => TIERS[t] ? Object.values(TIERS[t])[0].cost : TYPES[t].cost || 0;
 export const costLabel = t => TYPES[t].usage ? tr('theo dùng', 'pay per use') : tr(`từ $${costFrom(t)}`, `from $${costFrom(t)}`);
+// Sức chịu của một loại khối, dùng cho tooltip và trang hướng dẫn
+export const capText = t => TIERS[t] ? Object.values(TIERS[t]).map(v => `${v.n} ${v.cap}${tr('/giây', '/s')} $${v.cost}`).join(' · ')
+  : TYPES[t].cap && TYPES[t].cap < 1e6 ? `${TYPES[t].cap}${tr('/giây', '/s')}${TYPES[t].max ? tr(' mỗi instance', ' per instance') : ''}` : '';
 export const tierName = n => TIERS[n.type] ? TIERS[n.type][n.s.tier || 'S'].n : '';
 export function sub(n){
   const s = n.s;

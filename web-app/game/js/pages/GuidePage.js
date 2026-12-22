@@ -1,8 +1,8 @@
 // Trang hướng dẫn
-import { TYPES, TIERS, PORTS, KNAME, BUY, ASG, CONC, costLabel, tr } from '../store.js';
+import { TYPES, TIERS, PORTS, KNAME, BUY, ASG, CONC, costLabel, capText, tr } from '../store.js';
 import { NavBar, Tile, PortCard } from '../ui.js';
 
-const capTxt = t => TIERS[t] ? Object.values(TIERS[t]).map(v => `${v.n} ${v.cap}${tr('/giây', '/s')} $${v.cost}`).join(' · ') : TYPES[t].cap && TYPES[t].cap < 1e6 ? `${TYPES[t].cap}${tr('/giây', '/s')}${TYPES[t].max ? tr(' mỗi instance', ' per instance') : ''}` : '';
+const capTxt = capText;
 const BLOCKS = Object.keys(TYPES).filter(t => t !== 'client').map(t => ({
   t, name: TYPES[t].full || TYPES[t].name, desc: TYPES[t].desc, cap: capTxt(t), cost: costLabel(t),
   to: (PORTS[t] || []).map(q => `${q.p} → ${q.to.map(x => TYPES[x].name).join(', ')}`).join(' · '),

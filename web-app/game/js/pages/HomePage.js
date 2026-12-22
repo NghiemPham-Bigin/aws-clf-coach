@@ -4,9 +4,9 @@ import { LEVELS, TYPES, S, COURSES, levelsOf, starsOf, nextLevel, save, tr } fro
 import { NavBar, LevelCard, Tile, Diagram } from '../ui.js';
 
 const DEMO = {nodes:[
-  {id:'c', type:'client', x:275, y:14, s:{}}, {id:'l', type:'lb', x:275, y:142, s:{}},
-  {id:'a', type:'app', x:150, y:270, s:{tier:'M', count:2, zone:'A'}}, {id:'b', type:'app', x:400, y:270, s:{tier:'M', count:2, zone:'B'}},
-  {id:'d', type:'db', x:275, y:398, s:{tier:'M', standby:true}},
+  {id:'c', type:'client', x:252, y:14, s:{}}, {id:'l', type:'lb', x:252, y:142, s:{}},
+  {id:'a', type:'app', x:120, y:270, s:{tier:'M', count:2, zone:'A'}}, {id:'b', type:'app', x:384, y:270, s:{tier:'M', count:2, zone:'B'}},
+  {id:'d', type:'db', x:252, y:398, s:{tier:'M', standby:true}},
 ], edges:[{a:'c',b:'l'},{a:'l',b:'a'},{a:'l',b:'b'},{a:'a',b:'d'},{a:'b',b:'d'}]};
 const TICK = {flows:{'c>l':300,'l>a':150,'l>b':150,'a>d':150,'b>d':150}, util:{l:.05,a:.62,b:.91,d:.4}, down:{}, backlog:0};
 const FEATS = [
@@ -38,7 +38,7 @@ export default {
       <div class="stats"><div v-for="[b, s] in stats" :key="s"><b>{{ b }}</b><span>{{ s }}</span></div></div>
     </div>
     <div class="shot" aria-hidden="true">
-      <svg viewBox="90 0 520 480"><Diagram :d="DEMO" :tick="TICK" :ports="false"/></svg>
+      <svg viewBox="100 0 500 480"><Diagram :d="DEMO" :tick="TICK" :ports="false"/></svg>
       <div class="chip" style="right:-10px;top:-14px">{{ tr('Đang trả lời', 'Answered') }}<b class="hg">99.8%</b></div>
       <div class="chip" style="left:-14px;bottom:-16px">{{ tr('Sự cố', 'Incident') }}<b class="hp">{{ tr('AZ 1a gián đoạn', 'AZ 1a is down') }}</b></div>
     </div>

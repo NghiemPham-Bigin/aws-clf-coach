@@ -30,7 +30,7 @@ export const PortCard = {
     const outs = computed(() => portsOf(p.t));
     return {outs, NW, NH, name: computed(() => TYPES[p.t].name), hasIn: computed(() => p.t !== 'client')};
   },
-  template: `<svg class="pcard" viewBox="0 0 230 116" role="img" :aria-label="tr('Các cổng của ', 'Ports of ') + name">
+  template: `<svg class="pcard" viewBox="0 0 276 116" role="img" :aria-label="tr('Các cổng của ', 'Ports of ') + name">
     <g transform="translate(40 22)">
       <rect class="pc-body" :width="NW" :height="NH" rx="12"/>
       <g :transform="'translate(30 ' + NH/2 + ')'"><TileG :t="t"/></g>
@@ -135,7 +135,10 @@ export const Diagram = {
       return {n, dn, badge, bar, name: TYPES[n.type].name, sub: sub(n), sel: p.sel && p.sel.node === n.id, can,
         outs: p.ports ? portsOf(n.type).map(q => ({...q, tip: portTip(q), on: lk && lk.id === n.id && lk.p === q.p})) : [], inp: p.ports && n.type !== 'client'};
     }));
-    return {edges, nodes, NW, NH};
+    // ước lượng độ dài chữ; nếu có nguy cơ tràn khối thì ép chữ vừa khoảng trống còn lại
+    const room = NW - 64;
+    const fitAttr = (s, per) => String(s || '').length * per > room ? {textLength: room, lengthAdjust: 'spacingAndGlyphs'} : {};
+    return {edges, nodes, NW, NH, fitAttr};
   },
   template: `<g>
     <g v-for="x in edges" :key="'e'+x.i">
@@ -147,8 +150,9 @@ export const Diagram = {
     <g v-for="x in nodes" :key="x.n.id" :class="['node', {sel: x.sel, down: x.dn, can: x.can, hot: x.bar && x.bar.over, warmn: x.bar && !x.bar.over && !x.bar.off && x.bar.w > .8}]" :data-node="x.n.id" :transform="'translate(' + x.n.x + ' ' + x.n.y + ')'">
       <rect class="body" :width="NW" :height="NH" rx="12"/>
       <g :transform="'translate(30 ' + (x.bar ? NH/2 - 4 : NH/2) + ')'" :opacity="x.dn ? .4 : 1"><TileG :t="x.n.type"/></g>
-      <text x="56" :y="x.bar ? NH/2 - 6 : NH/2 - 2">{{ x.name }}</text>
-      <text class="sub" x="56" :y="x.bar ? NH/2 + 10 : NH/2 + 15">{{ x.sub }}</text>
+      <title>{{ x.name }}{{ x.sub ? ' · ' + x.sub : '' }}</title>
+      <text x="56" :y="x.bar ? NH/2 - 6 : NH/2 - 2" v-bind="fitAttr(x.name, 7.6)">{{ x.name }}</text>
+      <text class="sub" x="56" :y="x.bar ? NH/2 + 10 : NH/2 + 15" v-bind="fitAttr(x.sub, 5.4)">{{ x.sub }}</text>
       <g v-if="x.bar" :class="['lbar', {over: x.bar.over, off: x.bar.off}]">
         <rect class="track" x="12" :y="NH - 15" :width="NW - 24" height="6" rx="3"/>
         <line class="fill" x1="15" :y1="NH - 12" :x2="NW - 15" :y2="NH - 12" pathLength="100" :style="{strokeDashoffset: 100 - 100 * x.bar.w, stroke: x.bar.c, opacity: x.bar.w > .005 ? 1 : 0}"/>
