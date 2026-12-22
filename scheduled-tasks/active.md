@@ -11,3 +11,7 @@ Created from `templates.md` when a course is started. Keep this list in step wit
 | SAP-C02 | not started | – | – |
 | DOP-C02 | not started | – | – |
 | SCS-C03 | not started | – | – |
+| AIF-C01 | not started | – | – |
+| MLA-C01 | not started | – | – |
+| DEA-C01 | not started | – | – |
+| ANS-C01 | not started | – | – |

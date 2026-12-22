@@ -1,0 +1,837 @@
+[
+{
+"day": 1,
+"week": 1,
+"domain": "exam",
+"title": {
+"en": "DEA-C01 exam guide, question style & a data pipeline on AWS end to end",
+"vi": "Đề cương DEA-C01, dạng câu hỏi & một pipeline dữ liệu trên AWS từ đầu đến cuối"
+},
+"lab": {
+"en": "Draw a pipeline from an app database to a dashboard (ingest, store, transform, serve) and name the AWS service for each box",
+"vi": "Vẽ pipeline từ database của ứng dụng đến dashboard (nạp, lưu, biến đổi, phục vụ) và ghi dịch vụ AWS cho từng ô"
+}
+},
+{
+"day": 2,
+"week": 1,
+"domain": "dea-ingest",
+"title": {
+"en": "Batch ingestion: S3 events, AWS Transfer Family, DataSync, Amazon AppFlow, DMS full load, scheduling with EventBridge Scheduler — part 1: concepts & guided lab",
+"vi": "Nạp dữ liệu theo lô: S3 event, AWS Transfer Family, DataSync, Amazon AppFlow, DMS full load, lên lịch bằng EventBridge Scheduler — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Schedule a nightly ingestion: an EventBridge Scheduler rule starts a Lambda that copies new files into a raw S3 prefix by date",
+"vi": "Lên lịch nạp dữ liệu hằng đêm: một rule EventBridge Scheduler gọi Lambda chép file mới vào prefix raw trong S3 theo ngày"
+},
+"topic": "dea-batch",
+"part": 1
+},
+{
+"day": 3,
+"week": 1,
+"domain": "dea-ingest",
+"title": {
+"en": "Batch ingestion: S3 events, AWS Transfer Family, DataSync, Amazon AppFlow, DMS full load, scheduling with EventBridge Scheduler — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Nạp dữ liệu theo lô: S3 event, AWS Transfer Family, DataSync, Amazon AppFlow, DMS full load, lên lịch bằng EventBridge Scheduler — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dea-batch",
+"part": 2
+},
+{
+"day": 4,
+"week": 1,
+"domain": "dea-ingest",
+"title": {
+"en": "Hybrid storage & data transfer: Storage Gateway, DataSync, Snow Family, Transfer Family — part 1: concepts & guided lab",
+"vi": "Lưu trữ hybrid & chuyển dữ liệu: Storage Gateway, DataSync, Snow Family, Transfer Family — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Scenario practice: choose the transfer or hybrid storage service for 8 cases with sizes and deadlines",
+"vi": "Luyện tình huống: chọn dịch vụ chuyển dữ liệu hoặc lưu trữ hybrid cho 8 trường hợp có dung lượng và hạn chót"
+},
+"topic": "data-transfer",
+"part": 1
+},
+{
+"day": 5,
+"week": 1,
+"domain": "dea-ingest",
+"title": {
+"en": "Hybrid storage & data transfer: Storage Gateway, DataSync, Snow Family, Transfer Family — part 2: design scenarios, limits & exam traps",
+"vi": "Lưu trữ hybrid & chuyển dữ liệu: Storage Gateway, DataSync, Snow Family, Transfer Family — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "data-transfer",
+"part": 2
+},
+{
+"day": 6,
+"week": 1,
+"domain": "dea-ingest",
+"title": {
+"en": "Streaming: Kinesis Data Streams vs Data Firehose vs MSK — part 1: concepts & guided lab",
+"vi": "Streaming: Kinesis Data Streams vs Data Firehose vs MSK — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Send test records through Data Firehose into S3 and read the delivered files",
+"vi": "Gửi bản ghi thử qua Data Firehose vào S3 và đọc các file được giao"
+},
+"topic": "streaming",
+"part": 1
+},
+{
+"day": 7,
+"week": 1,
+"domain": "review",
+"title": {
+"en": "Week 1 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 1 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 8,
+"week": 2,
+"domain": "dea-ingest",
+"title": {
+"en": "Streaming: Kinesis Data Streams vs Data Firehose vs MSK — part 2: design scenarios, limits & exam traps",
+"vi": "Streaming: Kinesis Data Streams vs Data Firehose vs MSK — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "streaming",
+"part": 2
+},
+{
+"day": 9,
+"week": 2,
+"domain": "dea-ingest",
+"title": {
+"en": "AWS Glue for ETL: crawlers, Data Catalog, Spark jobs, DynamicFrames, job bookmarks, Glue DataBrew — part 1: concepts & guided lab",
+"vi": "AWS Glue cho ETL: crawler, Data Catalog, Spark job, DynamicFrame, job bookmark, Glue DataBrew — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Crawl a CSV in S3, write a Glue job that turns it into partitioned Parquet with a job bookmark, and query the result with Athena",
+"vi": "Crawl một file CSV trong S3, viết Glue job chuyển nó sang Parquet có phân vùng với job bookmark, rồi truy vấn kết quả bằng Athena"
+},
+"topic": "glue-etl",
+"part": 1
+},
+{
+"day": 10,
+"week": 2,
+"domain": "dea-ingest",
+"title": {
+"en": "AWS Glue for ETL: crawlers, Data Catalog, Spark jobs, DynamicFrames, job bookmarks, Glue DataBrew — part 2: scenarios, troubleshooting & exam traps",
+"vi": "AWS Glue cho ETL: crawler, Data Catalog, Spark job, DynamicFrame, job bookmark, Glue DataBrew — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "glue-etl",
+"part": 2
+},
+{
+"day": 11,
+"week": 2,
+"domain": "dea-ingest",
+"title": {
+"en": "Big data processing: Amazon EMR (on EC2, Serverless, on EKS), Spark basics, choosing EMR, Glue or Lambda — part 1: concepts & guided lab",
+"vi": "Xử lý dữ liệu lớn: Amazon EMR (trên EC2, Serverless, trên EKS), Spark cơ bản, chọn EMR, Glue hay Lambda — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Run one Spark job on EMR Serverless that aggregates a public dataset into S3, check the cost, then delete the application",
+"vi": "⚠ Chạy một Spark job trên EMR Serverless tổng hợp một bộ dữ liệu công khai vào S3, xem chi phí, rồi xoá application"
+},
+"topic": "dea-emr",
+"part": 1
+},
+{
+"day": 12,
+"week": 2,
+"domain": "dea-ingest",
+"title": {
+"en": "Big data processing: Amazon EMR (on EC2, Serverless, on EKS), Spark basics, choosing EMR, Glue or Lambda — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Xử lý dữ liệu lớn: Amazon EMR (trên EC2, Serverless, trên EKS), Spark cơ bản, chọn EMR, Glue hay Lambda — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dea-emr",
+"part": 2
+},
+{
+"day": 13,
+"week": 2,
+"domain": "dea-ingest",
+"title": {
+"en": "Orchestrating data pipelines: Step Functions, Glue workflows, Amazon MWAA (Airflow), EventBridge — part 1: concepts & guided lab",
+"vi": "Điều phối pipeline dữ liệu: Step Functions, Glue workflow, Amazon MWAA (Airflow), EventBridge — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Chain a Glue crawler, a Glue job and an Athena query in a Step Functions state machine with a retry and a failure alert",
+"vi": "Nối Glue crawler, Glue job và một truy vấn Athena trong state machine Step Functions có retry và cảnh báo khi lỗi"
+},
+"topic": "dea-orchestrate",
+"part": 1
+},
+{
+"day": 14,
+"week": 2,
+"domain": "review",
+"title": {
+"en": "Week 2 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 2 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 15,
+"week": 3,
+"domain": "dea-ingest",
+"title": {
+"en": "Orchestrating data pipelines: Step Functions, Glue workflows, Amazon MWAA (Airflow), EventBridge — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Điều phối pipeline dữ liệu: Step Functions, Glue workflow, Amazon MWAA (Airflow), EventBridge — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dea-orchestrate",
+"part": 2
+},
+{
+"day": 16,
+"week": 3,
+"domain": "dea-ingest",
+"title": {
+"en": "Large-scale data migration: DMS with change data capture, Snowball Edge, DataSync, Transfer Family, cutover planning — part 1: concepts & guided lab",
+"vi": "Migration dữ liệu quy mô lớn: DMS với change data capture, Snowball Edge, DataSync, Transfer Family, kế hoạch cutover — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Replicate a small MySQL database to Aurora with DMS full load + CDC, change a row on the source, check it arrives, then delete the replication instance",
+"vi": "⚠ Sao chép một database MySQL nhỏ sang Aurora bằng DMS full load + CDC, sửa một dòng ở nguồn, kiểm tra nó sang tới đích, rồi xoá replication instance"
+},
+"topic": "mig-data",
+"part": 1
+},
+{
+"day": 17,
+"week": 3,
+"domain": "dea-ingest",
+"title": {
+"en": "Large-scale data migration: DMS with change data capture, Snowball Edge, DataSync, Transfer Family, cutover planning — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Migration dữ liệu quy mô lớn: DMS với change data capture, Snowball Edge, DataSync, Transfer Family, kế hoạch cutover — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "mig-data",
+"part": 2
+},
+{
+"day": 18,
+"week": 3,
+"domain": "dea-store",
+"title": {
+"en": "Data lake storage design: S3 layout and partitions, file formats (Parquet, ORC, Avro), Apache Iceberg tables, compaction, lifecycle — part 1: concepts & guided lab",
+"vi": "Thiết kế lưu trữ data lake: bố cục S3 và phân vùng, định dạng file (Parquet, ORC, Avro), bảng Apache Iceberg, gộp file, lifecycle — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create an Iceberg table with Athena, insert and update rows, query an older snapshot with time travel, and add a lifecycle rule for raw data",
+"vi": "Tạo bảng Iceberg bằng Athena, thêm và sửa dòng, truy vấn snapshot cũ bằng time travel, và thêm lifecycle rule cho dữ liệu raw"
+},
+"topic": "dea-lake",
+"part": 1
+},
+{
+"day": 19,
+"week": 3,
+"domain": "dea-store",
+"title": {
+"en": "Data lake storage design: S3 layout and partitions, file formats (Parquet, ORC, Avro), Apache Iceberg tables, compaction, lifecycle — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Thiết kế lưu trữ data lake: bố cục S3 và phân vùng, định dạng file (Parquet, ORC, Avro), bảng Apache Iceberg, gộp file, lifecycle — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dea-lake",
+"part": 2
+},
+{
+"day": 20,
+"week": 3,
+"domain": "dea-store",
+"title": {
+"en": "S3 storage classes, Intelligent-Tiering, lifecycle rules, Storage Lens — part 1: concepts & guided lab",
+"vi": "Các lớp lưu trữ S3, Intelligent-Tiering, lifecycle rule, Storage Lens — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Add lifecycle rules for current and noncurrent versions and open the Storage Lens dashboard",
+"vi": "Thêm lifecycle rule cho version hiện tại và version cũ, mở dashboard Storage Lens"
+},
+"topic": "s3-classes",
+"part": 1
+},
+{
+"day": 21,
+"week": 3,
+"domain": "review",
+"title": {
+"en": "Week 3 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 3 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 22,
+"week": 4,
+"domain": "dea-store",
+"title": {
+"en": "S3 storage classes, Intelligent-Tiering, lifecycle rules, Storage Lens — part 2: design scenarios, limits & exam traps",
+"vi": "Các lớp lưu trữ S3, Intelligent-Tiering, lifecycle rule, Storage Lens — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "s3-classes",
+"part": 2
+},
+{
+"day": 23,
+"week": 4,
+"domain": "dea-store",
+"title": {
+"en": "Amazon Redshift for data engineers: distribution and sort keys, COPY and UNLOAD, Spectrum, Serverless, materialized views, data sharing — part 1: concepts & guided lab",
+"vi": "Amazon Redshift cho kỹ sư dữ liệu: distribution và sort key, COPY và UNLOAD, Spectrum, Serverless, materialized view, data sharing — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Load a table into Redshift Serverless with COPY, choose its sort key, create a materialized view, then delete the workgroup",
+"vi": "⚠ Nạp một bảng vào Redshift Serverless bằng COPY, chọn sort key, tạo materialized view, rồi xoá workgroup"
+},
+"topic": "dea-redshift",
+"part": 1
+},
+{
+"day": 24,
+"week": 4,
+"domain": "dea-store",
+"title": {
+"en": "Amazon Redshift for data engineers: distribution and sort keys, COPY and UNLOAD, Spectrum, Serverless, materialized views, data sharing — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Amazon Redshift cho kỹ sư dữ liệu: distribution và sort key, COPY và UNLOAD, Spectrum, Serverless, materialized view, data sharing — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dea-redshift",
+"part": 2
+},
+{
+"day": 25,
+"week": 4,
+"domain": "dea-store",
+"title": {
+"en": "DynamoDB design: partition keys, GSI/LSI, capacity modes, DAX, Streams, global tables — part 1: concepts & guided lab",
+"vi": "Thiết kế DynamoDB: partition key, GSI/LSI, chế độ capacity, DAX, Streams, global table — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Design a table with a GSI for two access patterns and query both from the CLI",
+"vi": "Thiết kế bảng có GSI cho hai access pattern và truy vấn cả hai từ CLI"
+},
+"topic": "dynamodb",
+"part": 1
+},
+{
+"day": 26,
+"week": 4,
+"domain": "dea-store",
+"title": {
+"en": "DynamoDB design: partition keys, GSI/LSI, capacity modes, DAX, Streams, global tables — part 2: design scenarios, limits & exam traps",
+"vi": "Thiết kế DynamoDB: partition key, GSI/LSI, chế độ capacity, DAX, Streams, global table — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dynamodb",
+"part": 2
+},
+{
+"day": 27,
+"week": 4,
+"domain": "dea-store",
+"title": {
+"en": "Purpose-built databases: Redshift, Neptune, DocumentDB, Keyspaces, Timestream, MemoryDB — part 1: concepts & guided lab",
+"vi": "Database chuyên dụng: Redshift, Neptune, DocumentDB, Keyspaces, Timestream, MemoryDB — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Decision table: the right database for 10 workloads, with one reason each",
+"vi": "Bảng quyết định: database phù hợp cho 10 workload, mỗi cái một lý do"
+},
+"topic": "purpose-db",
+"part": 1
+},
+{
+"day": 28,
+"week": 4,
+"domain": "review",
+"title": {
+"en": "Week 4 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 4 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 29,
+"week": 5,
+"domain": "dea-store",
+"title": {
+"en": "Purpose-built databases: Redshift, Neptune, DocumentDB, Keyspaces, Timestream, MemoryDB — part 2: design scenarios, limits & exam traps",
+"vi": "Database chuyên dụng: Redshift, Neptune, DocumentDB, Keyspaces, Timestream, MemoryDB — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "purpose-db",
+"part": 2
+},
+{
+"day": 30,
+"week": 5,
+"domain": "dea-ops",
+"title": {
+"en": "Analytics architectures: Athena, Glue, Lake Formation, EMR, Redshift Spectrum, QuickSight — part 1: concepts & guided lab",
+"vi": "Kiến trúc analytics: Athena, Glue, Lake Formation, EMR, Redshift Spectrum, QuickSight — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Run a Glue crawler on CSV files in S3 and query the table with Athena",
+"vi": "Chạy Glue crawler trên file CSV trong S3 và truy vấn bảng bằng Athena"
+},
+"topic": "analytics",
+"part": 1
+},
+{
+"day": 31,
+"week": 5,
+"domain": "dea-ops",
+"title": {
+"en": "Analytics architectures: Athena, Glue, Lake Formation, EMR, Redshift Spectrum, QuickSight — part 2: design scenarios, limits & exam traps",
+"vi": "Kiến trúc analytics: Athena, Glue, Lake Formation, EMR, Redshift Spectrum, QuickSight — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "analytics",
+"part": 2
+},
+{
+"day": 32,
+"week": 5,
+"domain": "dea-ops",
+"title": {
+"en": "SQL for data engineers on AWS: Athena CTAS, partition projection and workgroups, Redshift query tuning — part 1: concepts & guided lab",
+"vi": "SQL cho kỹ sư dữ liệu trên AWS: CTAS của Athena, partition projection và workgroup, tối ưu truy vấn Redshift — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Rewrite a slow Athena query with CTAS into partitioned Parquet, compare data scanned before and after, and set a workgroup data limit",
+"vi": "Viết lại một truy vấn Athena chậm bằng CTAS sang Parquet có phân vùng, so lượng dữ liệu quét trước và sau, và đặt giới hạn cho workgroup"
+},
+"topic": "dea-sql",
+"part": 1
+},
+{
+"day": 33,
+"week": 5,
+"domain": "dea-ops",
+"title": {
+"en": "SQL for data engineers on AWS: Athena CTAS, partition projection and workgroups, Redshift query tuning — part 2: scenarios, troubleshooting & exam traps",
+"vi": "SQL cho kỹ sư dữ liệu trên AWS: CTAS của Athena, partition projection và workgroup, tối ưu truy vấn Redshift — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dea-sql",
+"part": 2
+},
+{
+"day": 34,
+"week": 5,
+"domain": "dea-ops",
+"title": {
+"en": "Data quality and operations: Glue Data Quality, monitoring pipelines with CloudWatch, retries and idempotent loads, fixing failed jobs — part 1: concepts & guided lab",
+"vi": "Chất lượng dữ liệu và vận hành: Glue Data Quality, giám sát pipeline bằng CloudWatch, retry và nạp idempotent, xử lý job lỗi — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Add Glue Data Quality rules (completeness, uniqueness) to a job, make one fail with bad data, and alarm on it",
+"vi": "Thêm rule Glue Data Quality (đầy đủ, không trùng) vào một job, cho một rule lỗi bằng dữ liệu xấu, và đặt alarm cho nó"
+},
+"topic": "dea-quality",
+"part": 1
+},
+{
+"day": 35,
+"week": 5,
+"domain": "review",
+"title": {
+"en": "Week 5 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 5 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 36,
+"week": 6,
+"domain": "dea-ops",
+"title": {
+"en": "Data quality and operations: Glue Data Quality, monitoring pipelines with CloudWatch, retries and idempotent loads, fixing failed jobs — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Chất lượng dữ liệu và vận hành: Glue Data Quality, giám sát pipeline bằng CloudWatch, retry và nạp idempotent, xử lý job lỗi — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dea-quality",
+"part": 2
+},
+{
+"day": 37,
+"week": 6,
+"domain": "dea-sec",
+"title": {
+"en": "Data governance: Lake Formation permissions (LF-Tags, row and column filters), Glue Data Catalog, Amazon DataZone, Macie for PII — part 1: concepts & guided lab",
+"vi": "Quản trị dữ liệu: quyền Lake Formation (LF-Tag, lọc theo dòng và cột), Glue Data Catalog, Amazon DataZone, Macie cho dữ liệu cá nhân — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Grant a user one column of a table through an LF-Tag, prove the other columns are hidden in Athena, and run a Macie job on the raw bucket",
+"vi": "Cấp cho một người dùng một cột của bảng qua LF-Tag, chứng minh các cột khác bị ẩn trong Athena, và chạy một job Macie trên bucket raw"
+},
+"topic": "dea-gov",
+"part": 1
+},
+{
+"day": 38,
+"week": 6,
+"domain": "dea-sec",
+"title": {
+"en": "Data governance: Lake Formation permissions (LF-Tags, row and column filters), Glue Data Catalog, Amazon DataZone, Macie for PII — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Quản trị dữ liệu: quyền Lake Formation (LF-Tag, lọc theo dòng và cột), Glue Data Catalog, Amazon DataZone, Macie cho dữ liệu cá nhân — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dea-gov",
+"part": 2
+},
+{
+"day": 39,
+"week": 6,
+"domain": "dea-sec",
+"title": {
+"en": "AWS KMS deep dive: key policies, envelope encryption, multi-Region keys, CloudHSM — part 1: concepts & guided lab",
+"vi": "AWS KMS chuyên sâu: key policy, envelope encryption, multi-Region key, CloudHSM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a customer managed key with a key policy and use it for SSE-KMS on an S3 bucket",
+"vi": "Tạo customer managed key có key policy và dùng nó cho SSE-KMS trên một S3 bucket"
+},
+"topic": "kms",
+"part": 1
+},
+{
+"day": 40,
+"week": 6,
+"domain": "dea-sec",
+"title": {
+"en": "AWS KMS deep dive: key policies, envelope encryption, multi-Region keys, CloudHSM — part 2: design scenarios, limits & exam traps",
+"vi": "AWS KMS chuyên sâu: key policy, envelope encryption, multi-Region key, CloudHSM — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "kms",
+"part": 2
+},
+{
+"day": 41,
+"week": 6,
+"domain": "dea-ingest",
+"title": {
+"en": "Domain practice set: Data Ingestion and Transformation (30 questions)",
+"vi": "Bộ luyện domain: Nạp và biến đổi dữ liệu (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 42,
+"week": 6,
+"domain": "review",
+"title": {
+"en": "Week 6 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 6 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 43,
+"week": 7,
+"domain": "dea-store",
+"title": {
+"en": "Domain practice set: Data Store Management (30 questions)",
+"vi": "Bộ luyện domain: Quản lý kho dữ liệu (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 44,
+"week": 7,
+"domain": "dea-ops",
+"title": {
+"en": "Domain practice set: Data Operations and Support (30 questions)",
+"vi": "Bộ luyện domain: Vận hành và hỗ trợ dữ liệu (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 45,
+"week": 7,
+"domain": "dea-sec",
+"title": {
+"en": "Domain practice set: Data Security and Governance (30 questions)",
+"vi": "Bộ luyện domain: Bảo mật và quản trị dữ liệu (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 46,
+"week": 7,
+"domain": "exam",
+"title": {
+"en": "Mock exam 1 (65 questions, 130 minutes)",
+"vi": "Thi thử 1 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 47,
+"week": 7,
+"domain": "exam",
+"title": {
+"en": "Mock 1 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 1: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 48,
+"week": 7,
+"domain": "exam",
+"title": {
+"en": "Mock exam 2 (65 questions, 130 minutes)",
+"vi": "Thi thử 2 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 49,
+"week": 7,
+"domain": "review",
+"title": {
+"en": "Week 7 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 7 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 50,
+"week": 8,
+"domain": "exam",
+"title": {
+"en": "Mock 2 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 2: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 51,
+"week": 8,
+"domain": "exam",
+"title": {
+"en": "Weak-area review: the services you still mix up",
+"vi": "Ôn phần yếu: các dịch vụ bạn vẫn còn nhầm"
+},
+"lab": {
+"en": "Make flashcards for every pair you confused in the last two mocks",
+"vi": "Làm flashcard cho mọi cặp đã nhầm trong hai đề gần nhất"
+}
+},
+{
+"day": 52,
+"week": 8,
+"domain": "exam",
+"title": {
+"en": "Mock exam 3 (65 questions, 130 minutes)",
+"vi": "Thi thử 3 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 53,
+"week": 8,
+"domain": "exam",
+"title": {
+"en": "Mock 3 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 3: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 54,
+"week": 8,
+"domain": "exam",
+"title": {
+"en": "Mock exam 4 (65 questions, 130 minutes)",
+"vi": "Thi thử 4 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 55,
+"week": 8,
+"domain": "exam",
+"title": {
+"en": "Mock 4 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 4: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 56,
+"week": 8,
+"domain": "review",
+"title": {
+"en": "Week 8 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 8 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 57,
+"week": 9,
+"domain": "exam",
+"title": {
+"en": "Key numbers & limits summary sheet",
+"vi": "Bảng tóm tắt các con số & giới hạn quan trọng"
+},
+"lab": {
+"en": "One page: quotas, timeouts, sizes and retention periods this exam uses",
+"vi": "Một trang: quota, timeout, kích thước và thời gian lưu mà đề hay dùng"
+}
+},
+{
+"day": 58,
+"week": 9,
+"domain": "exam",
+"title": {
+"en": "Exam-day strategy and booking",
+"vi": "Chiến lược ngày thi và đặt lịch"
+},
+"lab": {
+"en": "Book the exam (Pearson VUE), check your ID and plan time: about 120 seconds per question",
+"vi": "Đặt lịch thi (Pearson VUE), kiểm tra giấy tờ và chia thời gian: khoảng 120 giây mỗi câu"
+}
+},
+{
+"day": 59,
+"week": 9,
+"domain": "exam",
+"title": {
+"en": "Exam day: light review & take DEA-C01",
+"vi": "Ngày thi: ôn nhẹ & thi DEA-C01"
+},
+"lab": {
+"en": "Read your summary sheet once, then pass the exam (720/1000)",
+"vi": "Đọc bảng tóm tắt một lần, rồi đi thi và đậu (720/1000)"
+}
+}
+]

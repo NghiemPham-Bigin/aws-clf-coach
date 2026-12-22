@@ -1,0 +1,970 @@
+[
+{
+"day": 1,
+"week": 1,
+"domain": "exam",
+"title": {
+"en": "ANS-C01 exam guide, question style & a refresher on routing, DNS and TCP/IP",
+"vi": "Đề cương ANS-C01, dạng câu hỏi & ôn lại định tuyến, DNS và TCP/IP"
+},
+"lab": {
+"en": "Trace one HTTPS request from a laptop to an app in a private subnet: every DNS lookup, route table, NAT and security check on the way",
+"vi": "Lần theo một request HTTPS từ laptop tới ứng dụng trong subnet private: mọi lần tra DNS, route table, NAT và kiểm tra bảo mật trên đường đi"
+}
+},
+{
+"day": 2,
+"week": 1,
+"domain": "ans-design",
+"title": {
+"en": "VPC design: CIDR planning, 3-tier subnets across AZs, route tables, NAT Gateway per AZ — part 1: concepts & guided lab",
+"vi": "Thiết kế VPC: chia CIDR, subnet 3 tầng qua nhiều AZ, route table, NAT Gateway mỗi AZ — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Build a 3-tier VPC (public, private-app, private-db) in 2 AZs with one NAT Gateway, then delete the NAT Gateway",
+"vi": "⚠ Dựng VPC 3 tầng (public, private-app, private-db) ở 2 AZ với một NAT Gateway, rồi xoá NAT Gateway"
+},
+"topic": "vpc-design",
+"part": 1
+},
+{
+"day": 3,
+"week": 1,
+"domain": "ans-design",
+"title": {
+"en": "VPC design: CIDR planning, 3-tier subnets across AZs, route tables, NAT Gateway per AZ — part 2: design scenarios, limits & exam traps",
+"vi": "Thiết kế VPC: chia CIDR, subnet 3 tầng qua nhiều AZ, route table, NAT Gateway mỗi AZ — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "vpc-design",
+"part": 2
+},
+{
+"day": 4,
+"week": 1,
+"domain": "ans-design",
+"title": {
+"en": "IP address design at scale: CIDR planning, VPC IPAM pools, overlapping CIDRs, private NAT gateway — part 1: concepts & guided lab",
+"vi": "Thiết kế địa chỉ IP quy mô lớn: lập kế hoạch CIDR, pool của VPC IPAM, CIDR trùng nhau, private NAT gateway — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Plan CIDRs for 3 Regions × 4 environments without overlap, create an IPAM pool for one Region, and allocate a VPC from it",
+"vi": "Lập kế hoạch CIDR cho 3 Region × 4 môi trường không trùng nhau, tạo một pool IPAM cho một Region, và cấp một VPC từ pool đó"
+},
+"topic": "ans-ip",
+"part": 1
+},
+{
+"day": 5,
+"week": 1,
+"domain": "ans-design",
+"title": {
+"en": "IP address design at scale: CIDR planning, VPC IPAM pools, overlapping CIDRs, private NAT gateway — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Thiết kế địa chỉ IP quy mô lớn: lập kế hoạch CIDR, pool của VPC IPAM, CIDR trùng nhau, private NAT gateway — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ans-ip",
+"part": 2
+},
+{
+"day": 6,
+"week": 1,
+"domain": "ans-design",
+"title": {
+"en": "IPv6 on AWS: dual-stack VPCs, egress-only internet gateway, IPv6-only subnets, DNS64 and NAT64 — part 1: concepts & guided lab",
+"vi": "IPv6 trên AWS: VPC dual-stack, egress-only internet gateway, subnet chỉ IPv6, DNS64 và NAT64 — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Add IPv6 to a VPC, route a private subnet through an egress-only internet gateway, and reach an IPv4-only site from an IPv6-only subnet with DNS64/NAT64",
+"vi": "Thêm IPv6 cho một VPC, cho subnet private đi ra qua egress-only internet gateway, và truy cập một trang chỉ có IPv4 từ subnet chỉ IPv6 bằng DNS64/NAT64"
+},
+"topic": "ans-ipv6",
+"part": 1
+},
+{
+"day": 7,
+"week": 1,
+"domain": "review",
+"title": {
+"en": "Week 1 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 1 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 8,
+"week": 2,
+"domain": "ans-design",
+"title": {
+"en": "IPv6 on AWS: dual-stack VPCs, egress-only internet gateway, IPv6-only subnets, DNS64 and NAT64 — part 2: scenarios, troubleshooting & exam traps",
+"vi": "IPv6 trên AWS: VPC dual-stack, egress-only internet gateway, subnet chỉ IPv6, DNS64 và NAT64 — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ans-ipv6",
+"part": 2
+},
+{
+"day": 9,
+"week": 2,
+"domain": "ans-design",
+"title": {
+"en": "Multi-account networking: Transit Gateway hub-and-spoke, centralized egress and inspection, shared VPCs with RAM, VPC IPAM — part 1: concepts & guided lab",
+"vi": "Mạng nhiều tài khoản: Transit Gateway hub-and-spoke, egress và kiểm tra tập trung, shared VPC qua RAM, VPC IPAM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Connect two VPCs in two accounts through a Transit Gateway with a shared egress VPC, test the routes, then delete the attachments",
+"vi": "⚠ Nối hai VPC ở hai tài khoản qua Transit Gateway với một VPC egress dùng chung, kiểm tra route, rồi xoá các attachment"
+},
+"topic": "net-scale",
+"part": 1
+},
+{
+"day": 10,
+"week": 2,
+"domain": "ans-design",
+"title": {
+"en": "Multi-account networking: Transit Gateway hub-and-spoke, centralized egress and inspection, shared VPCs with RAM, VPC IPAM — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Mạng nhiều tài khoản: Transit Gateway hub-and-spoke, egress và kiểm tra tập trung, shared VPC qua RAM, VPC IPAM — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "net-scale",
+"part": 2
+},
+{
+"day": 11,
+"week": 2,
+"domain": "ans-design",
+"title": {
+"en": "Service-to-service networking: VPC Lattice, PrivateLink at scale, AWS Cloud WAN — part 1: concepts & guided lab",
+"vi": "Kết nối giữa các service: VPC Lattice, PrivateLink quy mô lớn, AWS Cloud WAN — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Connect two services in different VPCs with a VPC Lattice service network and an auth policy, then compare the design with PrivateLink",
+"vi": "Nối hai service ở hai VPC bằng một service network của VPC Lattice có auth policy, rồi so thiết kế với PrivateLink"
+},
+"topic": "ans-lattice",
+"part": 1
+},
+{
+"day": 12,
+"week": 2,
+"domain": "ans-design",
+"title": {
+"en": "Service-to-service networking: VPC Lattice, PrivateLink at scale, AWS Cloud WAN — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Kết nối giữa các service: VPC Lattice, PrivateLink quy mô lớn, AWS Cloud WAN — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ans-lattice",
+"part": 2
+},
+{
+"day": 13,
+"week": 2,
+"domain": "ans-design",
+"title": {
+"en": "Route 53 deep dive: routing policies, health checks, failover — part 1: concepts & guided lab",
+"vi": "Route 53 chuyên sâu: routing policy, health check, failover — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create failover routing with a health check between two endpoints and watch it switch",
+"vi": "Tạo failover routing có health check giữa hai endpoint và xem nó chuyển hướng"
+},
+"topic": "route53",
+"part": 1
+},
+{
+"day": 14,
+"week": 2,
+"domain": "review",
+"title": {
+"en": "Week 2 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 2 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 15,
+"week": 3,
+"domain": "ans-design",
+"title": {
+"en": "Route 53 deep dive: routing policies, health checks, failover — part 2: design scenarios, limits & exam traps",
+"vi": "Route 53 chuyên sâu: routing policy, health check, failover — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "route53",
+"part": 2
+},
+{
+"day": 16,
+"week": 3,
+"domain": "ans-design",
+"title": {
+"en": "CloudFront deep dive (origins, OAC, cache behaviours, edge functions) & Global Accelerator — part 1: concepts & guided lab",
+"vi": "CloudFront chuyên sâu (origin, OAC, cache behaviour, edge function) & Global Accelerator — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Serve a private S3 bucket through CloudFront with Origin Access Control",
+"vi": "Phục vụ một S3 bucket private qua CloudFront với Origin Access Control"
+},
+"topic": "cloudfront",
+"part": 1
+},
+{
+"day": 17,
+"week": 3,
+"domain": "ans-design",
+"title": {
+"en": "CloudFront deep dive (origins, OAC, cache behaviours, edge functions) & Global Accelerator — part 2: design scenarios, limits & exam traps",
+"vi": "CloudFront chuyên sâu (origin, OAC, cache behaviour, edge function) & Global Accelerator — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cloudfront",
+"part": 2
+},
+{
+"day": 18,
+"week": 3,
+"domain": "ans-impl",
+"title": {
+"en": "Hybrid connectivity: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — part 1: concepts & guided lab",
+"vi": "Kết nối hybrid: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Peer two VPCs, add routes both ways and test connectivity between instances",
+"vi": "Peer hai VPC, thêm route hai chiều và kiểm tra kết nối giữa các instance"
+},
+"topic": "hybrid-net",
+"part": 1
+},
+{
+"day": 19,
+"week": 3,
+"domain": "ans-impl",
+"title": {
+"en": "Hybrid connectivity: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — part 2: design scenarios, limits & exam traps",
+"vi": "Kết nối hybrid: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "hybrid-net",
+"part": 2
+},
+{
+"day": 20,
+"week": 3,
+"domain": "ans-impl",
+"title": {
+"en": "BGP for AWS networks: ASNs, route propagation, AS_PATH prepending, local preference, BGP communities with Direct Connect and VPN — part 1: concepts & guided lab",
+"vi": "BGP cho mạng AWS: ASN, lan truyền route, AS_PATH prepending, local preference, BGP community với Direct Connect và VPN — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "On paper, make traffic prefer Direct Connect over VPN in both directions using local preference and AS_PATH prepending, and explain each choice",
+"vi": "Trên giấy, làm cho traffic ưu tiên Direct Connect hơn VPN theo cả hai chiều bằng local preference và AS_PATH prepending, và giải thích từng lựa chọn"
+},
+"topic": "ans-bgp",
+"part": 1
+},
+{
+"day": 21,
+"week": 3,
+"domain": "review",
+"title": {
+"en": "Week 3 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 3 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 22,
+"week": 4,
+"domain": "ans-impl",
+"title": {
+"en": "BGP for AWS networks: ASNs, route propagation, AS_PATH prepending, local preference, BGP communities with Direct Connect and VPN — part 2: scenarios, troubleshooting & exam traps",
+"vi": "BGP cho mạng AWS: ASN, lan truyền route, AS_PATH prepending, local preference, BGP community với Direct Connect và VPN — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ans-bgp",
+"part": 2
+},
+{
+"day": 23,
+"week": 4,
+"domain": "ans-impl",
+"title": {
+"en": "Direct Connect at scale: Direct Connect gateway, LAGs, resiliency models, MACsec, VPN as a backup — part 1: concepts & guided lab",
+"vi": "Direct Connect quy mô lớn: Direct Connect gateway, LAG, các mô hình resiliency, MACsec, VPN làm dự phòng — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Design (no build) the maximum-resiliency Direct Connect setup for two Regions with a VPN backup, and estimate its monthly cost from the pricing page",
+"vi": "Thiết kế (không dựng) mô hình Direct Connect resiliency cao nhất cho hai Region kèm VPN dự phòng, và ước tính chi phí tháng từ trang giá"
+},
+"topic": "dx-adv",
+"part": 1
+},
+{
+"day": 24,
+"week": 4,
+"domain": "ans-impl",
+"title": {
+"en": "Direct Connect at scale: Direct Connect gateway, LAGs, resiliency models, MACsec, VPN as a backup — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Direct Connect quy mô lớn: Direct Connect gateway, LAG, các mô hình resiliency, MACsec, VPN làm dự phòng — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dx-adv",
+"part": 2
+},
+{
+"day": 25,
+"week": 4,
+"domain": "ans-impl",
+"title": {
+"en": "Site-to-Site VPN in depth: tunnels, static vs dynamic routing, accelerated VPN, Transit Gateway ECMP, Client VPN — part 1: concepts & guided lab",
+"vi": "Site-to-Site VPN chuyên sâu: tunnel, định tuyến tĩnh vs động, accelerated VPN, ECMP với Transit Gateway, Client VPN — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Build a Site-to-Site VPN between two VPCs with a software router as the customer gateway, bring up both tunnels with BGP, then delete it",
+"vi": "⚠ Dựng Site-to-Site VPN giữa hai VPC với một router phần mềm làm customer gateway, bật cả hai tunnel bằng BGP, rồi xoá"
+},
+"topic": "ans-vpn",
+"part": 1
+},
+{
+"day": 26,
+"week": 4,
+"domain": "ans-impl",
+"title": {
+"en": "Site-to-Site VPN in depth: tunnels, static vs dynamic routing, accelerated VPN, Transit Gateway ECMP, Client VPN — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Site-to-Site VPN chuyên sâu: tunnel, định tuyến tĩnh vs động, accelerated VPN, ECMP với Transit Gateway, Client VPN — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ans-vpn",
+"part": 2
+},
+{
+"day": 27,
+"week": 4,
+"domain": "ans-impl",
+"title": {
+"en": "Route 53 Resolver: inbound and outbound endpoints, forwarding rules, private hosted zones, DNS Firewall — part 1: concepts & guided lab",
+"vi": "Route 53 Resolver: inbound và outbound endpoint, forwarding rule, private hosted zone, DNS Firewall — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Create a private hosted zone and an outbound Resolver endpoint with a forwarding rule, test name resolution with dig, then delete the endpoint",
+"vi": "⚠ Tạo private hosted zone và một outbound Resolver endpoint có forwarding rule, kiểm tra phân giải tên bằng dig, rồi xoá endpoint"
+},
+"topic": "hybrid-dns",
+"part": 1
+},
+{
+"day": 28,
+"week": 4,
+"domain": "review",
+"title": {
+"en": "Week 4 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 4 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 29,
+"week": 5,
+"domain": "ans-impl",
+"title": {
+"en": "Route 53 Resolver: inbound and outbound endpoints, forwarding rules, private hosted zones, DNS Firewall — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Route 53 Resolver: inbound và outbound endpoint, forwarding rule, private hosted zone, DNS Firewall — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "hybrid-dns",
+"part": 2
+},
+{
+"day": 30,
+"week": 5,
+"domain": "ans-impl",
+"title": {
+"en": "Elastic Load Balancing deep dive: ALB rules, NLB, GWLB, cross-zone, TLS with ACM — part 1: concepts & guided lab",
+"vi": "Elastic Load Balancing chuyên sâu: rule của ALB, NLB, GWLB, cross-zone, TLS với ACM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Build an ALB with path-based routing to two target groups, then delete it",
+"vi": "⚠ Dựng ALB định tuyến theo path tới hai target group, rồi xoá"
+},
+"topic": "elb",
+"part": 1
+},
+{
+"day": 31,
+"week": 5,
+"domain": "ans-impl",
+"title": {
+"en": "Elastic Load Balancing deep dive: ALB rules, NLB, GWLB, cross-zone, TLS with ACM — part 2: design scenarios, limits & exam traps",
+"vi": "Elastic Load Balancing chuyên sâu: rule của ALB, NLB, GWLB, cross-zone, TLS với ACM — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "elb",
+"part": 2
+},
+{
+"day": 32,
+"week": 5,
+"domain": "ans-impl",
+"title": {
+"en": "Load balancing in depth: NLB and ALB internals, preserving the client IP, proxy protocol, Gateway Load Balancer for appliances — part 1: concepts & guided lab",
+"vi": "Cân bằng tải chuyên sâu: bên trong NLB và ALB, giữ IP client, proxy protocol, Gateway Load Balancer cho thiết bị mạng — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Put an NLB with client IP preservation in front of two instances, check the source IP in their logs, then delete the NLB",
+"vi": "⚠ Đặt NLB có giữ IP client trước hai instance, kiểm tra IP nguồn trong log của chúng, rồi xoá NLB"
+},
+"topic": "ans-lb",
+"part": 1
+},
+{
+"day": 33,
+"week": 5,
+"domain": "ans-impl",
+"title": {
+"en": "Load balancing in depth: NLB and ALB internals, preserving the client IP, proxy protocol, Gateway Load Balancer for appliances — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Cân bằng tải chuyên sâu: bên trong NLB và ALB, giữ IP client, proxy protocol, Gateway Load Balancer cho thiết bị mạng — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ans-lb",
+"part": 2
+},
+{
+"day": 34,
+"week": 5,
+"domain": "ans-impl",
+"title": {
+"en": "Automating networks: CloudFormation for network stacks, Transit Gateway route automation, reacting to Network Manager events — part 1: concepts & guided lab",
+"vi": "Tự động hoá mạng: CloudFormation cho stack mạng, tự động hoá route của Transit Gateway, phản ứng với sự kiện của Network Manager — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Write one CloudFormation template for a VPC with subnets in 3 AZs, deploy it twice with parameters, and export its subnet IDs",
+"vi": "Viết một template CloudFormation cho VPC có subnet ở 3 AZ, deploy hai lần với tham số khác nhau, và export ID của các subnet"
+},
+"topic": "ans-automate",
+"part": 1
+},
+{
+"day": 35,
+"week": 5,
+"domain": "review",
+"title": {
+"en": "Week 5 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 5 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 36,
+"week": 6,
+"domain": "ans-impl",
+"title": {
+"en": "Automating networks: CloudFormation for network stacks, Transit Gateway route automation, reacting to Network Manager events — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Tự động hoá mạng: CloudFormation cho stack mạng, tự động hoá route của Transit Gateway, phản ứng với sự kiện của Network Manager — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ans-automate",
+"part": 2
+},
+{
+"day": 37,
+"week": 6,
+"domain": "ans-ops",
+"title": {
+"en": "Network monitoring and operations: Flow Log fields, Traffic Mirroring, Network Access Analyzer, CloudWatch Network Monitor, Network Manager — part 1: concepts & guided lab",
+"vi": "Giám sát và vận hành mạng: các trường Flow Log, Traffic Mirroring, Network Access Analyzer, CloudWatch Network Monitor, Network Manager — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Publish Flow Logs with custom fields, run Network Access Analyzer for paths from the internet to your databases, and read the findings",
+"vi": "Xuất Flow Logs với các trường tuỳ chọn, chạy Network Access Analyzer tìm đường từ internet tới database, và đọc kết quả"
+},
+"topic": "ans-ops",
+"part": 1
+},
+{
+"day": 38,
+"week": 6,
+"domain": "ans-ops",
+"title": {
+"en": "Network monitoring and operations: Flow Log fields, Traffic Mirroring, Network Access Analyzer, CloudWatch Network Monitor, Network Manager — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Giám sát và vận hành mạng: các trường Flow Log, Traffic Mirroring, Network Access Analyzer, CloudWatch Network Monitor, Network Manager — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ans-ops",
+"part": 2
+},
+{
+"day": 39,
+"week": 6,
+"domain": "ans-ops",
+"title": {
+"en": "Network troubleshooting: VPC Reachability Analyzer, Flow Logs queries, NAT and route problems, CloudFront errors — part 1: concepts & guided lab",
+"vi": "Xử lý sự cố mạng: VPC Reachability Analyzer, truy vấn Flow Logs, lỗi NAT và route, lỗi CloudFront — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Break a route on purpose, find the cause with Reachability Analyzer, then query VPC Flow Logs with Logs Insights for rejected traffic",
+"vi": "Cố tình làm hỏng một route, tìm nguyên nhân bằng Reachability Analyzer, rồi truy vấn VPC Flow Logs bằng Logs Insights để tìm traffic bị chặn"
+},
+"topic": "net-trouble",
+"part": 1
+},
+{
+"day": 40,
+"week": 6,
+"domain": "ans-ops",
+"title": {
+"en": "Network troubleshooting: VPC Reachability Analyzer, Flow Logs queries, NAT and route problems, CloudFront errors — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Xử lý sự cố mạng: VPC Reachability Analyzer, truy vấn Flow Logs, lỗi NAT và route, lỗi CloudFront — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "net-trouble",
+"part": 2
+},
+{
+"day": 41,
+"week": 6,
+"domain": "ans-sec",
+"title": {
+"en": "Security groups vs NACLs, VPC Flow Logs, AWS Network Firewall — part 1: concepts & guided lab",
+"vi": "Security group vs NACL, VPC Flow Logs, AWS Network Firewall — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Enable VPC Flow Logs to CloudWatch Logs and find REJECT records with Logs Insights",
+"vi": "Bật VPC Flow Logs vào CloudWatch Logs và tìm bản ghi REJECT bằng Logs Insights"
+},
+"topic": "sg-nacl",
+"part": 1
+},
+{
+"day": 42,
+"week": 6,
+"domain": "review",
+"title": {
+"en": "Week 6 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 6 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 43,
+"week": 7,
+"domain": "ans-sec",
+"title": {
+"en": "Security groups vs NACLs, VPC Flow Logs, AWS Network Firewall — part 2: design scenarios, limits & exam traps",
+"vi": "Security group vs NACL, VPC Flow Logs, AWS Network Firewall — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "sg-nacl",
+"part": 2
+},
+{
+"day": 44,
+"week": 7,
+"domain": "ans-sec",
+"title": {
+"en": "VPC endpoints: gateway vs interface, PrivateLink, endpoint policies — part 1: concepts & guided lab",
+"vi": "VPC endpoint: gateway vs interface, PrivateLink, endpoint policy — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Let a private instance reach S3 through a gateway endpoint restricted by an endpoint policy",
+"vi": "Cho instance trong private subnet truy cập S3 qua gateway endpoint có endpoint policy giới hạn"
+},
+"topic": "vpc-endpoints",
+"part": 1
+},
+{
+"day": 45,
+"week": 7,
+"domain": "ans-sec",
+"title": {
+"en": "VPC endpoints: gateway vs interface, PrivateLink, endpoint policies — part 2: design scenarios, limits & exam traps",
+"vi": "VPC endpoint: gateway vs interface, PrivateLink, endpoint policy — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "vpc-endpoints",
+"part": 2
+},
+{
+"day": 46,
+"week": 7,
+"domain": "ans-sec",
+"title": {
+"en": "Network security deep dive: Network Firewall rules, Route 53 Resolver DNS Firewall, Verified Access, VPC Lattice auth policies — part 1: concepts & guided lab",
+"vi": "Bảo mật mạng chuyên sâu: rule Network Firewall, Route 53 Resolver DNS Firewall, Verified Access, auth policy của VPC Lattice — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Block a test domain with DNS Firewall and an outbound domain with a Network Firewall rule, prove both from an instance, then delete the firewall",
+"vi": "⚠ Chặn một domain thử bằng DNS Firewall và một domain đi ra bằng rule Network Firewall, kiểm chứng từ một instance, rồi xoá firewall"
+},
+"topic": "net-sec",
+"part": 1
+},
+{
+"day": 47,
+"week": 7,
+"domain": "ans-sec",
+"title": {
+"en": "Network security deep dive: Network Firewall rules, Route 53 Resolver DNS Firewall, Verified Access, VPC Lattice auth policies — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Bảo mật mạng chuyên sâu: rule Network Firewall, Route 53 Resolver DNS Firewall, Verified Access, auth policy của VPC Lattice — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "net-sec",
+"part": 2
+},
+{
+"day": 48,
+"week": 7,
+"domain": "ans-sec",
+"title": {
+"en": "Edge and network protection: AWS WAF, Shield Advanced, Firewall Manager — part 1: concepts & guided lab",
+"vi": "Bảo vệ edge và mạng: AWS WAF, Shield Advanced, Firewall Manager — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Attach a WAF web ACL with a rate-based rule to a CloudFront distribution",
+"vi": "Gắn WAF web ACL có rate-based rule vào một CloudFront distribution"
+},
+"topic": "waf-shield",
+"part": 1
+},
+{
+"day": 49,
+"week": 7,
+"domain": "review",
+"title": {
+"en": "Week 7 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 7 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 50,
+"week": 8,
+"domain": "ans-sec",
+"title": {
+"en": "Edge and network protection: AWS WAF, Shield Advanced, Firewall Manager — part 2: design scenarios, limits & exam traps",
+"vi": "Bảo vệ edge và mạng: AWS WAF, Shield Advanced, Firewall Manager — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "waf-shield",
+"part": 2
+},
+{
+"day": 51,
+"week": 8,
+"domain": "ans-design",
+"title": {
+"en": "Domain practice set: Network Design (30 questions)",
+"vi": "Bộ luyện domain: Thiết kế mạng (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 52,
+"week": 8,
+"domain": "ans-impl",
+"title": {
+"en": "Domain practice set: Network Implementation (30 questions)",
+"vi": "Bộ luyện domain: Triển khai mạng (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 53,
+"week": 8,
+"domain": "ans-ops",
+"title": {
+"en": "Domain practice set: Network Management and Operation (30 questions)",
+"vi": "Bộ luyện domain: Quản lý và vận hành mạng (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 54,
+"week": 8,
+"domain": "ans-sec",
+"title": {
+"en": "Domain practice set: Network Security, Compliance and Governance (30 questions)",
+"vi": "Bộ luyện domain: Bảo mật, tuân thủ và quản trị mạng (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 55,
+"week": 8,
+"domain": "exam",
+"title": {
+"en": "Mock exam 1 (65 questions, 170 minutes)",
+"vi": "Thi thử 1 (65 câu, 170 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 56,
+"week": 8,
+"domain": "review",
+"title": {
+"en": "Week 8 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 8 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 57,
+"week": 9,
+"domain": "exam",
+"title": {
+"en": "Mock 1 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 1: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 58,
+"week": 9,
+"domain": "exam",
+"title": {
+"en": "Mock exam 2 (65 questions, 170 minutes)",
+"vi": "Thi thử 2 (65 câu, 170 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 59,
+"week": 9,
+"domain": "exam",
+"title": {
+"en": "Mock 2 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 2: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 60,
+"week": 9,
+"domain": "exam",
+"title": {
+"en": "Weak-area review: the services you still mix up",
+"vi": "Ôn phần yếu: các dịch vụ bạn vẫn còn nhầm"
+},
+"lab": {
+"en": "Make flashcards for every pair you confused in the last two mocks",
+"vi": "Làm flashcard cho mọi cặp đã nhầm trong hai đề gần nhất"
+}
+},
+{
+"day": 61,
+"week": 9,
+"domain": "exam",
+"title": {
+"en": "Mock exam 3 (65 questions, 170 minutes)",
+"vi": "Thi thử 3 (65 câu, 170 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 62,
+"week": 9,
+"domain": "exam",
+"title": {
+"en": "Mock 3 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 3: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 63,
+"week": 9,
+"domain": "review",
+"title": {
+"en": "Week 9 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 9 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 64,
+"week": 10,
+"domain": "exam",
+"title": {
+"en": "Mock exam 4 (65 questions, 170 minutes)",
+"vi": "Thi thử 4 (65 câu, 170 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 65,
+"week": 10,
+"domain": "exam",
+"title": {
+"en": "Mock 4 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 4: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 66,
+"week": 10,
+"domain": "exam",
+"title": {
+"en": "Key numbers & limits summary sheet",
+"vi": "Bảng tóm tắt các con số & giới hạn quan trọng"
+},
+"lab": {
+"en": "One page: quotas, timeouts, sizes and retention periods this exam uses",
+"vi": "Một trang: quota, timeout, kích thước và thời gian lưu mà đề hay dùng"
+}
+},
+{
+"day": 67,
+"week": 10,
+"domain": "exam",
+"title": {
+"en": "Exam-day strategy and booking",
+"vi": "Chiến lược ngày thi và đặt lịch"
+},
+"lab": {
+"en": "Book the exam (Pearson VUE), check your ID and plan time: about 160 seconds per question",
+"vi": "Đặt lịch thi (Pearson VUE), kiểm tra giấy tờ và chia thời gian: khoảng 160 giây mỗi câu"
+}
+},
+{
+"day": 68,
+"week": 10,
+"domain": "exam",
+"title": {
+"en": "Exam day: light review & take ANS-C01",
+"vi": "Ngày thi: ôn nhẹ & thi ANS-C01"
+},
+"lab": {
+"en": "Read your summary sheet once, then pass the exam (750/1000)",
+"vi": "Đọc bảng tóm tắt một lần, rồi đi thi và đậu (750/1000)"
+}
+}
+]

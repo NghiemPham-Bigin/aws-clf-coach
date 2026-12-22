@@ -3,12 +3,12 @@
 A course gets its two scheduled tasks **only when the learner starts it** (see "Start, pause, stop a course"
 in `.claude/skills/aws-clf-coach/SKILL.md`). Each task fires a fresh session, with push notifications.
 
-| Placeholder | CLF-C02 | Every other course `<c>` (saa, dva, soa, sap, dop, scs) |
+| Placeholder | CLF-C02 | Every other course `<c>` (saa, dva, soa, sap, dop, scs, aif, mla, dea, ans) |
 |---|---|---|
 | `{C}` | `clf` | `<c>` |
-| `{CODE}` | `CLF-C02` | SAA-C03, DVA-C02, SOA-C03, SAP-C02, DOP-C02, SCS-C03 |
+| `{CODE}` | `CLF-C02` | SAA-C03, DVA-C02, SOA-C03, SAP-C02, DOP-C02, SCS-C03, AIF-C01, MLA-C01, DEA-C01, ANS-C01 |
 | `{NAME}` | `AWS Certified Cloud Practitioner` | its full name (table in SKILL.md) |
-| `{DAYS}` | `90` | its syllabus length: 180, 87, 90, 86, 106, 79 |
+| `{DAYS}` | `90` | its syllabus length: 180, 87, 90, 86, 106, 79, 47, 57, 59, 68 |
 | `{SYL}` | `coach/syllabus.txt` | `coach/syllabus-<c>.txt` |
 | `{PATH}` | `lessons/dNN` (2 digits) | `lessons/<c>-dNNN` (3 digits) |
 | `{LINK}` | `#day-N` | `#<c>-day-N` |

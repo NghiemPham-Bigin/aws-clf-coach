@@ -38,6 +38,23 @@ const DOM = {
   'scs-iam':{c:'#c2502a',en:'Identity & Access Management',vi:'Danh tính & truy cập',w:20},
   'scs-data':{c:'#7b5ea7',en:'Data Protection',vi:'Bảo vệ dữ liệu',w:18},
   'scs-gov':{c:'#0f8b8d',en:'Security Foundations & Governance',vi:'Nền tảng & quản trị bảo mật',w:14},
+  'aif-fund':{c:'#3d8fc4',en:'Fundamentals of AI & ML',vi:'Nền tảng AI & ML',w:20},
+  'aif-genai':{c:'#7b5ea7',en:'Fundamentals of Generative AI',vi:'Nền tảng Generative AI',w:24},
+  'aif-apps':{c:'#2f8f3a',en:'Applications of Foundation Models',vi:'Ứng dụng foundation model',w:28},
+  'aif-resp':{c:'#c98a00',en:'Responsible AI',vi:'AI có trách nhiệm',w:14},
+  'aif-sec':{c:'#c2502a',en:'Security, Compliance & Governance',vi:'Bảo mật, tuân thủ & quản trị',w:14},
+  'mla-data':{c:'#3d8fc4',en:'Data Preparation for ML',vi:'Chuẩn bị dữ liệu cho ML',w:28},
+  'mla-dev':{c:'#2f8f3a',en:'ML Model Development',vi:'Phát triển mô hình ML',w:26},
+  'mla-deploy':{c:'#7b5ea7',en:'Deployment & Orchestration',vi:'Triển khai & điều phối',w:22},
+  'mla-mon':{c:'#c2502a',en:'Monitoring, Maintenance & Security',vi:'Giám sát, bảo trì & bảo mật',w:24},
+  'dea-ingest':{c:'#2f8f3a',en:'Ingestion & Transformation',vi:'Nạp & biến đổi dữ liệu',w:34},
+  'dea-store':{c:'#3d8fc4',en:'Data Store Management',vi:'Quản lý kho dữ liệu',w:26},
+  'dea-ops':{c:'#c98a00',en:'Data Operations & Support',vi:'Vận hành & hỗ trợ dữ liệu',w:22},
+  'dea-sec':{c:'#c2502a',en:'Data Security & Governance',vi:'Bảo mật & quản trị dữ liệu',w:18},
+  'ans-design':{c:'#3d8fc4',en:'Network Design',vi:'Thiết kế mạng',w:30},
+  'ans-impl':{c:'#2f8f3a',en:'Network Implementation',vi:'Triển khai mạng',w:26},
+  'ans-ops':{c:'#c98a00',en:'Network Management & Operation',vi:'Quản lý & vận hành mạng',w:20},
+  'ans-sec':{c:'#c2502a',en:'Network Security, Compliance & Governance',vi:'Bảo mật, tuân thủ & quản trị mạng',w:24},
   review:{c:'#7a8f84',en:'Review',vi:'Ôn tập'},
   exam:{c:'#1b4332',en:'Exam prep',vi:'Luyện thi'}
 };
@@ -99,7 +116,39 @@ const COURSES = {
       checks:['Nên học sau một chứng chỉ Associate','Lab điều tra và ứng phó sự cố','4 bài thi thử 65 câu']},
      en:{badge:'AWS Certified Security – Specialty · SCS-C03',title:'Secure <em>AWS</em> in depth',
       lead:'{days} days, best taken after an Associate certification. Detection and incident response, network and compute security, advanced IAM, KMS and data protection, and security governance for a whole organization. Topics shared with SAA-C03 or SOA-C03 are learned once. Four 65-question mocks and the SCS-C03 exam (pass 750/1000).',
-      checks:['Best after an Associate certification','Investigation and incident response labs','4 full 65-question mocks']}}}
+      checks:['Best after an Associate certification','Investigation and incident response labs','4 full 65-question mocks']}}},
+  aif:{syl:'syllabus-aif.json', code:'AIF-C01', short:'AIF', level:'found', domains:['aif-fund','aif-genai','aif-apps','aif-resp','aif-sec'], hash:'aif-',
+    name:{en:'AI Practitioner',vi:'AI Practitioner'},
+    txt:{vi:{badge:'AWS Certified AI Practitioner · AIF-C01',title:'Hiểu và dùng <em>AI trên AWS</em>',
+      lead:'{days} ngày, học được ngay từ đầu, không cần biết code. ML cơ bản, các dịch vụ AI dựng sẵn, SageMaker Canvas, Generative AI và Amazon Bedrock, prompt engineering, RAG, agent, AI có trách nhiệm và bảo mật cho AI. Bài trùng với MLA-C01 chỉ học một lần. 4 đề thi thử 65 câu và kỳ thi AIF-C01 (đạt 700/1000).',
+      checks:['Không cần biết code','Lab với Bedrock và dịch vụ AI','4 bài thi thử 65 câu']},
+     en:{badge:'AWS Certified AI Practitioner · AIF-C01',title:'Understand and use <em>AI on AWS</em>',
+      lead:'{days} days, open to beginners, no coding needed. ML basics, ready-made AI services, SageMaker Canvas, generative AI and Amazon Bedrock, prompt engineering, RAG, agents, responsible AI and AI security. Topics shared with MLA-C01 are learned once. Four 65-question mocks and the AIF-C01 exam (pass 700/1000).',
+      checks:['No coding needed','Labs with Bedrock and AI services','4 full 65-question mocks']}}},
+  mla:{syl:'syllabus-mla.json', code:'MLA-C01', short:'MLA', level:'assoc', domains:['mla-data','mla-dev','mla-deploy','mla-mon'], hash:'mla-',
+    name:{en:'Machine Learning Engineer Associate',vi:'Machine Learning Engineer Associate'},
+    txt:{vi:{badge:'AWS Certified Machine Learning Engineer – Associate · MLA-C01',title:'Đưa mô hình <em>ML</em> lên production trên AWS',
+      lead:'{days} ngày, nên học sau AIF-C01 hoặc một khoá Associate. Chuẩn bị dữ liệu với Glue và Data Wrangler, huấn luyện và tinh chỉnh trên SageMaker, triển khai endpoint, MLOps với SageMaker Pipelines, giám sát drift, chi phí và bảo mật. Bài trùng với AIF, DEA hay SAA chỉ học một lần. 4 đề thi thử 65 câu và kỳ thi MLA-C01 (đạt 720/1000).',
+      checks:['Nên học sau AIF-C01','Lab huấn luyện và triển khai thật','4 bài thi thử 65 câu']},
+     en:{badge:'AWS Certified Machine Learning Engineer – Associate · MLA-C01',title:'Take <em>ML</em> models to production on AWS',
+      lead:'{days} days, best after AIF-C01 or an Associate course. Data preparation with Glue and Data Wrangler, training and tuning on SageMaker, deploying endpoints, MLOps with SageMaker Pipelines, drift monitoring, cost and security. Topics shared with AIF, DEA or SAA are learned once. Four 65-question mocks and the MLA-C01 exam (pass 720/1000).',
+      checks:['Best after AIF-C01','Real training and deployment labs','4 full 65-question mocks']}}},
+  dea:{syl:'syllabus-dea.json', code:'DEA-C01', short:'DEA', level:'assoc', domains:['dea-ingest','dea-store','dea-ops','dea-sec'], hash:'dea-',
+    name:{en:'Data Engineer Associate',vi:'Data Engineer Associate'},
+    txt:{vi:{badge:'AWS Certified Data Engineer – Associate · DEA-C01',title:'Xây pipeline <em>dữ liệu</em> trên AWS',
+      lead:'{days} ngày, nên học sau CLF-C02. Nạp dữ liệu theo lô và streaming, ETL với Glue và EMR, điều phối bằng Step Functions và MWAA, data lake với Iceberg, Redshift, Athena, chất lượng dữ liệu và quản trị với Lake Formation. Bài trùng với SAA, SAP hay MLA chỉ học một lần. 4 đề thi thử 65 câu và kỳ thi DEA-C01 (đạt 720/1000).',
+      checks:['Nên học sau CLF-C02','Lab dựng pipeline dữ liệu','4 bài thi thử 65 câu']},
+     en:{badge:'AWS Certified Data Engineer – Associate · DEA-C01',title:'Build <em>data</em> pipelines on AWS',
+      lead:'{days} days, best after CLF-C02. Batch and streaming ingestion, ETL with Glue and EMR, orchestration with Step Functions and MWAA, data lakes with Iceberg, Redshift, Athena, data quality and governance with Lake Formation. Topics shared with SAA, SAP or MLA are learned once. Four 65-question mocks and the DEA-C01 exam (pass 720/1000).',
+      checks:['Best after CLF-C02','Labs that build data pipelines','4 full 65-question mocks']}}},
+  ans:{syl:'syllabus-ans.json', code:'ANS-C01', short:'ANS', level:'spec', domains:['ans-design','ans-impl','ans-ops','ans-sec'], hash:'ans-',
+    name:{en:'Advanced Networking Specialty',vi:'Advanced Networking Specialty'},
+    txt:{vi:{badge:'AWS Certified Advanced Networking – Specialty · ANS-C01',title:'Mạng <em>AWS</em> chuyên sâu',
+      lead:'{days} ngày, nên học sau SAA-C03 hoặc SOA-C03. Thiết kế IP và IPv6, Transit Gateway và Cloud WAN, BGP, Direct Connect và VPN, DNS lai, cân bằng tải chuyên sâu, VPC Lattice, giám sát và bảo mật mạng. Bài trùng với SAA, SOA, SAP hay SCS chỉ học một lần. 4 đề thi thử 65 câu và kỳ thi ANS-C01 (đạt 750/1000).',
+      checks:['Nên học sau SAA-C03 hoặc SOA-C03','Lab mạng lai và định tuyến','4 bài thi thử 65 câu']},
+     en:{badge:'AWS Certified Advanced Networking – Specialty · ANS-C01',title:'<em>AWS</em> networking in depth',
+      lead:'{days} days, best after SAA-C03 or SOA-C03. IP and IPv6 design, Transit Gateway and Cloud WAN, BGP, Direct Connect and VPN, hybrid DNS, load balancing in depth, VPC Lattice, network monitoring and security. Topics shared with SAA, SOA, SAP or SCS are learned once. Four 65-question mocks and the ANS-C01 exam (pass 750/1000).',
+      checks:['Best after SAA-C03 or SOA-C03','Hybrid networking and routing labs','4 full 65-question mocks']}}}
 };
 const ORDER = Object.keys(COURSES);
 const COURSE_RE = new RegExp('^(' + ORDER.filter(c => c !== 'clf').join('|') + ')');
@@ -733,7 +782,7 @@ const App = {
   template:`<AppHeader/>
     <DashboardPage v-if="store.page==='dashboard'"/>
     <StudyPage v-else/>
-    <footer><div class="wrap"><span>AWS Coach · CLF → SAA · DVA · SOA → SAP · DOP · SCS</span><span>{{ t().foot }} <a href="https://www.youtube.com/watch?v=NhDYbskXRgc" target="_blank" rel="noopener">freeCodeCamp CLF-C02</a></span></div></footer>
+    <footer><div class="wrap"><span>AWS Coach · 11 AWS certifications</span><span>{{ t().foot }} <a href="https://www.youtube.com/watch?v=NhDYbskXRgc" target="_blank" rel="noopener">freeCodeCamp CLF-C02</a></span></div></footer>
     <CoachPanel/>`
 };
 

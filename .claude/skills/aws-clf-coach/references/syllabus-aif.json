@@ -1,0 +1,659 @@
+[
+{
+"day": 1,
+"week": 1,
+"domain": "exam",
+"title": {
+"en": "AIF-C01 exam guide, question style & how AI fits into AWS",
+"vi": "Đề cương AIF-C01, dạng câu hỏi & AI nằm ở đâu trong AWS"
+},
+"lab": {
+"en": "Read the exam guide, then sort 15 AWS AI services into three layers: ready-made AI services, Bedrock, and SageMaker",
+"vi": "Đọc exam guide, rồi xếp 15 dịch vụ AI của AWS vào ba tầng: dịch vụ AI dựng sẵn, Bedrock và SageMaker"
+}
+},
+{
+"day": 2,
+"week": 1,
+"domain": "aif-fund",
+"title": {
+"en": "AI, ML and deep learning: what they are; supervised, unsupervised and reinforcement learning",
+"vi": "AI, ML và deep learning là gì; học có giám sát, không giám sát và tăng cường"
+},
+"lab": {
+"en": "Sort 10 business problems into classification, regression, clustering or generation, and name an AWS service that could solve each",
+"vi": "Xếp 10 bài toán kinh doanh vào phân loại, hồi quy, phân cụm hoặc sinh nội dung, và ghi một dịch vụ AWS giải được từng bài"
+},
+"topic": "aif-ml-basics",
+"part": 1
+},
+{
+"day": 3,
+"week": 1,
+"domain": "aif-fund",
+"title": {
+"en": "The ML lifecycle: data, training, evaluation, deployment, monitoring; overfitting and underfitting",
+"vi": "Vòng đời ML: dữ liệu, huấn luyện, đánh giá, triển khai, giám sát; overfitting và underfitting"
+},
+"lab": {
+"en": "Draw the ML lifecycle for a spam filter and write the AWS service used at each step",
+"vi": "Vẽ vòng đời ML cho bộ lọc thư rác và ghi dịch vụ AWS dùng ở từng bước"
+},
+"topic": "aif-lifecycle",
+"part": 1
+},
+{
+"day": 4,
+"week": 1,
+"domain": "aif-fund",
+"title": {
+"en": "Model metrics in plain words: accuracy, precision, recall, F1, AUC, RMSE, and business metrics",
+"vi": "Các chỉ số của mô hình bằng lời dễ hiểu: accuracy, precision, recall, F1, AUC, RMSE, và chỉ số kinh doanh"
+},
+"lab": {
+"en": "Compute accuracy, precision and recall by hand from a small confusion matrix, then decide which matters most for fraud detection",
+"vi": "Tự tính accuracy, precision và recall từ một confusion matrix nhỏ, rồi quyết định chỉ số nào quan trọng nhất cho phát hiện gian lận"
+},
+"topic": "aif-metrics",
+"part": 1
+},
+{
+"day": 5,
+"week": 1,
+"domain": "aif-fund",
+"title": {
+"en": "Ready-made AI services: Rekognition, Textract, Comprehend, Translate, Transcribe, Polly, Lex, Personalize, Kendra",
+"vi": "Dịch vụ AI dựng sẵn: Rekognition, Textract, Comprehend, Translate, Transcribe, Polly, Lex, Personalize, Kendra"
+},
+"lab": {
+"en": "Try three services in the console: detect labels in a photo with Rekognition, extract a form with Textract, and find the sentiment of a review with Comprehend",
+"vi": "Thử ba dịch vụ trong console: nhận diện nhãn trong ảnh bằng Rekognition, trích một biểu mẫu bằng Textract, và tìm cảm xúc của một bình luận bằng Comprehend"
+},
+"topic": "aif-services",
+"part": 1
+},
+{
+"day": 6,
+"week": 1,
+"domain": "aif-fund",
+"title": {
+"en": "AI/ML services for architects: SageMaker, Bedrock, Rekognition, Textract, Comprehend, Transcribe — part 1: concepts & guided lab",
+"vi": "Dịch vụ AI/ML cho kiến trúc sư: SageMaker, Bedrock, Rekognition, Textract, Comprehend, Transcribe — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Extract text from a sample invoice with Textract from the CLI",
+"vi": "Trích văn bản từ một hoá đơn mẫu bằng Textract qua CLI"
+},
+"topic": "ai-ml",
+"part": 1
+},
+{
+"day": 7,
+"week": 1,
+"domain": "review",
+"title": {
+"en": "Week 1 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 1 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 8,
+"week": 2,
+"domain": "aif-fund",
+"title": {
+"en": "AI/ML services for architects: SageMaker, Bedrock, Rekognition, Textract, Comprehend, Transcribe — part 2: design scenarios, limits & exam traps",
+"vi": "Dịch vụ AI/ML cho kiến trúc sư: SageMaker, Bedrock, Rekognition, Textract, Comprehend, Transcribe — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ai-ml",
+"part": 2
+},
+{
+"day": 9,
+"week": 2,
+"domain": "aif-fund",
+"title": {
+"en": "Amazon SageMaker for beginners: Studio, Canvas (no code), JumpStart, built-in algorithms",
+"vi": "Amazon SageMaker cho người mới: Studio, Canvas (không cần code), JumpStart, thuật toán dựng sẵn"
+},
+"lab": {
+"en": "Build a no-code prediction model in SageMaker Canvas from a sample dataset, read its accuracy, then delete the Canvas app so it stops billing",
+"vi": "Dựng mô hình dự đoán không cần code trong SageMaker Canvas từ bộ dữ liệu mẫu, đọc độ chính xác, rồi xoá app Canvas để ngừng tính tiền"
+},
+"topic": "aif-sagemaker",
+"part": 1
+},
+{
+"day": 10,
+"week": 2,
+"domain": "aif-fund",
+"title": {
+"en": "Choosing AI for a business problem: when not to use ML, return on investment, picking a service by use case",
+"vi": "Chọn AI cho bài toán kinh doanh: khi nào không nên dùng ML, lợi tức đầu tư, chọn dịch vụ theo tình huống"
+},
+"lab": {
+"en": "For five use cases, choose: rules, a ready-made AI service, SageMaker or Bedrock, and write one sentence why",
+"vi": "Với năm tình huống, chọn: viết luật, dịch vụ AI dựng sẵn, SageMaker hay Bedrock, và viết một câu lý do"
+},
+"topic": "aif-usecases",
+"part": 1
+},
+{
+"day": 11,
+"week": 2,
+"domain": "aif-genai",
+"title": {
+"en": "Generative AI basics: tokens, embeddings, transformers, foundation models, LLMs, diffusion models",
+"vi": "Generative AI cơ bản: token, embedding, transformer, foundation model, LLM, diffusion model"
+},
+"lab": {
+"en": "Count the tokens of one Vietnamese and one English sentence with a tokenizer tool, and explain why the counts differ",
+"vi": "Đếm token của một câu tiếng Việt và một câu tiếng Anh bằng công cụ tokenizer, và giải thích vì sao số token khác nhau"
+},
+"topic": "aif-genai-basics",
+"part": 1
+},
+{
+"day": 12,
+"week": 2,
+"domain": "aif-genai",
+"title": {
+"en": "Amazon Bedrock: foundation models, inference parameters, playgrounds, model access, on-demand vs provisioned throughput — part 1: concepts & guided lab",
+"vi": "Amazon Bedrock: foundation model, tham số suy luận, playground, quyền dùng mô hình, on-demand vs provisioned throughput — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Enable model access in Bedrock, compare two models on the same prompt in the playground, then change temperature and max tokens and note the difference",
+"vi": "Bật quyền dùng mô hình trong Bedrock, so sánh hai mô hình trên cùng một prompt trong playground, rồi đổi temperature và max tokens và ghi lại khác biệt"
+},
+"topic": "genai-bedrock",
+"part": 1
+},
+{
+"day": 13,
+"week": 2,
+"domain": "aif-genai",
+"title": {
+"en": "Amazon Bedrock: foundation models, inference parameters, playgrounds, model access, on-demand vs provisioned throughput — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Amazon Bedrock: foundation model, tham số suy luận, playground, quyền dùng mô hình, on-demand vs provisioned throughput — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "genai-bedrock",
+"part": 2
+},
+{
+"day": 14,
+"week": 2,
+"domain": "review",
+"title": {
+"en": "Week 2 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 2 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 15,
+"week": 3,
+"domain": "aif-genai",
+"title": {
+"en": "Generative AI risks and limits: hallucination, toxicity, intellectual property, data privacy, nondeterminism",
+"vi": "Rủi ro và giới hạn của Generative AI: hallucination, nội dung độc hại, sở hữu trí tuệ, quyền riêng tư dữ liệu, kết quả không cố định"
+},
+"lab": {
+"en": "Make a model hallucinate with a question about a made-up product, then fix the answer by giving it a source document in the prompt",
+"vi": "Làm một mô hình bịa ra câu trả lời về một sản phẩm không có thật, rồi sửa bằng cách đưa tài liệu nguồn vào prompt"
+},
+"topic": "aif-genai-risks",
+"part": 1
+},
+{
+"day": 16,
+"week": 3,
+"domain": "aif-genai",
+"title": {
+"en": "Cost of AI solutions: token pricing, on-demand vs provisioned throughput, batch inference, choosing a smaller model",
+"vi": "Chi phí giải pháp AI: giá theo token, on-demand vs provisioned throughput, batch inference, chọn mô hình nhỏ hơn"
+},
+"lab": {
+"en": "Estimate the monthly cost of a support chatbot (requests per day × tokens per request) for two Bedrock models from the pricing page",
+"vi": "Ước tính chi phí tháng của một chatbot hỗ trợ (số request mỗi ngày × số token mỗi request) cho hai mô hình Bedrock theo trang giá"
+},
+"topic": "aif-cost",
+"part": 1
+},
+{
+"day": 17,
+"week": 3,
+"domain": "aif-apps",
+"title": {
+"en": "Prompt engineering: zero-shot, few-shot, chain-of-thought, prompt templates, prompt injection",
+"vi": "Prompt engineering: zero-shot, few-shot, chain-of-thought, prompt template, prompt injection"
+},
+"lab": {
+"en": "Improve one prompt three times (role, examples, output format) in the Bedrock playground, and test it against a prompt-injection attempt",
+"vi": "Cải thiện một prompt ba lần (vai trò, ví dụ, định dạng đầu ra) trong Bedrock playground, và thử nó với một câu prompt injection"
+},
+"topic": "aif-prompt",
+"part": 1
+},
+{
+"day": 18,
+"week": 3,
+"domain": "aif-apps",
+"title": {
+"en": "Retrieval Augmented Generation: embeddings, vector stores (OpenSearch Serverless, Aurora pgvector), Bedrock Knowledge Bases",
+"vi": "Retrieval Augmented Generation: embedding, vector store (OpenSearch Serverless, Aurora pgvector), Bedrock Knowledge Bases"
+},
+"lab": {
+"en": "⚠ Create a Bedrock knowledge base from three PDFs in S3, ask it questions with sources, then delete the knowledge base and its vector store",
+"vi": "⚠ Tạo Bedrock knowledge base từ ba file PDF trong S3, hỏi và xem nguồn trích dẫn, rồi xoá knowledge base và vector store của nó"
+},
+"topic": "aif-rag",
+"part": 1
+},
+{
+"day": 19,
+"week": 3,
+"domain": "aif-apps",
+"title": {
+"en": "Agents and assistants: Bedrock Agents, Amazon Q Business, Amazon Q Developer, and when an agent beats a prompt",
+"vi": "Agent và trợ lý: Bedrock Agents, Amazon Q Business, Amazon Q Developer, và khi nào agent tốt hơn một prompt"
+},
+"lab": {
+"en": "Ask Amazon Q Developer in the console to explain one of your resources, then list two tasks where an agent with tools would help your team",
+"vi": "Hỏi Amazon Q Developer trong console để giải thích một tài nguyên của bạn, rồi liệt kê hai việc mà agent có công cụ giúp được nhóm bạn"
+},
+"topic": "aif-agents",
+"part": 1
+},
+{
+"day": 20,
+"week": 3,
+"domain": "aif-apps",
+"title": {
+"en": "Customizing models: prompt engineering vs RAG vs fine-tuning vs continued pre-training, with cost and effort",
+"vi": "Tuỳ chỉnh mô hình: prompt engineering vs RAG vs fine-tuning vs continued pre-training, theo chi phí và công sức"
+},
+"lab": {
+"en": "Fill a table with four customization methods: data needed, cost, time, and one use case each",
+"vi": "Điền bảng bốn cách tuỳ chỉnh: dữ liệu cần có, chi phí, thời gian, và một tình huống dùng cho mỗi cách"
+},
+"topic": "aif-customize",
+"part": 1
+},
+{
+"day": 21,
+"week": 3,
+"domain": "review",
+"title": {
+"en": "Week 3 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 3 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 22,
+"week": 4,
+"domain": "aif-apps",
+"title": {
+"en": "Evaluating foundation models: human vs automatic evaluation, ROUGE, BLEU, BERTScore, Bedrock model evaluation",
+"vi": "Đánh giá foundation model: đánh giá bởi người vs tự động, ROUGE, BLEU, BERTScore, Bedrock model evaluation"
+},
+"lab": {
+"en": "Compare two models on the same 5 prompts with a simple scoring sheet, and read what an automatic Bedrock evaluation job would measure",
+"vi": "So sánh hai mô hình trên cùng 5 prompt bằng một bảng chấm điểm đơn giản, và đọc xem một job đánh giá tự động của Bedrock đo những gì"
+},
+"topic": "aif-eval",
+"part": 1
+},
+{
+"day": 23,
+"week": 4,
+"domain": "aif-resp",
+"title": {
+"en": "Responsible AI: bias, fairness, explainability, transparency; SageMaker Clarify, Bedrock Guardrails, model cards — part 1: concepts & guided lab",
+"vi": "AI có trách nhiệm: thiên lệch, công bằng, khả năng giải thích, minh bạch; SageMaker Clarify, Bedrock Guardrails, model card — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a Bedrock guardrail that blocks one topic and masks phone numbers, and test it in the playground",
+"vi": "Tạo một Bedrock guardrail chặn một chủ đề và che số điện thoại, rồi thử trong playground"
+},
+"topic": "responsible-ai",
+"part": 1
+},
+{
+"day": 24,
+"week": 4,
+"domain": "aif-resp",
+"title": {
+"en": "Responsible AI: bias, fairness, explainability, transparency; SageMaker Clarify, Bedrock Guardrails, model cards — part 2: scenarios, troubleshooting & exam traps",
+"vi": "AI có trách nhiệm: thiên lệch, công bằng, khả năng giải thích, minh bạch; SageMaker Clarify, Bedrock Guardrails, model card — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "responsible-ai",
+"part": 2
+},
+{
+"day": 25,
+"week": 4,
+"domain": "aif-sec",
+"title": {
+"en": "Securing AI workloads: IAM for SageMaker and Bedrock, encryption, VPC endpoints, data residency, logging model invocations — part 1: concepts & guided lab",
+"vi": "Bảo mật workload AI: IAM cho SageMaker và Bedrock, mã hoá, VPC endpoint, nơi lưu dữ liệu, ghi log lời gọi mô hình — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Turn on Bedrock model invocation logging to S3, write a least-privilege policy that allows one model only, and test it",
+"vi": "Bật model invocation logging của Bedrock vào S3, viết policy quyền tối thiểu chỉ cho dùng một mô hình, và kiểm tra nó"
+},
+"topic": "ai-security",
+"part": 1
+},
+{
+"day": 26,
+"week": 4,
+"domain": "aif-sec",
+"title": {
+"en": "Securing AI workloads: IAM for SageMaker and Bedrock, encryption, VPC endpoints, data residency, logging model invocations — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Bảo mật workload AI: IAM cho SageMaker và Bedrock, mã hoá, VPC endpoint, nơi lưu dữ liệu, ghi log lời gọi mô hình — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ai-security",
+"part": 2
+},
+{
+"day": 27,
+"week": 4,
+"domain": "aif-sec",
+"title": {
+"en": "AI governance and compliance: shared responsibility for AI, data lineage, AWS Audit Manager and Artifact, AI regulations in brief",
+"vi": "Quản trị và tuân thủ AI: trách nhiệm chung với AI, dòng dữ liệu, AWS Audit Manager và Artifact, các quy định về AI tóm tắt"
+},
+"lab": {
+"en": "Write a one-page AI usage policy for a small team: allowed data, review steps, logging and who approves a new model",
+"vi": "Viết chính sách sử dụng AI một trang cho một nhóm nhỏ: dữ liệu được dùng, bước kiểm duyệt, ghi log và ai phê duyệt mô hình mới"
+},
+"topic": "aif-governance",
+"part": 1
+},
+{
+"day": 28,
+"week": 4,
+"domain": "review",
+"title": {
+"en": "Week 4 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 4 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 29,
+"week": 5,
+"domain": "aif-fund",
+"title": {
+"en": "Domain practice set: Fundamentals of AI and ML (30 questions)",
+"vi": "Bộ luyện domain: Nền tảng AI và ML (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 30,
+"week": 5,
+"domain": "aif-genai",
+"title": {
+"en": "Domain practice set: Fundamentals of Generative AI (30 questions)",
+"vi": "Bộ luyện domain: Nền tảng Generative AI (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 31,
+"week": 5,
+"domain": "aif-apps",
+"title": {
+"en": "Domain practice set: Applications of Foundation Models (30 questions)",
+"vi": "Bộ luyện domain: Ứng dụng của foundation model (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 32,
+"week": 5,
+"domain": "aif-resp",
+"title": {
+"en": "Domain practice set: Guidelines for Responsible AI (30 questions)",
+"vi": "Bộ luyện domain: Nguyên tắc AI có trách nhiệm (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 33,
+"week": 5,
+"domain": "aif-sec",
+"title": {
+"en": "Domain practice set: Security, Compliance and Governance for AI (30 questions)",
+"vi": "Bộ luyện domain: Bảo mật, tuân thủ và quản trị AI (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 34,
+"week": 5,
+"domain": "exam",
+"title": {
+"en": "Mock exam 1 (65 questions, 90 minutes)",
+"vi": "Thi thử 1 (65 câu, 90 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 35,
+"week": 5,
+"domain": "review",
+"title": {
+"en": "Week 5 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 5 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 36,
+"week": 6,
+"domain": "exam",
+"title": {
+"en": "Mock 1 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 1: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 37,
+"week": 6,
+"domain": "exam",
+"title": {
+"en": "Mock exam 2 (65 questions, 90 minutes)",
+"vi": "Thi thử 2 (65 câu, 90 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 38,
+"week": 6,
+"domain": "exam",
+"title": {
+"en": "Mock 2 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 2: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 39,
+"week": 6,
+"domain": "exam",
+"title": {
+"en": "Weak-area review: the services you still mix up",
+"vi": "Ôn phần yếu: các dịch vụ bạn vẫn còn nhầm"
+},
+"lab": {
+"en": "Make flashcards for every pair you confused in the last two mocks",
+"vi": "Làm flashcard cho mọi cặp đã nhầm trong hai đề gần nhất"
+}
+},
+{
+"day": 40,
+"week": 6,
+"domain": "exam",
+"title": {
+"en": "Mock exam 3 (65 questions, 90 minutes)",
+"vi": "Thi thử 3 (65 câu, 90 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 41,
+"week": 6,
+"domain": "exam",
+"title": {
+"en": "Mock 3 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 3: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 42,
+"week": 6,
+"domain": "review",
+"title": {
+"en": "Week 6 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 6 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 43,
+"week": 7,
+"domain": "exam",
+"title": {
+"en": "Mock exam 4 (65 questions, 90 minutes)",
+"vi": "Thi thử 4 (65 câu, 90 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 44,
+"week": 7,
+"domain": "exam",
+"title": {
+"en": "Mock 4 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 4: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 45,
+"week": 7,
+"domain": "exam",
+"title": {
+"en": "Key numbers & limits summary sheet",
+"vi": "Bảng tóm tắt các con số & giới hạn quan trọng"
+},
+"lab": {
+"en": "One page: quotas, timeouts, sizes and retention periods this exam uses",
+"vi": "Một trang: quota, timeout, kích thước và thời gian lưu mà đề hay dùng"
+}
+},
+{
+"day": 46,
+"week": 7,
+"domain": "exam",
+"title": {
+"en": "Exam-day strategy and booking",
+"vi": "Chiến lược ngày thi và đặt lịch"
+},
+"lab": {
+"en": "Book the exam (Pearson VUE), check your ID and plan time: about 80 seconds per question",
+"vi": "Đặt lịch thi (Pearson VUE), kiểm tra giấy tờ và chia thời gian: khoảng 80 giây mỗi câu"
+}
+},
+{
+"day": 47,
+"week": 7,
+"domain": "exam",
+"title": {
+"en": "Exam day: light review & take AIF-C01",
+"vi": "Ngày thi: ôn nhẹ & thi AIF-C01"
+},
+"lab": {
+"en": "Read your summary sheet once, then pass the exam (700/1000)",
+"vi": "Đọc bảng tóm tắt một lần, rồi đi thi và đậu (700/1000)"
+}
+}
+]

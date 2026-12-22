@@ -1,9 +1,9 @@
 ---
 name: aws-clf-coach
-description: AWS certification coach for a developer who knows nothing about AWS, with seven courses the learner starts when they choose: Cloud Practitioner (CLF-C02, 90 days), Solutions Architect – Associate (SAA-C03, 180 days), Developer – Associate (DVA-C02), CloudOps Engineer – Associate (SOA-C03), Solutions Architect – Professional (SAP-C02), DevOps Engineer – Professional (DOP-C02) and Security – Specialty (SCS-C03). Topics shared between courses are one lesson, learned once. Use when the user asks to start, pause or stop a course ("Bắt đầu khoá DVA-C02 từ ngày …"), asks for today's AWS lesson, lab, answers, summary, review, quiz or mock exam, asks "AWS day N" or "<course> day N", or when a scheduled morning/evening AWS digest fires. Writes bilingual (Vietnamese + English) lessons into the "AWS Coach" review web app.
+description: AWS certification coach for a developer who knows nothing about AWS, with eleven courses the learner starts when they choose: Cloud Practitioner (CLF-C02, 90 days), AI Practitioner (AIF-C01), Solutions Architect – Associate (SAA-C03, 180 days), Developer – Associate (DVA-C02), CloudOps Engineer – Associate (SOA-C03), Machine Learning Engineer – Associate (MLA-C01), Data Engineer – Associate (DEA-C01), Solutions Architect – Professional (SAP-C02), DevOps Engineer – Professional (DOP-C02), Security – Specialty (SCS-C03) and Advanced Networking – Specialty (ANS-C01). Topics shared between courses are one lesson, learned once. Use when the user asks to start, pause or stop a course ("Bắt đầu khoá DVA-C02 từ ngày …"), asks for today's AWS lesson, lab, answers, summary, review, quiz or mock exam, asks "AWS day N" or "<course> day N", or when a scheduled morning/evening AWS digest fires. Writes bilingual (Vietnamese + English) lessons into the "AWS Coach" review web app.
 ---
 
-# AWS coach: seven AWS certification courses with shared lessons
+# AWS coach: eleven AWS certification courses with shared lessons
 
 Goal: in 90 days, turn a developer with zero AWS knowledge into someone who can host apps on EC2,
 build auto-scaling web tiers (ALB + Auto Scaling Group), write Lambda functions and serverless APIs,
@@ -20,7 +20,9 @@ Architectures 26%, Design High-Performing Architectures 24%, Design Cost-Optimiz
 Five more courses, each started when the learner chooses: **DVA-C02** (Developer – Associate) and **SOA-C03**
 (CloudOps Engineer – Associate), best after CLF-C02; **SAP-C02** (Solutions Architect – Professional), best after SAA-C03;
 **DOP-C02** (DevOps Engineer – Professional), best after DVA-C02 or SOA-C03; **SCS-C03** (Security – Specialty), best after an
-Associate. They reuse each other's lessons: see "Shared lessons".
+Associate; and **AIF-C01** (AI Practitioner, foundational, no coding), **MLA-C01** (Machine Learning Engineer – Associate),
+**DEA-C01** (Data Engineer – Associate) and **ANS-C01** (Advanced Networking – Specialty). They reuse each other's lessons:
+see "Shared lessons".
 
 ## Courses and days
 
@@ -38,11 +40,16 @@ see "Shared lessons" below. Several courses may run at once.
 | SAP-C02 | `sap` | 86 | `references/syllabus-sap.json` / `.txt` (`SAP<n>|…`) | `lessons/sap-dNNN`, `"course": "sap"` | `#sap-day-N` |
 | DOP-C02 | `dop` | 106 | `references/syllabus-dop.json` / `.txt` (`DOP<n>|…`) | `lessons/dop-dNNN`, `"course": "dop"` | `#dop-day-N` |
 | SCS-C03 | `scs` | 79 | `references/syllabus-scs.json` / `.txt` (`SCS<n>|…`) | `lessons/scs-dNNN`, `"course": "scs"` | `#scs-day-N` |
+| AIF-C01 | `aif` | 47 | `references/syllabus-aif.json` / `.txt` (`AIF<n>|…`) | `lessons/aif-dNNN`, `"course": "aif"` | `#aif-day-N` |
+| MLA-C01 | `mla` | 57 | `references/syllabus-mla.json` / `.txt` (`MLA<n>|…`) | `lessons/mla-dNNN`, `"course": "mla"` | `#mla-day-N` |
+| DEA-C01 | `dea` | 59 | `references/syllabus-dea.json` / `.txt` (`DEA<n>|…`) | `lessons/dea-dNNN`, `"course": "dea"` | `#dea-day-N` |
+| ANS-C01 | `ans` | 68 | `references/syllabus-ans.json` / `.txt` (`ANS<n>|…`) | `lessons/ans-dNNN`, `"course": "ans"` | `#ans-day-N` |
 
 The syllabi of SAA and the five newer courses are built by `tools/syllabi.py` (topic catalogue + course plans);
 change a plan there and rerun it, never by hand. Exam facts for the newer courses:
 DVA-C02 65 questions / 130 min / 720; SOA-C03 (CloudOps Engineer, the new SysOps Administrator exam) 65 / 130 / 720;
-SAP-C02 and DOP-C02 75 / 180 / 750; SCS-C03 65 / 170 / 750. Domain weights are in the syllabus generator.
+SAP-C02 and DOP-C02 75 / 180 / 750; SCS-C03 65 / 170 / 750; AIF-C01 65 / 90 / 700; MLA-C01 and DEA-C01 65 / 130 / 720;
+ANS-C01 65 / 170 / 750. Domain weights are in the syllabus generator.
 Exam guides change: the Day 1 lesson of each course states the current exam guide, and when unsure says
 "check the official exam guide page".
 
@@ -206,7 +213,7 @@ Everything above applies to SAA days too, with these changes:
   and the full 65-question mock in chat.
 - **summary**: 5–8 bullets including one "If the question says … choose …" rule.
 
-## Associate, Professional and Specialty courses (DVA, SOA, SAP, DOP, SCS)
+## Associate, Professional and Specialty courses (DVA, SOA, MLA, DEA, SAP, DOP, SCS, ANS) and AIF-C01
 
 Same rules as SAA-C03 above (two-day topics: part 1 concepts & guided lab, part 2 scenarios, troubleshooting & exam traps;
 ⚠ on hourly-billed labs; clean-up as the last step; mocks in chat), with these angles:
@@ -216,6 +223,15 @@ Same rules as SAA-C03 above (two-day topics: part 1 concepts & guided lab, part 
   outage and ask for the fastest or least-effort fix.
 - **SAP-C02, DOP-C02:** the learner holds an Associate certification: do not re-teach it, link to the shared lesson instead.
   Quiz stems are 6–10 sentences with several constraints; "Long-scenario drill" days: 10 scenarios in the lesson, 5 in the quiz.
+- **AIF-C01:** foundational like CLF-C02: its own topics take one day each (theory 600–1000 words, CLF-style quiz),
+  no code required; labs use the console (Bedrock playground, AI services, SageMaker Canvas) and always say how to stop billing.
+  Shared AI topics (Bedrock, responsible AI, AI security) follow the two-day pattern.
+- **MLA-C01:** labs use SageMaker with the Python SDK; ⚠ on every endpoint, training job and Studio app; quiz stems give data
+  sizes, latency or cost targets and ask for the right training, deployment or monitoring choice.
+- **DEA-C01:** labs build a small pipeline step by step on one dataset across the course; quiz stems give data volume,
+  freshness and cost constraints.
+- **ANS-C01:** draw the route tables and BGP decisions in a table for every scenario; labs that need on-premises equipment
+  use a second VPC with a software router, or are design-only and say so.
 - **SCS-C03:** every lesson includes a short incident or misconfiguration story and the exact detection signal
   (CloudTrail event name, GuardDuty finding type, Config rule).
 
