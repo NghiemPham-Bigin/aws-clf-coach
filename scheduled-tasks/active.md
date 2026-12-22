@@ -6,3 +6,8 @@ Created from `templates.md` when a course is started. Keep this list in step wit
 |---|---|---|---|
 | CLF-C02 | 2026-12-22 (active) | `trig_01YYR7rpFRcJwsiUdurjWj6q` | `trig_01CefkDPmaNjKpdHvyRT5Rp9` |
 | SAA-C03 | not started | – | – |
+| DVA-C02 | not started | – | – |
+| SOA-C03 | not started | – | – |
+| SAP-C02 | not started | – | – |
+| DOP-C02 | not started | – | – |
+| SCS-C03 | not started | – | – |

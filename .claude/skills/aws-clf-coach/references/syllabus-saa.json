@@ -23,7 +23,9 @@
 "lab": {
 "en": "Attach a permissions boundary to an IAM user and prove with the policy simulator which actions are denied",
 "vi": "Gắn permissions boundary cho IAM user và chứng minh bằng policy simulator những action nào bị từ chối"
-}
+},
+"topic": "iam-policy",
+"part": 1
 },
 {
 "day": 3,
@@ -36,7 +38,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "iam-policy",
+"part": 2
 },
 {
 "day": 4,
@@ -49,7 +53,9 @@
 "lab": {
 "en": "Create a role with a trust policy and assume it from the CLI with aws sts assume-role",
 "vi": "Tạo role với trust policy và assume nó từ CLI bằng aws sts assume-role"
-}
+},
+"topic": "iam-roles",
+"part": 1
 },
 {
 "day": 5,
@@ -62,7 +68,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "iam-roles",
+"part": 2
 },
 {
 "day": 6,
@@ -75,7 +83,9 @@
 "lab": {
 "en": "Create an organization with one member account and an SCP that denies all Regions except two",
 "vi": "Tạo organization với một tài khoản thành viên và một SCP chặn mọi Region trừ hai Region"
-}
+},
+"topic": "multi-account",
+"part": 1
 },
 {
 "day": 7,
@@ -101,7 +111,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "multi-account",
+"part": 2
 },
 {
 "day": 9,
@@ -114,7 +126,9 @@
 "lab": {
 "en": "Create a user pool and an identity pool that gives signed-in users read access to one S3 prefix",
 "vi": "Tạo user pool và identity pool cho người dùng đã đăng nhập quyền đọc một prefix S3"
-}
+},
+"topic": "cognito",
+"part": 1
 },
 {
 "day": 10,
@@ -127,7 +141,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "cognito",
+"part": 2
 },
 {
 "day": 11,
@@ -140,7 +156,9 @@
 "lab": {
 "en": "Create a customer managed key with a key policy and use it for SSE-KMS on an S3 bucket",
 "vi": "Tạo customer managed key có key policy và dùng nó cho SSE-KMS trên một S3 bucket"
-}
+},
+"topic": "kms",
+"part": 1
 },
 {
 "day": 12,
@@ -153,7 +171,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "kms",
+"part": 2
 },
 {
 "day": 13,
@@ -166,7 +186,9 @@
 "lab": {
 "en": "⚠ Build a 3-tier VPC (public, private-app, private-db) in 2 AZs with one NAT Gateway, then delete the NAT Gateway",
 "vi": "⚠ Dựng VPC 3 tầng (public, private-app, private-db) ở 2 AZ với một NAT Gateway, rồi xoá NAT Gateway"
-}
+},
+"topic": "vpc-design",
+"part": 1
 },
 {
 "day": 14,
@@ -192,7 +214,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "vpc-design",
+"part": 2
 },
 {
 "day": 16,
@@ -205,7 +229,9 @@
 "lab": {
 "en": "Enable VPC Flow Logs to CloudWatch Logs and find REJECT records with Logs Insights",
 "vi": "Bật VPC Flow Logs vào CloudWatch Logs và tìm bản ghi REJECT bằng Logs Insights"
-}
+},
+"topic": "sg-nacl",
+"part": 1
 },
 {
 "day": 17,
@@ -218,7 +244,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "sg-nacl",
+"part": 2
 },
 {
 "day": 18,
@@ -231,7 +259,9 @@
 "lab": {
 "en": "Let a private instance reach S3 through a gateway endpoint restricted by an endpoint policy",
 "vi": "Cho instance trong private subnet truy cập S3 qua gateway endpoint có endpoint policy giới hạn"
-}
+},
+"topic": "vpc-endpoints",
+"part": 1
 },
 {
 "day": 19,
@@ -244,7 +274,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "vpc-endpoints",
+"part": 2
 },
 {
 "day": 20,
@@ -257,7 +289,9 @@
 "lab": {
 "en": "Peer two VPCs, add routes both ways and test connectivity between instances",
 "vi": "Peer hai VPC, thêm route hai chiều và kiểm tra kết nối giữa các instance"
-}
+},
+"topic": "hybrid-net",
+"part": 1
 },
 {
 "day": 21,
@@ -283,7 +317,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "hybrid-net",
+"part": 2
 },
 {
 "day": 23,
@@ -296,7 +332,9 @@
 "lab": {
 "en": "Create failover routing with a health check between two endpoints and watch it switch",
 "vi": "Tạo failover routing có health check giữa hai endpoint và xem nó chuyển hướng"
-}
+},
+"topic": "route53",
+"part": 1
 },
 {
 "day": 24,
@@ -309,7 +347,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "route53",
+"part": 2
 },
 {
 "day": 25,
@@ -322,7 +362,9 @@
 "lab": {
 "en": "Serve a private S3 bucket through CloudFront with Origin Access Control",
 "vi": "Phục vụ một S3 bucket private qua CloudFront với Origin Access Control"
-}
+},
+"topic": "cloudfront",
+"part": 1
 },
 {
 "day": 26,
@@ -335,7 +377,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "cloudfront",
+"part": 2
 },
 {
 "day": 27,
@@ -348,7 +392,9 @@
 "lab": {
 "en": "Compare 4 instance families for one workload and launch two instances in a spread placement group, then stop them",
 "vi": "So sánh 4 họ instance cho một workload và chạy hai instance trong spread placement group, rồi stop"
-}
+},
+"topic": "ec2-arch",
+"part": 1
 },
 {
 "day": 28,
@@ -374,7 +420,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "ec2-arch",
+"part": 2
 },
 {
 "day": 30,
@@ -387,7 +435,9 @@
 "lab": {
 "en": "Read the Savings Plans recommendations and launch one Spot instance with a stop-on-interruption setting",
 "vi": "Xem gợi ý Savings Plans và chạy một Spot instance với cài đặt stop khi bị gián đoạn"
-}
+},
+"topic": "ec2-buy",
+"part": 1
 },
 {
 "day": 31,
@@ -400,7 +450,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "ec2-buy",
+"part": 2
 },
 {
 "day": 32,
@@ -413,7 +465,9 @@
 "lab": {
 "en": "⚠ Build an ALB with path-based routing to two target groups, then delete it",
 "vi": "⚠ Dựng ALB định tuyến theo path tới hai target group, rồi xoá"
-}
+},
+"topic": "elb",
+"part": 1
 },
 {
 "day": 33,
@@ -426,7 +480,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "elb",
+"part": 2
 },
 {
 "day": 34,
@@ -439,7 +495,9 @@
 "lab": {
 "en": "Create an ASG with target tracking plus a scheduled action, and a lifecycle hook on launch",
 "vi": "Tạo ASG có target tracking cộng một scheduled action, và một lifecycle hook khi launch"
-}
+},
+"topic": "asg",
+"part": 1
 },
 {
 "day": 35,
@@ -465,7 +523,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "asg",
+"part": 2
 },
 {
 "day": 37,
@@ -478,7 +538,9 @@
 "lab": {
 "en": "Change a gp2 volume to gp3 without downtime and create a Data Lifecycle Manager snapshot policy",
 "vi": "Đổi volume gp2 sang gp3 không gián đoạn và tạo snapshot policy bằng Data Lifecycle Manager"
-}
+},
+"topic": "ebs",
+"part": 1
 },
 {
 "day": 38,
@@ -491,7 +553,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "ebs",
+"part": 2
 },
 {
 "day": 39,
@@ -504,7 +568,9 @@
 "lab": {
 "en": "Mount one EFS file system on two instances in two AZs and share a file",
 "vi": "Mount một EFS file system trên hai instance ở hai AZ và dùng chung một file"
-}
+},
+"topic": "efs-fsx",
+"part": 1
 },
 {
 "day": 40,
@@ -517,7 +583,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "efs-fsx",
+"part": 2
 },
 {
 "day": 41,
@@ -530,7 +598,9 @@
 "lab": {
 "en": "Upload a large file with multipart from the CLI and run the Transfer Acceleration speed test",
 "vi": "Upload file lớn bằng multipart từ CLI và chạy bài test tốc độ Transfer Acceleration"
-}
+},
+"topic": "s3-perf",
+"part": 1
 },
 {
 "day": 42,
@@ -556,7 +626,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "s3-perf",
+"part": 2
 },
 {
 "day": 44,
@@ -569,7 +641,9 @@
 "lab": {
 "en": "Add lifecycle rules for current and noncurrent versions and open the Storage Lens dashboard",
 "vi": "Thêm lifecycle rule cho version hiện tại và version cũ, mở dashboard Storage Lens"
-}
+},
+"topic": "s3-classes",
+"part": 1
 },
 {
 "day": 45,
@@ -582,7 +656,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "s3-classes",
+"part": 2
 },
 {
 "day": 46,
@@ -595,7 +671,9 @@
 "lab": {
 "en": "Generate a presigned URL and write a bucket policy that denies uploads without encryption over TLS",
 "vi": "Tạo presigned URL và viết bucket policy từ chối upload không mã hoá hoặc không qua TLS"
-}
+},
+"topic": "s3-security",
+"part": 1
 },
 {
 "day": 47,
@@ -608,7 +686,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "s3-security",
+"part": 2
 },
 {
 "day": 48,
@@ -621,7 +701,9 @@
 "lab": {
 "en": "Set up cross-Region replication between two versioned buckets and verify a replicated object",
 "vi": "Cấu hình cross-Region replication giữa hai bucket có versioning và kiểm tra object đã được sao chép"
-}
+},
+"topic": "s3-replication",
+"part": 1
 },
 {
 "day": 49,
@@ -647,7 +729,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "s3-replication",
+"part": 2
 },
 {
 "day": 51,
@@ -660,7 +744,9 @@
 "lab": {
 "en": "Scenario practice: choose the transfer or hybrid storage service for 8 cases with sizes and deadlines",
 "vi": "Luyện tình huống: chọn dịch vụ chuyển dữ liệu hoặc lưu trữ hybrid cho 8 trường hợp có dung lượng và hạn chót"
-}
+},
+"topic": "data-transfer",
+"part": 1
 },
 {
 "day": 52,
@@ -673,7 +759,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "data-transfer",
+"part": 2
 },
 {
 "day": 53,
@@ -686,7 +774,9 @@
 "lab": {
 "en": "Create an AWS Backup plan with a cross-Region copy rule for an EBS volume",
 "vi": "Tạo AWS Backup plan có rule sao chép cross-Region cho một EBS volume"
-}
+},
+"topic": "backup",
+"part": 1
 },
 {
 "day": 54,
@@ -699,7 +789,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "backup",
+"part": 2
 },
 {
 "day": 55,
@@ -712,7 +804,9 @@
 "lab": {
 "en": "⚠ Launch a small RDS MySQL, add a read replica, promote it, then delete both",
 "vi": "⚠ Chạy một RDS MySQL nhỏ, thêm read replica, promote nó, rồi xoá cả hai"
-}
+},
+"topic": "rds",
+"part": 1
 },
 {
 "day": 56,
@@ -738,7 +832,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "rds",
+"part": 2
 },
 {
 "day": 58,
@@ -751,7 +847,9 @@
 "lab": {
 "en": "⚠ Create an Aurora Serverless v2 cluster with min capacity, connect once, then delete it",
 "vi": "⚠ Tạo cluster Aurora Serverless v2 với capacity tối thiểu, kết nối một lần, rồi xoá"
-}
+},
+"topic": "aurora",
+"part": 1
 },
 {
 "day": 59,
@@ -764,7 +862,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "aurora",
+"part": 2
 },
 {
 "day": 60,
@@ -777,7 +877,9 @@
 "lab": {
 "en": "Design a table with a GSI for two access patterns and query both from the CLI",
 "vi": "Thiết kế bảng có GSI cho hai access pattern và truy vấn cả hai từ CLI"
-}
+},
+"topic": "dynamodb",
+"part": 1
 },
 {
 "day": 61,
@@ -790,7 +892,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "dynamodb",
+"part": 2
 },
 {
 "day": 62,
@@ -803,7 +907,9 @@
 "lab": {
 "en": "Scenario practice: pick the cache engine and strategy for 6 workloads",
 "vi": "Luyện tình huống: chọn engine cache và chiến lược cho 6 workload"
-}
+},
+"topic": "elasticache",
+"part": 1
 },
 {
 "day": 63,
@@ -829,7 +935,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "elasticache",
+"part": 2
 },
 {
 "day": 65,
@@ -842,7 +950,9 @@
 "lab": {
 "en": "Decision table: the right database for 10 workloads, with one reason each",
 "vi": "Bảng quyết định: database phù hợp cho 10 workload, mỗi cái một lý do"
-}
+},
+"topic": "purpose-db",
+"part": 1
 },
 {
 "day": 66,
@@ -855,7 +965,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "purpose-db",
+"part": 2
 },
 {
 "day": 67,
@@ -868,7 +980,9 @@
 "lab": {
 "en": "Store database credentials in Secrets Manager with rotation and read them from the CLI",
 "vi": "Lưu thông tin đăng nhập database trong Secrets Manager có rotation và đọc từ CLI"
-}
+},
+"topic": "db-security",
+"part": 1
 },
 {
 "day": 68,
@@ -881,7 +995,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "db-security",
+"part": 2
 },
 {
 "day": 69,
@@ -894,7 +1010,9 @@
 "lab": {
 "en": "Create a queue with a dead-letter queue, make a message fail 3 times and redrive it",
 "vi": "Tạo queue có dead-letter queue, cho một message lỗi 3 lần và redrive nó"
-}
+},
+"topic": "sqs",
+"part": 1
 },
 {
 "day": 70,
@@ -920,7 +1038,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "sqs",
+"part": 2
 },
 {
 "day": 72,
@@ -933,7 +1053,9 @@
 "lab": {
 "en": "Fan out one SNS topic to two SQS queues, then route an EventBridge rule to the topic",
 "vi": "Fan out một SNS topic tới hai SQS queue, rồi định tuyến một EventBridge rule tới topic"
-}
+},
+"topic": "sns-eventbridge",
+"part": 1
 },
 {
 "day": 73,
@@ -946,7 +1068,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "sns-eventbridge",
+"part": 2
 },
 {
 "day": 74,
@@ -959,7 +1083,9 @@
 "lab": {
 "en": "Set reserved concurrency to 1, invoke the function in parallel and observe throttling",
 "vi": "Đặt reserved concurrency = 1, gọi hàm song song và quan sát throttling"
-}
+},
+"topic": "lambda",
+"part": 1
 },
 {
 "day": 75,
@@ -972,7 +1098,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "lambda",
+"part": 2
 },
 {
 "day": 76,
@@ -985,7 +1113,9 @@
 "lab": {
 "en": "Build an HTTP API with a Lambda integration and a Cognito JWT authorizer",
 "vi": "Dựng HTTP API tích hợp Lambda và JWT authorizer của Cognito"
-}
+},
+"topic": "apigw",
+"part": 1
 },
 {
 "day": 77,
@@ -1011,7 +1141,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "apigw",
+"part": 2
 },
 {
 "day": 79,
@@ -1024,7 +1156,9 @@
 "lab": {
 "en": "Build a Step Functions state machine with Retry and Catch around a failing Lambda",
 "vi": "Dựng state machine Step Functions có Retry và Catch quanh một Lambda bị lỗi"
-}
+},
+"topic": "stepfn",
+"part": 1
 },
 {
 "day": 80,
@@ -1037,7 +1171,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "stepfn",
+"part": 2
 },
 {
 "day": 81,
@@ -1050,7 +1186,9 @@
 "lab": {
 "en": "Send test records through Data Firehose into S3 and read the delivered files",
 "vi": "Gửi bản ghi thử qua Data Firehose vào S3 và đọc các file được giao"
-}
+},
+"topic": "streaming",
+"part": 1
 },
 {
 "day": 82,
@@ -1063,7 +1201,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "streaming",
+"part": 2
 },
 {
 "day": 83,
@@ -1076,7 +1216,9 @@
 "lab": {
 "en": "⚠ Push an image to ECR and run it as an ECS Fargate service behind an ALB, then delete it",
 "vi": "⚠ Đẩy image lên ECR và chạy nó thành ECS Fargate service sau ALB, rồi xoá"
-}
+},
+"topic": "containers",
+"part": 1
 },
 {
 "day": 84,
@@ -1102,7 +1244,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "containers",
+"part": 2
 },
 {
 "day": 86,
@@ -1115,7 +1259,9 @@
 "lab": {
 "en": "Shift 10% of traffic to a new Lambda version with a weighted alias, then roll back",
 "vi": "Chuyển 10% lưu lượng sang version Lambda mới bằng alias có trọng số, rồi rollback"
-}
+},
+"topic": "deploy-strategies",
+"part": 1
 },
 {
 "day": 87,
@@ -1128,7 +1274,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "deploy-strategies",
+"part": 2
 },
 {
 "day": 88,
@@ -1141,7 +1289,9 @@
 "lab": {
 "en": "Deploy a VPC + EC2 stack, change a resource by hand, detect drift, then delete the stack",
 "vi": "Triển khai stack VPC + EC2, sửa tay một tài nguyên, phát hiện drift, rồi xoá stack"
-}
+},
+"topic": "iac",
+"part": 1
 },
 {
 "day": 89,
@@ -1154,7 +1304,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "iac",
+"part": 2
 },
 {
 "day": 90,
@@ -1167,7 +1319,9 @@
 "lab": {
 "en": "Run a Glue crawler on CSV files in S3 and query the table with Athena",
 "vi": "Chạy Glue crawler trên file CSV trong S3 và truy vấn bảng bằng Athena"
-}
+},
+"topic": "analytics",
+"part": 1
 },
 {
 "day": 91,
@@ -1193,7 +1347,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "analytics",
+"part": 2
 },
 {
 "day": 93,
@@ -1206,7 +1362,9 @@
 "lab": {
 "en": "Extract text from a sample invoice with Textract from the CLI",
 "vi": "Trích văn bản từ một hoá đơn mẫu bằng Textract qua CLI"
-}
+},
+"topic": "ai-ml",
+"part": 1
 },
 {
 "day": 94,
@@ -1219,7 +1377,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "ai-ml",
+"part": 2
 },
 {
 "day": 95,
@@ -1232,7 +1392,9 @@
 "lab": {
 "en": "Scenario practice: pick the R strategy and the migration service for 8 applications",
 "vi": "Luyện tình huống: chọn chiến lược R và dịch vụ migration cho 8 ứng dụng"
-}
+},
+"topic": "migration",
+"part": 1
 },
 {
 "day": 96,
@@ -1245,7 +1407,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "migration",
+"part": 2
 },
 {
 "day": 97,
@@ -1258,7 +1422,9 @@
 "lab": {
 "en": "Attach a WAF web ACL with a rate-based rule to a CloudFront distribution",
 "vi": "Gắn WAF web ACL có rate-based rule vào một CloudFront distribution"
-}
+},
+"topic": "waf-shield",
+"part": 1
 },
 {
 "day": 98,
@@ -1284,7 +1450,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "waf-shield",
+"part": 2
 },
 {
 "day": 100,
@@ -1297,7 +1465,9 @@
 "lab": {
 "en": "Enable GuardDuty (trial), generate sample findings and send high-severity ones to SNS via EventBridge",
 "vi": "Bật GuardDuty (dùng thử), tạo finding mẫu và gửi finding mức cao tới SNS qua EventBridge"
-}
+},
+"topic": "threat-detect",
+"part": 1
 },
 {
 "day": 101,
@@ -1310,7 +1480,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "threat-detect",
+"part": 2
 },
 {
 "day": 102,
@@ -1323,7 +1495,9 @@
 "lab": {
 "en": "Store one value in Parameter Store and one in Secrets Manager; compare cost, rotation and access",
 "vi": "Lưu một giá trị trong Parameter Store và một trong Secrets Manager; so sánh chi phí, rotation và truy cập"
-}
+},
+"topic": "secrets-certs",
+"part": 1
 },
 {
 "day": 103,
@@ -1336,7 +1510,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "secrets-certs",
+"part": 2
 },
 {
 "day": 104,
@@ -1349,7 +1525,9 @@
 "lab": {
 "en": "Add a Config rule for public S3 buckets with automatic remediation",
 "vi": "Thêm Config rule cho S3 bucket công khai với khắc phục tự động"
-}
+},
+"topic": "cloudtrail-config",
+"part": 1
 },
 {
 "day": 105,
@@ -1375,7 +1553,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "cloudtrail-config",
+"part": 2
 },
 {
 "day": 107,
@@ -1388,7 +1568,9 @@
 "lab": {
 "en": "Create a composite alarm from two alarms and a Logs Insights query for errors",
 "vi": "Tạo composite alarm từ hai alarm và một truy vấn Logs Insights tìm lỗi"
-}
+},
+"topic": "observability",
+"part": 1
 },
 {
 "day": 108,
@@ -1401,7 +1583,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "observability",
+"part": 2
 },
 {
 "day": 109,
@@ -1414,7 +1598,9 @@
 "lab": {
 "en": "Scenario practice: secure a 3-tier app end to end and list every control you used",
 "vi": "Luyện tình huống: bảo mật một app 3 tầng từ đầu đến cuối và liệt kê mọi biện pháp đã dùng"
-}
+},
+"topic": "data-protection",
+"part": 1
 },
 {
 "day": 110,
@@ -1427,7 +1613,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "data-protection",
+"part": 2
 },
 {
 "day": 111,
@@ -1440,7 +1628,9 @@
 "lab": {
 "en": "Move web sessions into DynamoDB so any instance in the ASG can serve any user",
 "vi": "Chuyển session web vào DynamoDB để mọi instance trong ASG phục vụ được mọi người dùng"
-}
+},
+"topic": "ha-design",
+"part": 1
 },
 {
 "day": 112,
@@ -1466,7 +1656,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "ha-design",
+"part": 2
 },
 {
 "day": 114,
@@ -1479,7 +1671,9 @@
 "lab": {
 "en": "Build a pilot-light copy in a second Region and fail over with Route 53",
 "vi": "Dựng bản pilot light ở Region thứ hai và failover bằng Route 53"
-}
+},
+"topic": "dr-depth",
+"part": 1
 },
 {
 "day": 115,
@@ -1492,7 +1686,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "dr-depth",
+"part": 2
 },
 {
 "day": 116,
@@ -1505,7 +1701,9 @@
 "lab": {
 "en": "Scenario practice: redesign 5 tightly coupled systems with queues or events",
 "vi": "Luyện tình huống: thiết kế lại 5 hệ thống gắn chặt bằng queue hoặc event"
-}
+},
+"topic": "loose-coupling",
+"part": 1
 },
 {
 "day": 117,
@@ -1518,7 +1716,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "loose-coupling",
+"part": 2
 },
 {
 "day": 118,
@@ -1531,7 +1731,9 @@
 "lab": {
 "en": "⚠ Build it with CloudFormation, kill one AZ's instances, watch it recover, then delete the stack",
 "vi": "⚠ Dựng bằng CloudFormation, tắt instance ở một AZ, xem hệ thống tự phục hồi, rồi xoá stack"
-}
+},
+"topic": "capstone-3tier",
+"part": 1
 },
 {
 "day": 119,
@@ -1557,7 +1759,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "capstone-3tier",
+"part": 2
 },
 {
 "day": 121,
@@ -1570,7 +1774,9 @@
 "lab": {
 "en": "Scenario practice: place the right cache for 6 latency problems",
 "vi": "Luyện tình huống: đặt cache đúng chỗ cho 6 vấn đề độ trễ"
-}
+},
+"topic": "caching-layers",
+"part": 1
 },
 {
 "day": 122,
@@ -1583,7 +1789,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "caching-layers",
+"part": 2
 },
 {
 "day": 123,
@@ -1596,7 +1804,9 @@
 "lab": {
 "en": "Scenario practice: choose edge or hybrid compute for 6 latency and data-residency cases",
 "vi": "Luyện tình huống: chọn compute edge hoặc hybrid cho 6 trường hợp về độ trễ và lưu trú dữ liệu"
-}
+},
+"topic": "edge-hybrid",
+"part": 1
 },
 {
 "day": 124,
@@ -1609,7 +1819,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "edge-hybrid",
+"part": 2
 },
 {
 "day": 125,
@@ -1622,7 +1834,9 @@
 "lab": {
 "en": "Open Compute Optimizer, read one recommendation and price the change",
 "vi": "Mở Compute Optimizer, đọc một gợi ý và tính giá của thay đổi đó"
-}
+},
+"topic": "cost-compute",
+"part": 1
 },
 {
 "day": 126,
@@ -1648,7 +1862,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "cost-compute",
+"part": 2
 },
 {
 "day": 128,
@@ -1661,7 +1877,9 @@
 "lab": {
 "en": "Price 10 TB for one year in 4 storage options with the Pricing Calculator",
 "vi": "Tính giá 10 TB trong một năm với 4 lựa chọn lưu trữ bằng Pricing Calculator"
-}
+},
+"topic": "cost-storage",
+"part": 1
 },
 {
 "day": 129,
@@ -1674,7 +1892,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "cost-storage",
+"part": 2
 },
 {
 "day": 130,
@@ -1687,7 +1907,9 @@
 "lab": {
 "en": "Estimate the monthly cost of 1 TB S3 traffic through a NAT Gateway vs a gateway endpoint",
 "vi": "Ước tính chi phí hằng tháng của 1 TB lưu lượng S3 qua NAT Gateway so với gateway endpoint"
-}
+},
+"topic": "cost-network",
+"part": 1
 },
 {
 "day": 131,
@@ -1700,7 +1922,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "cost-network",
+"part": 2
 },
 {
 "day": 132,
@@ -1713,7 +1937,9 @@
 "lab": {
 "en": "Compare DynamoDB on-demand and provisioned cost for a steady and a spiky workload",
 "vi": "So sánh chi phí DynamoDB on-demand và provisioned cho workload ổn định và workload tăng đột biến"
-}
+},
+"topic": "cost-db",
+"part": 1
 },
 {
 "day": 133,
@@ -1739,7 +1965,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "cost-db",
+"part": 2
 },
 {
 "day": 135,
@@ -1752,7 +1980,9 @@
 "lab": {
 "en": "Create a budget action that applies a deny policy when a test budget is exceeded",
 "vi": "Tạo budget action áp một deny policy khi budget thử bị vượt"
-}
+},
+"topic": "cost-governance",
+"part": 1
 },
 {
 "day": 136,
@@ -1765,7 +1995,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "cost-governance",
+"part": 2
 },
 {
 "day": 137,
@@ -1778,7 +2010,9 @@
 "lab": {
 "en": "Deploy it with SAM or CloudFormation, write its monthly cost estimate, then delete it",
 "vi": "Triển khai bằng SAM hoặc CloudFormation, viết ước tính chi phí hằng tháng, rồi xoá"
-}
+},
+"topic": "capstone-serverless",
+"part": 1
 },
 {
 "day": 138,
@@ -1791,7 +2025,9 @@
 "lab": {
 "en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
 "vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
-}
+},
+"topic": "capstone-serverless",
+"part": 2
 },
 {
 "day": 139,
@@ -1882,7 +2118,9 @@
 "lab": {
 "en": "Design an OU structure with SCPs and shared VPC subnets for a 3-team company",
 "vi": "Thiết kế cấu trúc OU với SCP và subnet VPC dùng chung cho công ty có 3 nhóm"
-}
+},
+"topic": "governance",
+"part": 1
 },
 {
 "day": 146,

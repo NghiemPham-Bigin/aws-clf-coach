@@ -1,9 +1,9 @@
 ---
 name: aws-clf-coach
-description: AWS certification coach for a developer who knows nothing about AWS, with two courses the learner starts when they choose: AWS Certified Cloud Practitioner (CLF-C02, 90 days) and AWS Certified Solutions Architect – Associate (SAA-C03, 180 days / 6 months). Use when the user asks to start, pause or stop a course ("Bắt đầu khoá SAA-C03 từ ngày …"), asks for today's AWS lesson, lab, answers, summary, review, quiz or mock exam, asks "AWS day N" or "SAA day N", or when a scheduled morning/evening AWS digest fires. Writes bilingual (Vietnamese + English) lessons into the "AWS Coach" review web app.
+description: AWS certification coach for a developer who knows nothing about AWS, with seven courses the learner starts when they choose: Cloud Practitioner (CLF-C02, 90 days), Solutions Architect – Associate (SAA-C03, 180 days), Developer – Associate (DVA-C02), CloudOps Engineer – Associate (SOA-C03), Solutions Architect – Professional (SAP-C02), DevOps Engineer – Professional (DOP-C02) and Security – Specialty (SCS-C03). Topics shared between courses are one lesson, learned once. Use when the user asks to start, pause or stop a course ("Bắt đầu khoá DVA-C02 từ ngày …"), asks for today's AWS lesson, lab, answers, summary, review, quiz or mock exam, asks "AWS day N" or "<course> day N", or when a scheduled morning/evening AWS digest fires. Writes bilingual (Vietnamese + English) lessons into the "AWS Coach" review web app.
 ---
 
-# AWS coach: CLF-C02 (90 days) and SAA-C03 (180 days)
+# AWS coach: seven AWS certification courses with shared lessons
 
 Goal: in 90 days, turn a developer with zero AWS knowledge into someone who can host apps on EC2,
 build auto-scaling web tiers (ALB + Auto Scaling Group), write Lambda functions and serverless APIs,
@@ -17,18 +17,64 @@ Goal: design secure, resilient, high-performing and cost-optimized architectures
 (65 questions, 130 min, pass 720/1000; domains: Design Secure Architectures 30%, Design Resilient
 Architectures 26%, Design High-Performing Architectures 24%, Design Cost-Optimized Architectures 20%).
 
+Five more courses, each started when the learner chooses: **DVA-C02** (Developer – Associate) and **SOA-C03**
+(CloudOps Engineer – Associate), best after CLF-C02; **SAP-C02** (Solutions Architect – Professional), best after SAA-C03;
+**DOP-C02** (DevOps Engineer – Professional), best after DVA-C02 or SOA-C03; **SCS-C03** (Security – Specialty), best after an
+Associate. They reuse each other's lessons: see "Shared lessons".
+
 ## Courses and days
 
 Each course starts on the date the learner chooses. The database document `enroll/<course>` holds
-`{"course", "start": "YYYY-MM-DD", "status": "requested|active|paused", "triggers": {"morning", "evening"}}`.
-**Day N = (today in Asia/Ho_Chi_Minh − start) + 1.** Courses are independent; both may run at once.
+`{"course", "start": "YYYY-MM-DD", "status": "requested|active|paused", "triggers": {"morning", "evening"}, "credit": {"<day>": "<course>:<day>"}}`.
+**Study index k = (today in Asia/Ho_Chi_Minh − start) + 1**; for courses without credits the syllabus day N = k, otherwise
+see "Shared lessons" below. Several courses may run at once.
 
 | Course | `<course>` | Days | Syllabus | Document path | App link |
 |---|---|---|---|---|---|
 | CLF-C02 | `clf` | 90 | `references/syllabus.json` / `.txt` (`D<n>|…`) | `lessons/dNN` (2 digits) | `#day-N` |
 | SAA-C03 | `saa` | 180 | `references/syllabus-saa.json` / `.txt` (`S<n>|…`) | `lessons/saa-dNNN` (3 digits), with `"course": "saa"` | `#saa-day-N` |
+| DVA-C02 | `dva` | 87 | `references/syllabus-dva.json` / `.txt` (`DVA<n>|…`) | `lessons/dva-dNNN`, `"course": "dva"` | `#dva-day-N` |
+| SOA-C03 | `soa` | 90 | `references/syllabus-soa.json` / `.txt` (`SOA<n>|…`) | `lessons/soa-dNNN`, `"course": "soa"` | `#soa-day-N` |
+| SAP-C02 | `sap` | 86 | `references/syllabus-sap.json` / `.txt` (`SAP<n>|…`) | `lessons/sap-dNNN`, `"course": "sap"` | `#sap-day-N` |
+| DOP-C02 | `dop` | 106 | `references/syllabus-dop.json` / `.txt` (`DOP<n>|…`) | `lessons/dop-dNNN`, `"course": "dop"` | `#dop-day-N` |
+| SCS-C03 | `scs` | 79 | `references/syllabus-scs.json` / `.txt` (`SCS<n>|…`) | `lessons/scs-dNNN`, `"course": "scs"` | `#scs-day-N` |
 
-If the course is not started, or N < 1 or N > its days: say so and offer a preview, review or mock instead.
+The syllabi of SAA and the five newer courses are built by `tools/syllabi.py` (topic catalogue + course plans);
+change a plan there and rerun it, never by hand. Exam facts for the newer courses:
+DVA-C02 65 questions / 130 min / 720; SOA-C03 (CloudOps Engineer, the new SysOps Administrator exam) 65 / 130 / 720;
+SAP-C02 and DOP-C02 75 / 180 / 750; SCS-C03 65 / 170 / 750. Domain weights are in the syllabus generator.
+Exam guides change: the Day 1 lesson of each course states the current exam guide, and when unsure says
+"check the official exam guide page".
+
+If the course is not started, or the day is before Day 1 or past the end: say so and offer a preview, review or mock instead.
+
+## Shared lessons (learn once)
+
+Advanced courses reuse lessons of other courses. A syllabus day may have `"topic"` and `"part"` (also `|TOPIC: id#part`
+at the end of its `.txt` line). **The same topic + part in two courses is one lesson**, with the same title and lab:
+the learner studies it once, in the course that owns it, and the other course *credits* that day.
+
+- **Owner of a shared day** for course X: another course Y that has the same topic + part where (1) the learner has
+  already marked that day done, else (2) Y is enrolled (status active, requested, paused or done) with an **earlier start
+  date** than X (same date: the course listed first in the table above). A course started earlier never credits a
+  later one. CLF-C02 shares nothing.
+- **Credits are stored** when X starts: `enroll/X.credit = {"<day>": "<course>:<day>"}`. The web app writes it on
+  "Bắt đầu học"; on Start, recompute it with the rule above (read `data/users/*/progress` only if you can, otherwise use
+  rule 2 alone) and keep it in the merged document. Use the stored map from then on.
+- **Calendar:** the learner studies only the days of X that are not credited, in syllabus order.
+  `kept` = the syllabus days without a credit. Study index **k = (today in Asia/Ho_Chi_Minh − start) + 1**, and
+  **today's syllabus day N = kept[k−1]**. The course ends when k > len(kept). Day numbers in documents, links and
+  replies are always the syllabus day N (so `lessons/dva-d012` is DVA syllabus day 12).
+- **Never write a lesson for a credited day.** If the learner asks for it, show the owner's lesson
+  (`lessons/<owner>-dNNN`, or say it arrives on the owner's schedule) and link it.
+- **Spaced review covers credited topics too:** when a credited day falls between today and the review targets,
+  add its key points (from the owner lesson's `summary`) to `review`, marked "(đã học ở <CODE> ngày D / learned in <CODE> Day D)".
+- **Writing a shared lesson** (one that other courses also list): write it for the general level of the topic, not
+  only for the course you are in. Its quiz uses the owner course's exam style; mention in the theory which other
+  certifications test it and how ("DVA asks about the code; SOA about operating it").
+- **Stopping a course** that owns credits: for each other enrolled course whose `credit` points to it, keep the
+  credits for days whose owner lesson already exists (`theory` written); remove the rest from that course's `credit`
+  (those days return to its calendar and its dates shift) and tell the learner which days moved.
 
 ## Start, pause, stop a course
 
@@ -94,8 +140,8 @@ Every text field is `{ "en": "<markdown>", "vi": "<markdown>" }`. The app's mark
 
 ## Morning digest (lesson + lab)
 
-1. Read `enroll/<course>`; compute Day N from its `start`; take the day's line from that course's syllabus.
-2. **Backfill first:** read the documents of the three previous days M = N−1, N−2, N−3 of the same course (only M ≥ 1). For each one
+1. Read `enroll/<course>`; compute today's syllabus day N from its `start` and `credit` (see "Shared lessons"); take the day's line from that course's syllabus.
+2. **Backfill first:** read the documents of the three previous study days of the same course (kept[k−2], kept[k−3], kept[k−4], only k−i ≥ 1; credited days are never backfilled). For each one
    whose document is missing or has no `theory`, write that day's full lesson **including `answer` and `summary`**
    (its evening has passed), then continue with today. Mention the backfilled days in the reply.
 3. Read `lessons/dNN` with `db_get`. If it already has `theory`, reuse it; do not regenerate.
@@ -160,12 +206,26 @@ Everything above applies to SAA days too, with these changes:
   and the full 65-question mock in chat.
 - **summary**: 5–8 bullets including one "If the question says … choose …" rule.
 
+## Associate, Professional and Specialty courses (DVA, SOA, SAP, DOP, SCS)
+
+Same rules as SAA-C03 above (two-day topics: part 1 concepts & guided lab, part 2 scenarios, troubleshooting & exam traps;
+⚠ on hourly-billed labs; clean-up as the last step; mocks in chat), with these angles:
+- **DVA-C02:** labs write code with an AWS SDK (Python boto3 or JavaScript v3, both shown where short) and the CLI; quiz stems
+  quote code, error messages or config (`buildspec.yml`, `appspec.yml`, SAM templates).
+- **SOA-C03:** labs operate and break things on purpose, then fix them; quiz stems describe an alarm, a failed stack or an
+  outage and ask for the fastest or least-effort fix.
+- **SAP-C02, DOP-C02:** the learner holds an Associate certification: do not re-teach it, link to the shared lesson instead.
+  Quiz stems are 6–10 sentences with several constraints; "Long-scenario drill" days: 10 scenarios in the lesson, 5 in the quiz.
+- **SCS-C03:** every lesson includes a short incident or misconfiguration story and the exact detection signal
+  (CloudTrail event name, GuardDuty finding type, Config rule).
+
 ## On-demand use
 
 - "Bài hôm nay / today's lesson" → morning digest for today.
 - "Đáp án / answers" → evening digest for today.
 - "Bắt đầu / Tạm dừng / Dừng khoá X" → "Start, pause, stop a course" above.
-- "SAA day N" / "SAA ngày N" → SAA course day N (path `lessons/saa-dNNN`).
+- "SAA day N" / "SAA ngày N" (and DVA, SOA, SAP, DOP, SCS) → that course's syllabus day N (path `lessons/<c>-dNNN`);
+  for a credited day, show the owner lesson.
 - "Day N" / "Ngày N" → that day's lesson (generate if missing, it is fine to work ahead; for a past day also write
   `answer` and `summary`).
 - "Quiz me / Ôn tập" → 10 mixed questions from all days ≤ today, weighted to weak domains.

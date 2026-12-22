@@ -1,0 +1,1292 @@
+[
+{
+"day": 1,
+"week": 1,
+"domain": "exam",
+"title": {
+"en": "SOA-C03 (CloudOps Engineer) exam guide, question style & an operator's daily checklist",
+"vi": "Đề cương SOA-C03 (CloudOps Engineer), dạng câu hỏi & checklist hằng ngày của người vận hành"
+},
+"lab": {
+"en": "Write your own one-page operations checklist (alarms, backups, patching, costs) for a two-tier app, then set an AWS Budgets alert",
+"vi": "Tự viết checklist vận hành một trang (alarm, backup, vá lỗi, chi phí) cho ứng dụng hai tầng, rồi đặt cảnh báo AWS Budgets"
+}
+},
+{
+"day": 2,
+"week": 1,
+"domain": "soa-mon",
+"title": {
+"en": "CloudWatch for operations: the CloudWatch agent, custom metrics, dashboards, anomaly detection, metric filters, log subscriptions — part 1: concepts & guided lab",
+"vi": "CloudWatch cho vận hành: CloudWatch agent, custom metric, dashboard, anomaly detection, metric filter, log subscription — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Install the CloudWatch agent to send memory and disk metrics, alarm when disk use passes 80%, and build a dashboard for the instance",
+"vi": "Cài CloudWatch agent để gửi metric bộ nhớ và ổ đĩa, đặt alarm khi ổ đĩa dùng quá 80%, và dựng dashboard cho instance"
+},
+"topic": "cw-ops",
+"part": 1
+},
+{
+"day": 3,
+"week": 1,
+"domain": "soa-mon",
+"title": {
+"en": "CloudWatch for operations: the CloudWatch agent, custom metrics, dashboards, anomaly detection, metric filters, log subscriptions — part 2: scenarios, troubleshooting & exam traps",
+"vi": "CloudWatch cho vận hành: CloudWatch agent, custom metric, dashboard, anomaly detection, metric filter, log subscription — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cw-ops",
+"part": 2
+},
+{
+"day": 4,
+"week": 1,
+"domain": "soa-mon",
+"title": {
+"en": "Observability: CloudWatch metrics, alarms, Logs Insights, composite alarms, X-Ray — part 1: concepts & guided lab",
+"vi": "Quan sát hệ thống: CloudWatch metric, alarm, Logs Insights, composite alarm, X-Ray — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a composite alarm from two alarms and a Logs Insights query for errors",
+"vi": "Tạo composite alarm từ hai alarm và một truy vấn Logs Insights tìm lỗi"
+},
+"topic": "observability",
+"part": 1
+},
+{
+"day": 5,
+"week": 1,
+"domain": "soa-mon",
+"title": {
+"en": "Observability: CloudWatch metrics, alarms, Logs Insights, composite alarms, X-Ray — part 2: design scenarios, limits & exam traps",
+"vi": "Quan sát hệ thống: CloudWatch metric, alarm, Logs Insights, composite alarm, X-Ray — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "observability",
+"part": 2
+},
+{
+"day": 6,
+"week": 1,
+"domain": "soa-mon",
+"title": {
+"en": "Auditing: CloudTrail (organization trails, data events), AWS Config rules and remediation — part 1: concepts & guided lab",
+"vi": "Kiểm toán: CloudTrail (organization trail, data event), AWS Config rule và khắc phục — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Add a Config rule for public S3 buckets with automatic remediation",
+"vi": "Thêm Config rule cho S3 bucket công khai với khắc phục tự động"
+},
+"topic": "cloudtrail-config",
+"part": 1
+},
+{
+"day": 7,
+"week": 1,
+"domain": "review",
+"title": {
+"en": "Week 1 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 1 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 8,
+"week": 2,
+"domain": "soa-mon",
+"title": {
+"en": "Auditing: CloudTrail (organization trails, data events), AWS Config rules and remediation — part 2: design scenarios, limits & exam traps",
+"vi": "Kiểm toán: CloudTrail (organization trail, data event), AWS Config rule và khắc phục — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cloudtrail-config",
+"part": 2
+},
+{
+"day": 9,
+"week": 2,
+"domain": "soa-mon",
+"title": {
+"en": "Automated remediation: EventBridge rules, AWS Config remediation with SSM Automation, AWS Health events — part 1: concepts & guided lab",
+"vi": "Tự động khắc phục: rule EventBridge, Config remediation bằng SSM Automation, sự kiện AWS Health — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create an AWS Config rule for security groups that allow SSH from anywhere and fix them automatically with an SSM Automation document",
+"vi": "Tạo rule AWS Config cho security group mở SSH từ mọi nơi và tự sửa bằng một tài liệu SSM Automation"
+},
+"topic": "remediation",
+"part": 1
+},
+{
+"day": 10,
+"week": 2,
+"domain": "soa-mon",
+"title": {
+"en": "Automated remediation: EventBridge rules, AWS Config remediation with SSM Automation, AWS Health events — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Tự động khắc phục: rule EventBridge, Config remediation bằng SSM Automation, sự kiện AWS Health — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "remediation",
+"part": 2
+},
+{
+"day": 11,
+"week": 2,
+"domain": "soa-mon",
+"title": {
+"en": "Block storage: EBS volume types (gp3, io2, st1, sc1), instance store, snapshots, DLM — part 1: concepts & guided lab",
+"vi": "Block storage: loại EBS volume (gp3, io2, st1, sc1), instance store, snapshot, DLM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Change a gp2 volume to gp3 without downtime and create a Data Lifecycle Manager snapshot policy",
+"vi": "Đổi volume gp2 sang gp3 không gián đoạn và tạo snapshot policy bằng Data Lifecycle Manager"
+},
+"topic": "ebs",
+"part": 1
+},
+{
+"day": 12,
+"week": 2,
+"domain": "soa-mon",
+"title": {
+"en": "Block storage: EBS volume types (gp3, io2, st1, sc1), instance store, snapshots, DLM — part 2: design scenarios, limits & exam traps",
+"vi": "Block storage: loại EBS volume (gp3, io2, st1, sc1), instance store, snapshot, DLM — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ebs",
+"part": 2
+},
+{
+"day": 13,
+"week": 2,
+"domain": "soa-mon",
+"title": {
+"en": "Performance optimization: EBS performance and burst, RDS Performance Insights, Compute Optimizer, S3 request performance — part 1: concepts & guided lab",
+"vi": "Tối ưu hiệu năng: hiệu năng và burst của EBS, RDS Performance Insights, Compute Optimizer, hiệu năng request S3 — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Turn on RDS Performance Insights, run a slow query and find it there, then read the Compute Optimizer findings for your account",
+"vi": "⚠ Bật RDS Performance Insights, chạy một truy vấn chậm và tìm thấy nó, rồi đọc khuyến nghị của Compute Optimizer cho tài khoản"
+},
+"topic": "perf-tune",
+"part": 1
+},
+{
+"day": 14,
+"week": 2,
+"domain": "review",
+"title": {
+"en": "Week 2 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 2 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 15,
+"week": 3,
+"domain": "soa-mon",
+"title": {
+"en": "Performance optimization: EBS performance and burst, RDS Performance Insights, Compute Optimizer, S3 request performance — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Tối ưu hiệu năng: hiệu năng và burst của EBS, RDS Performance Insights, Compute Optimizer, hiệu năng request S3 — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "perf-tune",
+"part": 2
+},
+{
+"day": 16,
+"week": 3,
+"domain": "soa-rel",
+"title": {
+"en": "EC2 operations: AMIs, EC2 Image Builder, launch templates, status checks, automatic recovery, boot and connectivity troubleshooting — part 1: concepts & guided lab",
+"vi": "Vận hành EC2: AMI, EC2 Image Builder, launch template, status check, tự phục hồi, xử lý lỗi khởi động và kết nối — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Build a golden AMI with an EC2 Image Builder pipeline, use it in a launch template, and read the status checks of an instance you stop and start",
+"vi": "Tạo golden AMI bằng pipeline EC2 Image Builder, dùng nó trong launch template, và đọc status check của một instance bạn dừng rồi bật lại"
+},
+"topic": "ec2-ops",
+"part": 1
+},
+{
+"day": 17,
+"week": 3,
+"domain": "soa-rel",
+"title": {
+"en": "EC2 operations: AMIs, EC2 Image Builder, launch templates, status checks, automatic recovery, boot and connectivity troubleshooting — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Vận hành EC2: AMI, EC2 Image Builder, launch template, status check, tự phục hồi, xử lý lỗi khởi động và kết nối — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ec2-ops",
+"part": 2
+},
+{
+"day": 18,
+"week": 3,
+"domain": "soa-rel",
+"title": {
+"en": "Elastic Load Balancing deep dive: ALB rules, NLB, GWLB, cross-zone, TLS with ACM — part 1: concepts & guided lab",
+"vi": "Elastic Load Balancing chuyên sâu: rule của ALB, NLB, GWLB, cross-zone, TLS với ACM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Build an ALB with path-based routing to two target groups, then delete it",
+"vi": "⚠ Dựng ALB định tuyến theo path tới hai target group, rồi xoá"
+},
+"topic": "elb",
+"part": 1
+},
+{
+"day": 19,
+"week": 3,
+"domain": "soa-rel",
+"title": {
+"en": "Elastic Load Balancing deep dive: ALB rules, NLB, GWLB, cross-zone, TLS with ACM — part 2: design scenarios, limits & exam traps",
+"vi": "Elastic Load Balancing chuyên sâu: rule của ALB, NLB, GWLB, cross-zone, TLS với ACM — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "elb",
+"part": 2
+},
+{
+"day": 20,
+"week": 3,
+"domain": "soa-rel",
+"title": {
+"en": "Auto Scaling deep dive: policies, lifecycle hooks, warm pools, termination policies — part 1: concepts & guided lab",
+"vi": "Auto Scaling chuyên sâu: policy, lifecycle hook, warm pool, termination policy — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create an ASG with target tracking plus a scheduled action, and a lifecycle hook on launch",
+"vi": "Tạo ASG có target tracking cộng một scheduled action, và một lifecycle hook khi launch"
+},
+"topic": "asg",
+"part": 1
+},
+{
+"day": 21,
+"week": 3,
+"domain": "review",
+"title": {
+"en": "Week 3 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 3 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 22,
+"week": 4,
+"domain": "soa-rel",
+"title": {
+"en": "Auto Scaling deep dive: policies, lifecycle hooks, warm pools, termination policies — part 2: design scenarios, limits & exam traps",
+"vi": "Auto Scaling chuyên sâu: policy, lifecycle hook, warm pool, termination policy — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "asg",
+"part": 2
+},
+{
+"day": 23,
+"week": 4,
+"domain": "soa-rel",
+"title": {
+"en": "Amazon RDS: Multi-AZ (instance vs cluster), read replicas, backups, RDS Proxy — part 1: concepts & guided lab",
+"vi": "Amazon RDS: Multi-AZ (instance vs cluster), read replica, backup, RDS Proxy — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Launch a small RDS MySQL, add a read replica, promote it, then delete both",
+"vi": "⚠ Chạy một RDS MySQL nhỏ, thêm read replica, promote nó, rồi xoá cả hai"
+},
+"topic": "rds",
+"part": 1
+},
+{
+"day": 24,
+"week": 4,
+"domain": "soa-rel",
+"title": {
+"en": "Amazon RDS: Multi-AZ (instance vs cluster), read replicas, backups, RDS Proxy — part 2: design scenarios, limits & exam traps",
+"vi": "Amazon RDS: Multi-AZ (instance vs cluster), read replica, backup, RDS Proxy — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "rds",
+"part": 2
+},
+{
+"day": 25,
+"week": 4,
+"domain": "soa-rel",
+"title": {
+"en": "AWS Backup, cross-Region copies, RPO/RTO and the four DR strategies — part 1: concepts & guided lab",
+"vi": "AWS Backup, bản sao cross-Region, RPO/RTO và bốn chiến lược DR — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create an AWS Backup plan with a cross-Region copy rule for an EBS volume",
+"vi": "Tạo AWS Backup plan có rule sao chép cross-Region cho một EBS volume"
+},
+"topic": "backup",
+"part": 1
+},
+{
+"day": 26,
+"week": 4,
+"domain": "soa-rel",
+"title": {
+"en": "AWS Backup, cross-Region copies, RPO/RTO and the four DR strategies — part 2: design scenarios, limits & exam traps",
+"vi": "AWS Backup, bản sao cross-Region, RPO/RTO và bốn chiến lược DR — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "backup",
+"part": 2
+},
+{
+"day": 27,
+"week": 4,
+"domain": "soa-rel",
+"title": {
+"en": "S3 replication (CRR/SRR), versioning, event notifications — part 1: concepts & guided lab",
+"vi": "S3 replication (CRR/SRR), versioning, event notification — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Set up cross-Region replication between two versioned buckets and verify a replicated object",
+"vi": "Cấu hình cross-Region replication giữa hai bucket có versioning và kiểm tra object đã được sao chép"
+},
+"topic": "s3-replication",
+"part": 1
+},
+{
+"day": 28,
+"week": 4,
+"domain": "review",
+"title": {
+"en": "Week 4 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 4 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 29,
+"week": 5,
+"domain": "soa-rel",
+"title": {
+"en": "S3 replication (CRR/SRR), versioning, event notifications — part 2: design scenarios, limits & exam traps",
+"vi": "S3 replication (CRR/SRR), versioning, event notification — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "s3-replication",
+"part": 2
+},
+{
+"day": 30,
+"week": 5,
+"domain": "soa-rel",
+"title": {
+"en": "File storage: EFS vs FSx (Windows, Lustre, NetApp ONTAP, OpenZFS) — part 1: concepts & guided lab",
+"vi": "File storage: EFS vs FSx (Windows, Lustre, NetApp ONTAP, OpenZFS) — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Mount one EFS file system on two instances in two AZs and share a file",
+"vi": "Mount một EFS file system trên hai instance ở hai AZ và dùng chung một file"
+},
+"topic": "efs-fsx",
+"part": 1
+},
+{
+"day": 31,
+"week": 5,
+"domain": "soa-rel",
+"title": {
+"en": "File storage: EFS vs FSx (Windows, Lustre, NetApp ONTAP, OpenZFS) — part 2: design scenarios, limits & exam traps",
+"vi": "File storage: EFS vs FSx (Windows, Lustre, NetApp ONTAP, OpenZFS) — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "efs-fsx",
+"part": 2
+},
+{
+"day": 32,
+"week": 5,
+"domain": "soa-deploy",
+"title": {
+"en": "AWS Systems Manager: Session Manager, Run Command, Patch Manager, State Manager, Automation runbooks — part 1: concepts & guided lab",
+"vi": "AWS Systems Manager: Session Manager, Run Command, Patch Manager, State Manager, runbook Automation — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Connect to an instance with Session Manager (no SSH key, no open port), run a command on a tag group with Run Command, then patch it with a Patch Manager baseline",
+"vi": "Kết nối vào instance bằng Session Manager (không SSH key, không mở port), chạy lệnh trên một nhóm theo tag bằng Run Command, rồi vá bằng baseline của Patch Manager"
+},
+"topic": "ssm",
+"part": 1
+},
+{
+"day": 33,
+"week": 5,
+"domain": "soa-deploy",
+"title": {
+"en": "AWS Systems Manager: Session Manager, Run Command, Patch Manager, State Manager, Automation runbooks — part 2: scenarios, troubleshooting & exam traps",
+"vi": "AWS Systems Manager: Session Manager, Run Command, Patch Manager, State Manager, runbook Automation — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ssm",
+"part": 2
+},
+{
+"day": 34,
+"week": 5,
+"domain": "soa-deploy",
+"title": {
+"en": "Infrastructure as Code for architects: CloudFormation stacks, StackSets, drift, Beanstalk — part 1: concepts & guided lab",
+"vi": "IaC cho kiến trúc sư: CloudFormation stack, StackSets, drift, Beanstalk — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Deploy a VPC + EC2 stack, change a resource by hand, detect drift, then delete the stack",
+"vi": "Triển khai stack VPC + EC2, sửa tay một tài nguyên, phát hiện drift, rồi xoá stack"
+},
+"topic": "iac",
+"part": 1
+},
+{
+"day": 35,
+"week": 5,
+"domain": "review",
+"title": {
+"en": "Week 5 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 5 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 36,
+"week": 6,
+"domain": "soa-deploy",
+"title": {
+"en": "Infrastructure as Code for architects: CloudFormation stacks, StackSets, drift, Beanstalk — part 2: design scenarios, limits & exam traps",
+"vi": "IaC cho kiến trúc sư: CloudFormation stack, StackSets, drift, Beanstalk — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "iac",
+"part": 2
+},
+{
+"day": 37,
+"week": 6,
+"domain": "soa-deploy",
+"title": {
+"en": "CloudFormation operations: change sets, stack policies, termination protection, cfn-init and cfn-signal, fixing failed stacks — part 1: concepts & guided lab",
+"vi": "Vận hành CloudFormation: change set, stack policy, termination protection, cfn-init và cfn-signal, xử lý stack lỗi — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Update a stack through a change set, protect its database with a stack policy, and fix a stack stuck in UPDATE_ROLLBACK_FAILED",
+"vi": "Cập nhật stack qua change set, bảo vệ database bằng stack policy, và xử lý một stack bị kẹt ở UPDATE_ROLLBACK_FAILED"
+},
+"topic": "cfn-ops",
+"part": 1
+},
+{
+"day": 38,
+"week": 6,
+"domain": "soa-deploy",
+"title": {
+"en": "CloudFormation operations: change sets, stack policies, termination protection, cfn-init and cfn-signal, fixing failed stacks — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Vận hành CloudFormation: change set, stack policy, termination protection, cfn-init và cfn-signal, xử lý stack lỗi — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cfn-ops",
+"part": 2
+},
+{
+"day": 39,
+"week": 6,
+"domain": "soa-deploy",
+"title": {
+"en": "Operating containers: ECS service auto scaling, Container Insights, EKS basics for operators, ECR lifecycle policies — part 1: concepts & guided lab",
+"vi": "Vận hành container: auto scaling cho ECS service, Container Insights, EKS cơ bản cho người vận hành, lifecycle policy của ECR — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Run an ECS service on Fargate, add target-tracking scaling and Container Insights, add an ECR lifecycle policy, then delete the service",
+"vi": "⚠ Chạy một ECS service trên Fargate, thêm target-tracking scaling và Container Insights, thêm lifecycle policy cho ECR, rồi xoá service"
+},
+"topic": "container-ops",
+"part": 1
+},
+{
+"day": 40,
+"week": 6,
+"domain": "soa-deploy",
+"title": {
+"en": "Operating containers: ECS service auto scaling, Container Insights, EKS basics for operators, ECR lifecycle policies — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Vận hành container: auto scaling cho ECS service, Container Insights, EKS cơ bản cho người vận hành, lifecycle policy của ECR — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "container-ops",
+"part": 2
+},
+{
+"day": 41,
+"week": 6,
+"domain": "soa-deploy",
+"title": {
+"en": "Deployment strategies: rolling, blue/green, canary (CodeDeploy, ECS, Lambda aliases) — part 1: concepts & guided lab",
+"vi": "Chiến lược triển khai: rolling, blue/green, canary (CodeDeploy, ECS, Lambda alias) — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Shift 10% of traffic to a new Lambda version with a weighted alias, then roll back",
+"vi": "Chuyển 10% lưu lượng sang version Lambda mới bằng alias có trọng số, rồi rollback"
+},
+"topic": "deploy-strategies",
+"part": 1
+},
+{
+"day": 42,
+"week": 6,
+"domain": "review",
+"title": {
+"en": "Week 6 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 6 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 43,
+"week": 7,
+"domain": "soa-deploy",
+"title": {
+"en": "Deployment strategies: rolling, blue/green, canary (CodeDeploy, ECS, Lambda aliases) — part 2: design scenarios, limits & exam traps",
+"vi": "Chiến lược triển khai: rolling, blue/green, canary (CodeDeploy, ECS, Lambda alias) — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "deploy-strategies",
+"part": 2
+},
+{
+"day": 44,
+"week": 7,
+"domain": "soa-deploy",
+"title": {
+"en": "Operational governance: Trusted Advisor, AWS Health Dashboard, Service Quotas, tag policies, AWS Organizations for operators — part 1: concepts & guided lab",
+"vi": "Quản trị vận hành: Trusted Advisor, AWS Health Dashboard, Service Quotas, tag policy, AWS Organizations cho người vận hành — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Read three Trusted Advisor checks for your account, set a Service Quotas alarm, and enforce a cost-center tag with a tag policy",
+"vi": "Đọc ba mục kiểm tra Trusted Advisor của tài khoản, đặt alarm cho Service Quotas, và bắt buộc tag cost-center bằng tag policy"
+},
+"topic": "ops-gov",
+"part": 1
+},
+{
+"day": 45,
+"week": 7,
+"domain": "soa-deploy",
+"title": {
+"en": "Operational governance: Trusted Advisor, AWS Health Dashboard, Service Quotas, tag policies, AWS Organizations for operators — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Quản trị vận hành: Trusted Advisor, AWS Health Dashboard, Service Quotas, tag policy, AWS Organizations cho người vận hành — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ops-gov",
+"part": 2
+},
+{
+"day": 46,
+"week": 7,
+"domain": "soa-sec",
+"title": {
+"en": "Security operations: IAM credential reports, IAM Access Analyzer, Amazon Inspector, Security Hub findings, encryption by default — part 1: concepts & guided lab",
+"vi": "Vận hành bảo mật: IAM credential report, IAM Access Analyzer, Amazon Inspector, finding của Security Hub, mã hoá mặc định — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Generate an IAM credential report, run IAM Access Analyzer on your S3 buckets, and turn on EBS encryption by default in one Region",
+"vi": "Tạo IAM credential report, chạy IAM Access Analyzer cho các bucket S3, và bật mã hoá EBS mặc định ở một Region"
+},
+"topic": "ops-security",
+"part": 1
+},
+{
+"day": 47,
+"week": 7,
+"domain": "soa-sec",
+"title": {
+"en": "Security operations: IAM credential reports, IAM Access Analyzer, Amazon Inspector, Security Hub findings, encryption by default — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Vận hành bảo mật: IAM credential report, IAM Access Analyzer, Amazon Inspector, finding của Security Hub, mã hoá mặc định — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ops-security",
+"part": 2
+},
+{
+"day": 48,
+"week": 7,
+"domain": "soa-sec",
+"title": {
+"en": "Security groups vs NACLs, VPC Flow Logs, AWS Network Firewall — part 1: concepts & guided lab",
+"vi": "Security group vs NACL, VPC Flow Logs, AWS Network Firewall — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Enable VPC Flow Logs to CloudWatch Logs and find REJECT records with Logs Insights",
+"vi": "Bật VPC Flow Logs vào CloudWatch Logs và tìm bản ghi REJECT bằng Logs Insights"
+},
+"topic": "sg-nacl",
+"part": 1
+},
+{
+"day": 49,
+"week": 7,
+"domain": "review",
+"title": {
+"en": "Week 7 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 7 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 50,
+"week": 8,
+"domain": "soa-sec",
+"title": {
+"en": "Security groups vs NACLs, VPC Flow Logs, AWS Network Firewall — part 2: design scenarios, limits & exam traps",
+"vi": "Security group vs NACL, VPC Flow Logs, AWS Network Firewall — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "sg-nacl",
+"part": 2
+},
+{
+"day": 51,
+"week": 8,
+"domain": "soa-sec",
+"title": {
+"en": "AWS KMS deep dive: key policies, envelope encryption, multi-Region keys, CloudHSM — part 1: concepts & guided lab",
+"vi": "AWS KMS chuyên sâu: key policy, envelope encryption, multi-Region key, CloudHSM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a customer managed key with a key policy and use it for SSE-KMS on an S3 bucket",
+"vi": "Tạo customer managed key có key policy và dùng nó cho SSE-KMS trên một S3 bucket"
+},
+"topic": "kms",
+"part": 1
+},
+{
+"day": 52,
+"week": 8,
+"domain": "soa-sec",
+"title": {
+"en": "AWS KMS deep dive: key policies, envelope encryption, multi-Region keys, CloudHSM — part 2: design scenarios, limits & exam traps",
+"vi": "AWS KMS chuyên sâu: key policy, envelope encryption, multi-Region key, CloudHSM — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "kms",
+"part": 2
+},
+{
+"day": 53,
+"week": 8,
+"domain": "soa-sec",
+"title": {
+"en": "Secrets and certificates: ACM, Secrets Manager vs Parameter Store — part 1: concepts & guided lab",
+"vi": "Secret và chứng chỉ: ACM, Secrets Manager vs Parameter Store — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Store one value in Parameter Store and one in Secrets Manager; compare cost, rotation and access",
+"vi": "Lưu một giá trị trong Parameter Store và một trong Secrets Manager; so sánh chi phí, rotation và truy cập"
+},
+"topic": "secrets-certs",
+"part": 1
+},
+{
+"day": 54,
+"week": 8,
+"domain": "soa-sec",
+"title": {
+"en": "Secrets and certificates: ACM, Secrets Manager vs Parameter Store — part 2: design scenarios, limits & exam traps",
+"vi": "Secret và chứng chỉ: ACM, Secrets Manager vs Parameter Store — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "secrets-certs",
+"part": 2
+},
+{
+"day": 55,
+"week": 8,
+"domain": "soa-net",
+"title": {
+"en": "VPC design: CIDR planning, 3-tier subnets across AZs, route tables, NAT Gateway per AZ — part 1: concepts & guided lab",
+"vi": "Thiết kế VPC: chia CIDR, subnet 3 tầng qua nhiều AZ, route table, NAT Gateway mỗi AZ — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Build a 3-tier VPC (public, private-app, private-db) in 2 AZs with one NAT Gateway, then delete the NAT Gateway",
+"vi": "⚠ Dựng VPC 3 tầng (public, private-app, private-db) ở 2 AZ với một NAT Gateway, rồi xoá NAT Gateway"
+},
+"topic": "vpc-design",
+"part": 1
+},
+{
+"day": 56,
+"week": 8,
+"domain": "review",
+"title": {
+"en": "Week 8 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 8 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 57,
+"week": 9,
+"domain": "soa-net",
+"title": {
+"en": "VPC design: CIDR planning, 3-tier subnets across AZs, route tables, NAT Gateway per AZ — part 2: design scenarios, limits & exam traps",
+"vi": "Thiết kế VPC: chia CIDR, subnet 3 tầng qua nhiều AZ, route table, NAT Gateway mỗi AZ — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "vpc-design",
+"part": 2
+},
+{
+"day": 58,
+"week": 9,
+"domain": "soa-net",
+"title": {
+"en": "VPC endpoints: gateway vs interface, PrivateLink, endpoint policies — part 1: concepts & guided lab",
+"vi": "VPC endpoint: gateway vs interface, PrivateLink, endpoint policy — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Let a private instance reach S3 through a gateway endpoint restricted by an endpoint policy",
+"vi": "Cho instance trong private subnet truy cập S3 qua gateway endpoint có endpoint policy giới hạn"
+},
+"topic": "vpc-endpoints",
+"part": 1
+},
+{
+"day": 59,
+"week": 9,
+"domain": "soa-net",
+"title": {
+"en": "VPC endpoints: gateway vs interface, PrivateLink, endpoint policies — part 2: design scenarios, limits & exam traps",
+"vi": "VPC endpoint: gateway vs interface, PrivateLink, endpoint policy — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "vpc-endpoints",
+"part": 2
+},
+{
+"day": 60,
+"week": 9,
+"domain": "soa-net",
+"title": {
+"en": "Hybrid connectivity: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — part 1: concepts & guided lab",
+"vi": "Kết nối hybrid: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Peer two VPCs, add routes both ways and test connectivity between instances",
+"vi": "Peer hai VPC, thêm route hai chiều và kiểm tra kết nối giữa các instance"
+},
+"topic": "hybrid-net",
+"part": 1
+},
+{
+"day": 61,
+"week": 9,
+"domain": "soa-net",
+"title": {
+"en": "Hybrid connectivity: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — part 2: design scenarios, limits & exam traps",
+"vi": "Kết nối hybrid: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "hybrid-net",
+"part": 2
+},
+{
+"day": 62,
+"week": 9,
+"domain": "soa-net",
+"title": {
+"en": "Route 53 deep dive: routing policies, health checks, failover — part 1: concepts & guided lab",
+"vi": "Route 53 chuyên sâu: routing policy, health check, failover — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create failover routing with a health check between two endpoints and watch it switch",
+"vi": "Tạo failover routing có health check giữa hai endpoint và xem nó chuyển hướng"
+},
+"topic": "route53",
+"part": 1
+},
+{
+"day": 63,
+"week": 9,
+"domain": "review",
+"title": {
+"en": "Week 9 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 9 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 64,
+"week": 10,
+"domain": "soa-net",
+"title": {
+"en": "Route 53 deep dive: routing policies, health checks, failover — part 2: design scenarios, limits & exam traps",
+"vi": "Route 53 chuyên sâu: routing policy, health check, failover — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "route53",
+"part": 2
+},
+{
+"day": 65,
+"week": 10,
+"domain": "soa-net",
+"title": {
+"en": "Route 53 Resolver: inbound and outbound endpoints, forwarding rules, private hosted zones, DNS Firewall — part 1: concepts & guided lab",
+"vi": "Route 53 Resolver: inbound và outbound endpoint, forwarding rule, private hosted zone, DNS Firewall — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Create a private hosted zone and an outbound Resolver endpoint with a forwarding rule, test name resolution with dig, then delete the endpoint",
+"vi": "⚠ Tạo private hosted zone và một outbound Resolver endpoint có forwarding rule, kiểm tra phân giải tên bằng dig, rồi xoá endpoint"
+},
+"topic": "hybrid-dns",
+"part": 1
+},
+{
+"day": 66,
+"week": 10,
+"domain": "soa-net",
+"title": {
+"en": "Route 53 Resolver: inbound and outbound endpoints, forwarding rules, private hosted zones, DNS Firewall — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Route 53 Resolver: inbound và outbound endpoint, forwarding rule, private hosted zone, DNS Firewall — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "hybrid-dns",
+"part": 2
+},
+{
+"day": 67,
+"week": 10,
+"domain": "soa-net",
+"title": {
+"en": "CloudFront deep dive (origins, OAC, cache behaviours, edge functions) & Global Accelerator — part 1: concepts & guided lab",
+"vi": "CloudFront chuyên sâu (origin, OAC, cache behaviour, edge function) & Global Accelerator — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Serve a private S3 bucket through CloudFront with Origin Access Control",
+"vi": "Phục vụ một S3 bucket private qua CloudFront với Origin Access Control"
+},
+"topic": "cloudfront",
+"part": 1
+},
+{
+"day": 68,
+"week": 10,
+"domain": "soa-net",
+"title": {
+"en": "CloudFront deep dive (origins, OAC, cache behaviours, edge functions) & Global Accelerator — part 2: design scenarios, limits & exam traps",
+"vi": "CloudFront chuyên sâu (origin, OAC, cache behaviour, edge function) & Global Accelerator — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cloudfront",
+"part": 2
+},
+{
+"day": 69,
+"week": 10,
+"domain": "soa-net",
+"title": {
+"en": "Network troubleshooting: VPC Reachability Analyzer, Flow Logs queries, NAT and route problems, CloudFront errors — part 1: concepts & guided lab",
+"vi": "Xử lý sự cố mạng: VPC Reachability Analyzer, truy vấn Flow Logs, lỗi NAT và route, lỗi CloudFront — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Break a route on purpose, find the cause with Reachability Analyzer, then query VPC Flow Logs with Logs Insights for rejected traffic",
+"vi": "Cố tình làm hỏng một route, tìm nguyên nhân bằng Reachability Analyzer, rồi truy vấn VPC Flow Logs bằng Logs Insights để tìm traffic bị chặn"
+},
+"topic": "net-trouble",
+"part": 1
+},
+{
+"day": 70,
+"week": 10,
+"domain": "review",
+"title": {
+"en": "Week 10 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 10 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 71,
+"week": 11,
+"domain": "soa-net",
+"title": {
+"en": "Network troubleshooting: VPC Reachability Analyzer, Flow Logs queries, NAT and route problems, CloudFront errors — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Xử lý sự cố mạng: VPC Reachability Analyzer, truy vấn Flow Logs, lỗi NAT và route, lỗi CloudFront — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "net-trouble",
+"part": 2
+},
+{
+"day": 72,
+"week": 11,
+"domain": "soa-mon",
+"title": {
+"en": "Domain practice set: Monitoring, Logging, Analysis, Remediation & Performance (30 questions)",
+"vi": "Bộ luyện domain: Giám sát, log, phân tích, khắc phục & hiệu năng (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 73,
+"week": 11,
+"domain": "soa-rel",
+"title": {
+"en": "Domain practice set: Reliability and Business Continuity (30 questions)",
+"vi": "Bộ luyện domain: Độ tin cậy và liên tục kinh doanh (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 74,
+"week": 11,
+"domain": "soa-deploy",
+"title": {
+"en": "Domain practice set: Deployment, Provisioning and Automation (30 questions)",
+"vi": "Bộ luyện domain: Triển khai, cấp phát và tự động hoá (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 75,
+"week": 11,
+"domain": "soa-sec",
+"title": {
+"en": "Domain practice set: Security and Compliance (30 questions)",
+"vi": "Bộ luyện domain: Bảo mật và tuân thủ (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 76,
+"week": 11,
+"domain": "soa-net",
+"title": {
+"en": "Domain practice set: Networking and Content Delivery (30 questions)",
+"vi": "Bộ luyện domain: Mạng và phân phối nội dung (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 77,
+"week": 11,
+"domain": "review",
+"title": {
+"en": "Week 11 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 11 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 78,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock exam 1 (65 questions, 130 minutes)",
+"vi": "Thi thử 1 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 79,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock 1 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 1: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 80,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock exam 2 (65 questions, 130 minutes)",
+"vi": "Thi thử 2 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 81,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock 2 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 2: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 82,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Weak-area review: the services you still mix up",
+"vi": "Ôn phần yếu: các dịch vụ bạn vẫn còn nhầm"
+},
+"lab": {
+"en": "Make flashcards for every pair you confused in the last two mocks",
+"vi": "Làm flashcard cho mọi cặp đã nhầm trong hai đề gần nhất"
+}
+},
+{
+"day": 83,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock exam 3 (65 questions, 130 minutes)",
+"vi": "Thi thử 3 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 84,
+"week": 12,
+"domain": "review",
+"title": {
+"en": "Week 12 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 12 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 85,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Mock 3 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 3: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 86,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Mock exam 4 (65 questions, 130 minutes)",
+"vi": "Thi thử 4 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 87,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Mock 4 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 4: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 88,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Key numbers & limits summary sheet",
+"vi": "Bảng tóm tắt các con số & giới hạn quan trọng"
+},
+"lab": {
+"en": "One page: quotas, timeouts, sizes and retention periods this exam uses",
+"vi": "Một trang: quota, timeout, kích thước và thời gian lưu mà đề hay dùng"
+}
+},
+{
+"day": 89,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Exam-day strategy and booking",
+"vi": "Chiến lược ngày thi và đặt lịch"
+},
+"lab": {
+"en": "Book the exam (Pearson VUE), check your ID and plan time: about 120 seconds per question",
+"vi": "Đặt lịch thi (Pearson VUE), kiểm tra giấy tờ và chia thời gian: khoảng 120 giây mỗi câu"
+}
+},
+{
+"day": 90,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Exam day: light review & take SOA-C03",
+"vi": "Ngày thi: ôn nhẹ & thi SOA-C03"
+},
+"lab": {
+"en": "Read your summary sheet once, then pass the exam (720/1000)",
+"vi": "Đọc bảng tóm tắt một lần, rồi đi thi và đậu (720/1000)"
+}
+}
+]

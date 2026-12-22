@@ -1,0 +1,1249 @@
+[
+{
+"day": 1,
+"week": 1,
+"domain": "exam",
+"title": {
+"en": "DVA-C02 exam guide, question style & the developer's toolbox (CLI, SDKs, IAM Identity Center)",
+"vi": "Đề cương DVA-C02, dạng câu hỏi & bộ công cụ của lập trình viên (CLI, SDK, IAM Identity Center)"
+},
+"lab": {
+"en": "Install AWS CLI v2, sign in with aws configure sso, and run aws sts get-caller-identity; no access keys on your laptop",
+"vi": "Cài AWS CLI v2, đăng nhập bằng aws configure sso, và chạy aws sts get-caller-identity; không để access key trên máy"
+}
+},
+{
+"day": 2,
+"week": 1,
+"domain": "dva-dev",
+"title": {
+"en": "AWS SDKs & CLI for developers: credential provider chain, profiles, retries, pagination, SigV4 — part 1: concepts & guided lab",
+"vi": "AWS SDK & CLI cho lập trình viên: chuỗi credential provider, profile, retry, phân trang, SigV4 — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Write a script with the AWS SDK (boto3 or JavaScript v3) that lists S3 objects page by page using a named profile, then run it with an IAM role instead of keys",
+"vi": "Viết script bằng AWS SDK (boto3 hoặc JavaScript v3) liệt kê object S3 theo từng trang với một profile có tên, rồi chạy lại bằng IAM role thay cho access key"
+},
+"topic": "dev-sdk",
+"part": 1
+},
+{
+"day": 3,
+"week": 1,
+"domain": "dva-dev",
+"title": {
+"en": "AWS SDKs & CLI for developers: credential provider chain, profiles, retries, pagination, SigV4 — part 2: scenarios, troubleshooting & exam traps",
+"vi": "AWS SDK & CLI cho lập trình viên: chuỗi credential provider, profile, retry, phân trang, SigV4 — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dev-sdk",
+"part": 2
+},
+{
+"day": 4,
+"week": 1,
+"domain": "dva-sec",
+"title": {
+"en": "IAM roles, STS AssumeRole, cross-account access, IAM Identity Center — part 1: concepts & guided lab",
+"vi": "IAM role, STS AssumeRole, truy cập chéo tài khoản, IAM Identity Center — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a role with a trust policy and assume it from the CLI with aws sts assume-role",
+"vi": "Tạo role với trust policy và assume nó từ CLI bằng aws sts assume-role"
+},
+"topic": "iam-roles",
+"part": 1
+},
+{
+"day": 5,
+"week": 1,
+"domain": "dva-sec",
+"title": {
+"en": "IAM roles, STS AssumeRole, cross-account access, IAM Identity Center — part 2: design scenarios, limits & exam traps",
+"vi": "IAM role, STS AssumeRole, truy cập chéo tài khoản, IAM Identity Center — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "iam-roles",
+"part": 2
+},
+{
+"day": 6,
+"week": 1,
+"domain": "dva-sec",
+"title": {
+"en": "Amazon Cognito: user pools vs identity pools, SAML/OIDC federation — part 1: concepts & guided lab",
+"vi": "Amazon Cognito: user pool vs identity pool, liên kết SAML/OIDC — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a user pool and an identity pool that gives signed-in users read access to one S3 prefix",
+"vi": "Tạo user pool và identity pool cho người dùng đã đăng nhập quyền đọc một prefix S3"
+},
+"topic": "cognito",
+"part": 1
+},
+{
+"day": 7,
+"week": 1,
+"domain": "review",
+"title": {
+"en": "Week 1 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 1 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 8,
+"week": 2,
+"domain": "dva-sec",
+"title": {
+"en": "Amazon Cognito: user pools vs identity pools, SAML/OIDC federation — part 2: design scenarios, limits & exam traps",
+"vi": "Amazon Cognito: user pool vs identity pool, liên kết SAML/OIDC — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cognito",
+"part": 2
+},
+{
+"day": 9,
+"week": 2,
+"domain": "dva-sec",
+"title": {
+"en": "AWS KMS deep dive: key policies, envelope encryption, multi-Region keys, CloudHSM — part 1: concepts & guided lab",
+"vi": "AWS KMS chuyên sâu: key policy, envelope encryption, multi-Region key, CloudHSM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a customer managed key with a key policy and use it for SSE-KMS on an S3 bucket",
+"vi": "Tạo customer managed key có key policy và dùng nó cho SSE-KMS trên một S3 bucket"
+},
+"topic": "kms",
+"part": 1
+},
+{
+"day": 10,
+"week": 2,
+"domain": "dva-sec",
+"title": {
+"en": "AWS KMS deep dive: key policies, envelope encryption, multi-Region keys, CloudHSM — part 2: design scenarios, limits & exam traps",
+"vi": "AWS KMS chuyên sâu: key policy, envelope encryption, multi-Region key, CloudHSM — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "kms",
+"part": 2
+},
+{
+"day": 11,
+"week": 2,
+"domain": "dva-sec",
+"title": {
+"en": "Application security for developers: encryption in code (GenerateDataKey, Encryption SDK), validating Cognito tokens, least-privilege execution roles — part 1: concepts & guided lab",
+"vi": "Bảo mật ứng dụng cho lập trình viên: mã hoá trong code (GenerateDataKey, Encryption SDK), kiểm tra token Cognito, execution role quyền tối thiểu — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Encrypt and decrypt a file with a KMS data key from code, and protect an API Gateway route with a Cognito user pool authorizer",
+"vi": "Mã hoá và giải mã một file bằng KMS data key trong code, rồi bảo vệ một route API Gateway bằng Cognito user pool authorizer"
+},
+"topic": "dev-security",
+"part": 1
+},
+{
+"day": 12,
+"week": 2,
+"domain": "dva-sec",
+"title": {
+"en": "Application security for developers: encryption in code (GenerateDataKey, Encryption SDK), validating Cognito tokens, least-privilege execution roles — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Bảo mật ứng dụng cho lập trình viên: mã hoá trong code (GenerateDataKey, Encryption SDK), kiểm tra token Cognito, execution role quyền tối thiểu — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dev-security",
+"part": 2
+},
+{
+"day": 13,
+"week": 2,
+"domain": "dva-sec",
+"title": {
+"en": "Secrets and certificates: ACM, Secrets Manager vs Parameter Store — part 1: concepts & guided lab",
+"vi": "Secret và chứng chỉ: ACM, Secrets Manager vs Parameter Store — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Store one value in Parameter Store and one in Secrets Manager; compare cost, rotation and access",
+"vi": "Lưu một giá trị trong Parameter Store và một trong Secrets Manager; so sánh chi phí, rotation và truy cập"
+},
+"topic": "secrets-certs",
+"part": 1
+},
+{
+"day": 14,
+"week": 2,
+"domain": "review",
+"title": {
+"en": "Week 2 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 2 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 15,
+"week": 3,
+"domain": "dva-sec",
+"title": {
+"en": "Secrets and certificates: ACM, Secrets Manager vs Parameter Store — part 2: design scenarios, limits & exam traps",
+"vi": "Secret và chứng chỉ: ACM, Secrets Manager vs Parameter Store — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "secrets-certs",
+"part": 2
+},
+{
+"day": 16,
+"week": 3,
+"domain": "dva-dev",
+"title": {
+"en": "Lambda development: handlers, event sources, sync vs async invocation, destinations, DLQs, environment variables — part 1: concepts & guided lab",
+"vi": "Lập trình Lambda: handler, event source, gọi đồng bộ vs bất đồng bộ, destination, DLQ, biến môi trường — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Build a Lambda function triggered by S3 uploads, with an on-failure destination to SQS and a configuration value in an environment variable",
+"vi": "Viết hàm Lambda chạy khi có file tải lên S3, có on-failure destination tới SQS và một giá trị cấu hình trong biến môi trường"
+},
+"topic": "dev-lambda",
+"part": 1
+},
+{
+"day": 17,
+"week": 3,
+"domain": "dva-dev",
+"title": {
+"en": "Lambda development: handlers, event sources, sync vs async invocation, destinations, DLQs, environment variables — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Lập trình Lambda: handler, event source, gọi đồng bộ vs bất đồng bộ, destination, DLQ, biến môi trường — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dev-lambda",
+"part": 2
+},
+{
+"day": 18,
+"week": 3,
+"domain": "dva-dev",
+"title": {
+"en": "AWS Lambda deep dive: concurrency, provisioned concurrency, VPC access, layers, limits — part 1: concepts & guided lab",
+"vi": "AWS Lambda chuyên sâu: concurrency, provisioned concurrency, truy cập VPC, layer, giới hạn — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Set reserved concurrency to 1, invoke the function in parallel and observe throttling",
+"vi": "Đặt reserved concurrency = 1, gọi hàm song song và quan sát throttling"
+},
+"topic": "lambda",
+"part": 1
+},
+{
+"day": 19,
+"week": 3,
+"domain": "dva-dev",
+"title": {
+"en": "AWS Lambda deep dive: concurrency, provisioned concurrency, VPC access, layers, limits — part 2: design scenarios, limits & exam traps",
+"vi": "AWS Lambda chuyên sâu: concurrency, provisioned concurrency, truy cập VPC, layer, giới hạn — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "lambda",
+"part": 2
+},
+{
+"day": 20,
+"week": 3,
+"domain": "dva-dev",
+"title": {
+"en": "Amazon API Gateway: REST vs HTTP vs WebSocket, throttling, caching, authorizers — part 1: concepts & guided lab",
+"vi": "Amazon API Gateway: REST vs HTTP vs WebSocket, throttling, caching, authorizer — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Build an HTTP API with a Lambda integration and a Cognito JWT authorizer",
+"vi": "Dựng HTTP API tích hợp Lambda và JWT authorizer của Cognito"
+},
+"topic": "apigw",
+"part": 1
+},
+{
+"day": 21,
+"week": 3,
+"domain": "review",
+"title": {
+"en": "Week 3 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 3 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 22,
+"week": 4,
+"domain": "dva-dev",
+"title": {
+"en": "Amazon API Gateway: REST vs HTTP vs WebSocket, throttling, caching, authorizers — part 2: design scenarios, limits & exam traps",
+"vi": "Amazon API Gateway: REST vs HTTP vs WebSocket, throttling, caching, authorizer — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "apigw",
+"part": 2
+},
+{
+"day": 23,
+"week": 4,
+"domain": "dva-dev",
+"title": {
+"en": "DynamoDB for developers: API calls, conditional writes, transactions, PartiQL, TTL, Query vs Scan — part 1: concepts & guided lab",
+"vi": "DynamoDB cho lập trình viên: các API, ghi có điều kiện, transaction, PartiQL, TTL, Query vs Scan — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Write code that does a conditional PutItem, a TransactWriteItems across two tables and a paginated Query on a GSI",
+"vi": "Viết code thực hiện PutItem có điều kiện, TransactWriteItems trên hai bảng và Query có phân trang trên một GSI"
+},
+"topic": "dev-ddb",
+"part": 1
+},
+{
+"day": 24,
+"week": 4,
+"domain": "dva-dev",
+"title": {
+"en": "DynamoDB for developers: API calls, conditional writes, transactions, PartiQL, TTL, Query vs Scan — part 2: scenarios, troubleshooting & exam traps",
+"vi": "DynamoDB cho lập trình viên: các API, ghi có điều kiện, transaction, PartiQL, TTL, Query vs Scan — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dev-ddb",
+"part": 2
+},
+{
+"day": 25,
+"week": 4,
+"domain": "dva-dev",
+"title": {
+"en": "DynamoDB design: partition keys, GSI/LSI, capacity modes, DAX, Streams, global tables — part 1: concepts & guided lab",
+"vi": "Thiết kế DynamoDB: partition key, GSI/LSI, chế độ capacity, DAX, Streams, global table — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Design a table with a GSI for two access patterns and query both from the CLI",
+"vi": "Thiết kế bảng có GSI cho hai access pattern và truy vấn cả hai từ CLI"
+},
+"topic": "dynamodb",
+"part": 1
+},
+{
+"day": 26,
+"week": 4,
+"domain": "dva-dev",
+"title": {
+"en": "DynamoDB design: partition keys, GSI/LSI, capacity modes, DAX, Streams, global tables — part 2: design scenarios, limits & exam traps",
+"vi": "Thiết kế DynamoDB: partition key, GSI/LSI, chế độ capacity, DAX, Streams, global table — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dynamodb",
+"part": 2
+},
+{
+"day": 27,
+"week": 4,
+"domain": "dva-dev",
+"title": {
+"en": "S3 for developers: SDK uploads, presigned URLs, multipart upload, CORS, S3 Object Lambda — part 1: concepts & guided lab",
+"vi": "S3 cho lập trình viên: tải lên bằng SDK, presigned URL, multipart upload, CORS, S3 Object Lambda — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Generate a presigned PUT URL from code, upload a file with curl, then configure CORS so a browser page can upload directly",
+"vi": "Tạo presigned PUT URL bằng code, tải file lên bằng curl, rồi cấu hình CORS để trang web tải thẳng lên S3"
+},
+"topic": "dev-s3",
+"part": 1
+},
+{
+"day": 28,
+"week": 4,
+"domain": "review",
+"title": {
+"en": "Week 4 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 4 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 29,
+"week": 5,
+"domain": "dva-dev",
+"title": {
+"en": "S3 for developers: SDK uploads, presigned URLs, multipart upload, CORS, S3 Object Lambda — part 2: scenarios, troubleshooting & exam traps",
+"vi": "S3 cho lập trình viên: tải lên bằng SDK, presigned URL, multipart upload, CORS, S3 Object Lambda — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dev-s3",
+"part": 2
+},
+{
+"day": 30,
+"week": 5,
+"domain": "dva-dev",
+"title": {
+"en": "Amazon SQS: standard vs FIFO, visibility timeout, DLQ, long polling — part 1: concepts & guided lab",
+"vi": "Amazon SQS: standard vs FIFO, visibility timeout, DLQ, long polling — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a queue with a dead-letter queue, make a message fail 3 times and redrive it",
+"vi": "Tạo queue có dead-letter queue, cho một message lỗi 3 lần và redrive nó"
+},
+"topic": "sqs",
+"part": 1
+},
+{
+"day": 31,
+"week": 5,
+"domain": "dva-dev",
+"title": {
+"en": "Amazon SQS: standard vs FIFO, visibility timeout, DLQ, long polling — part 2: design scenarios, limits & exam traps",
+"vi": "Amazon SQS: standard vs FIFO, visibility timeout, DLQ, long polling — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "sqs",
+"part": 2
+},
+{
+"day": 32,
+"week": 5,
+"domain": "dva-dev",
+"title": {
+"en": "SNS fan-out and Amazon EventBridge (rules, buses, Pipes, Scheduler) — part 1: concepts & guided lab",
+"vi": "SNS fan-out và Amazon EventBridge (rule, bus, Pipes, Scheduler) — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Fan out one SNS topic to two SQS queues, then route an EventBridge rule to the topic",
+"vi": "Fan out một SNS topic tới hai SQS queue, rồi định tuyến một EventBridge rule tới topic"
+},
+"topic": "sns-eventbridge",
+"part": 1
+},
+{
+"day": 33,
+"week": 5,
+"domain": "dva-dev",
+"title": {
+"en": "SNS fan-out and Amazon EventBridge (rules, buses, Pipes, Scheduler) — part 2: design scenarios, limits & exam traps",
+"vi": "SNS fan-out và Amazon EventBridge (rule, bus, Pipes, Scheduler) — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "sns-eventbridge",
+"part": 2
+},
+{
+"day": 34,
+"week": 5,
+"domain": "dva-dev",
+"title": {
+"en": "Orchestration: Step Functions, AppSync, Amazon MQ — part 1: concepts & guided lab",
+"vi": "Điều phối: Step Functions, AppSync, Amazon MQ — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Build a Step Functions state machine with Retry and Catch around a failing Lambda",
+"vi": "Dựng state machine Step Functions có Retry và Catch quanh một Lambda bị lỗi"
+},
+"topic": "stepfn",
+"part": 1
+},
+{
+"day": 35,
+"week": 5,
+"domain": "review",
+"title": {
+"en": "Week 5 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 5 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 36,
+"week": 6,
+"domain": "dva-dev",
+"title": {
+"en": "Orchestration: Step Functions, AppSync, Amazon MQ — part 2: design scenarios, limits & exam traps",
+"vi": "Điều phối: Step Functions, AppSync, Amazon MQ — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "stepfn",
+"part": 2
+},
+{
+"day": 37,
+"week": 6,
+"domain": "dva-dev",
+"title": {
+"en": "Streaming: Kinesis Data Streams vs Data Firehose vs MSK — part 1: concepts & guided lab",
+"vi": "Streaming: Kinesis Data Streams vs Data Firehose vs MSK — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Send test records through Data Firehose into S3 and read the delivered files",
+"vi": "Gửi bản ghi thử qua Data Firehose vào S3 và đọc các file được giao"
+},
+"topic": "streaming",
+"part": 1
+},
+{
+"day": 38,
+"week": 6,
+"domain": "dva-dev",
+"title": {
+"en": "Streaming: Kinesis Data Streams vs Data Firehose vs MSK — part 2: design scenarios, limits & exam traps",
+"vi": "Streaming: Kinesis Data Streams vs Data Firehose vs MSK — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "streaming",
+"part": 2
+},
+{
+"day": 39,
+"week": 6,
+"domain": "dva-dev",
+"title": {
+"en": "Caching: ElastiCache (Redis OSS / Valkey vs Memcached), lazy loading vs write-through — part 1: concepts & guided lab",
+"vi": "Caching: ElastiCache (Redis OSS / Valkey vs Memcached), lazy loading vs write-through — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Scenario practice: pick the cache engine and strategy for 6 workloads",
+"vi": "Luyện tình huống: chọn engine cache và chiến lược cho 6 workload"
+},
+"topic": "elasticache",
+"part": 1
+},
+{
+"day": 40,
+"week": 6,
+"domain": "dva-dev",
+"title": {
+"en": "Caching: ElastiCache (Redis OSS / Valkey vs Memcached), lazy loading vs write-through — part 2: design scenarios, limits & exam traps",
+"vi": "Caching: ElastiCache (Redis OSS / Valkey vs Memcached), lazy loading vs write-through — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "elasticache",
+"part": 2
+},
+{
+"day": 41,
+"week": 6,
+"domain": "dva-dev",
+"title": {
+"en": "AppSync GraphQL and Amplify for web and mobile developers — part 1: concepts & guided lab",
+"vi": "AppSync GraphQL và Amplify cho lập trình viên web và mobile — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create an AppSync API with a DynamoDB resolver and run a query, a mutation and a subscription in the console",
+"vi": "Tạo AppSync API với resolver DynamoDB, chạy một query, một mutation và một subscription trong console"
+},
+"topic": "dev-appsync",
+"part": 1
+},
+{
+"day": 42,
+"week": 6,
+"domain": "review",
+"title": {
+"en": "Week 6 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 6 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 43,
+"week": 7,
+"domain": "dva-dev",
+"title": {
+"en": "AppSync GraphQL and Amplify for web and mobile developers — part 2: scenarios, troubleshooting & exam traps",
+"vi": "AppSync GraphQL và Amplify cho lập trình viên web và mobile — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dev-appsync",
+"part": 2
+},
+{
+"day": 44,
+"week": 7,
+"domain": "dva-deploy",
+"title": {
+"en": "Containers: ECS on EC2 vs Fargate, EKS, ECR, App Runner — part 1: concepts & guided lab",
+"vi": "Container: ECS trên EC2 vs Fargate, EKS, ECR, App Runner — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Push an image to ECR and run it as an ECS Fargate service behind an ALB, then delete it",
+"vi": "⚠ Đẩy image lên ECR và chạy nó thành ECS Fargate service sau ALB, rồi xoá"
+},
+"topic": "containers",
+"part": 1
+},
+{
+"day": 45,
+"week": 7,
+"domain": "dva-deploy",
+"title": {
+"en": "Containers: ECS on EC2 vs Fargate, EKS, ECR, App Runner — part 2: design scenarios, limits & exam traps",
+"vi": "Container: ECS trên EC2 vs Fargate, EKS, ECR, App Runner — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "containers",
+"part": 2
+},
+{
+"day": 46,
+"week": 7,
+"domain": "dva-deploy",
+"title": {
+"en": "AWS SAM and AWS CDK: serverless templates, sam local, cdk synth and deploy — part 1: concepts & guided lab",
+"vi": "AWS SAM và AWS CDK: template serverless, sam local, cdk synth và deploy — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a SAM app with sam init, test it with sam local invoke, deploy it with sam deploy --guided, then rebuild the same stack in CDK and delete both",
+"vi": "Tạo app SAM bằng sam init, thử bằng sam local invoke, deploy bằng sam deploy --guided, rồi dựng lại stack đó bằng CDK và xoá cả hai"
+},
+"topic": "sam-cdk",
+"part": 1
+},
+{
+"day": 47,
+"week": 7,
+"domain": "dva-deploy",
+"title": {
+"en": "AWS SAM and AWS CDK: serverless templates, sam local, cdk synth and deploy — part 2: scenarios, troubleshooting & exam traps",
+"vi": "AWS SAM và AWS CDK: template serverless, sam local, cdk synth và deploy — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "sam-cdk",
+"part": 2
+},
+{
+"day": 48,
+"week": 7,
+"domain": "dva-deploy",
+"title": {
+"en": "Infrastructure as Code for architects: CloudFormation stacks, StackSets, drift, Beanstalk — part 1: concepts & guided lab",
+"vi": "IaC cho kiến trúc sư: CloudFormation stack, StackSets, drift, Beanstalk — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Deploy a VPC + EC2 stack, change a resource by hand, detect drift, then delete the stack",
+"vi": "Triển khai stack VPC + EC2, sửa tay một tài nguyên, phát hiện drift, rồi xoá stack"
+},
+"topic": "iac",
+"part": 1
+},
+{
+"day": 49,
+"week": 7,
+"domain": "review",
+"title": {
+"en": "Week 7 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 7 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 50,
+"week": 8,
+"domain": "dva-deploy",
+"title": {
+"en": "Infrastructure as Code for architects: CloudFormation stacks, StackSets, drift, Beanstalk — part 2: design scenarios, limits & exam traps",
+"vi": "IaC cho kiến trúc sư: CloudFormation stack, StackSets, drift, Beanstalk — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "iac",
+"part": 2
+},
+{
+"day": 51,
+"week": 8,
+"domain": "dva-deploy",
+"title": {
+"en": "Elastic Beanstalk for developers: environments, platforms, .ebextensions, deployment policies — part 1: concepts & guided lab",
+"vi": "Elastic Beanstalk cho lập trình viên: environment, platform, .ebextensions, deployment policy — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Deploy a sample app to Elastic Beanstalk, switch the deployment policy to immutable, redeploy, then terminate the environment",
+"vi": "⚠ Deploy app mẫu lên Elastic Beanstalk, đổi deployment policy sang immutable, deploy lại, rồi terminate environment"
+},
+"topic": "beanstalk",
+"part": 1
+},
+{
+"day": 52,
+"week": 8,
+"domain": "dva-deploy",
+"title": {
+"en": "Elastic Beanstalk for developers: environments, platforms, .ebextensions, deployment policies — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Elastic Beanstalk cho lập trình viên: environment, platform, .ebextensions, deployment policy — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "beanstalk",
+"part": 2
+},
+{
+"day": 53,
+"week": 8,
+"domain": "dva-deploy",
+"title": {
+"en": "Continuous integration with CodeBuild: buildspec.yml, artifacts, caching, environment variables, test reports, Git sources — part 1: concepts & guided lab",
+"vi": "Tích hợp liên tục với CodeBuild: buildspec.yml, artifact, cache, biến môi trường, báo cáo test, nguồn Git — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a CodeBuild project from a GitHub repository with a buildspec that runs unit tests and publishes a test report",
+"vi": "Tạo project CodeBuild từ một repo GitHub với buildspec chạy unit test và xuất báo cáo test"
+},
+"topic": "cicd-build",
+"part": 1
+},
+{
+"day": 54,
+"week": 8,
+"domain": "dva-deploy",
+"title": {
+"en": "Continuous integration with CodeBuild: buildspec.yml, artifacts, caching, environment variables, test reports, Git sources — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Tích hợp liên tục với CodeBuild: buildspec.yml, artifact, cache, biến môi trường, báo cáo test, nguồn Git — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cicd-build",
+"part": 2
+},
+{
+"day": 55,
+"week": 8,
+"domain": "dva-deploy",
+"title": {
+"en": "CodeDeploy: appspec, lifecycle hooks, EC2/on-premises, Lambda and ECS deployments, automatic rollback — part 1: concepts & guided lab",
+"vi": "CodeDeploy: appspec, lifecycle hook, triển khai cho EC2/on-premises, Lambda và ECS, tự động rollback — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Deploy a new Lambda version with CodeDeploy using Canary10Percent5Minutes and a CloudWatch alarm that rolls back automatically",
+"vi": "Triển khai phiên bản Lambda mới bằng CodeDeploy với Canary10Percent5Minutes và một CloudWatch alarm để tự rollback"
+},
+"topic": "cicd-deploy",
+"part": 1
+},
+{
+"day": 56,
+"week": 8,
+"domain": "review",
+"title": {
+"en": "Week 8 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 8 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 57,
+"week": 9,
+"domain": "dva-deploy",
+"title": {
+"en": "CodeDeploy: appspec, lifecycle hooks, EC2/on-premises, Lambda and ECS deployments, automatic rollback — part 2: scenarios, troubleshooting & exam traps",
+"vi": "CodeDeploy: appspec, lifecycle hook, triển khai cho EC2/on-premises, Lambda và ECS, tự động rollback — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cicd-deploy",
+"part": 2
+},
+{
+"day": 58,
+"week": 9,
+"domain": "dva-deploy",
+"title": {
+"en": "CodePipeline: stages, actions, manual approvals, artifacts, triggers — part 1: concepts & guided lab",
+"vi": "CodePipeline: stage, action, phê duyệt thủ công, artifact, trigger — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Build a pipeline GitHub → CodeBuild → manual approval → deploy, push a commit and follow it through every stage",
+"vi": "Dựng pipeline GitHub → CodeBuild → phê duyệt thủ công → deploy, đẩy một commit và theo dõi nó qua từng stage"
+},
+"topic": "cicd-pipeline",
+"part": 1
+},
+{
+"day": 59,
+"week": 9,
+"domain": "dva-deploy",
+"title": {
+"en": "CodePipeline: stages, actions, manual approvals, artifacts, triggers — part 2: scenarios, troubleshooting & exam traps",
+"vi": "CodePipeline: stage, action, phê duyệt thủ công, artifact, trigger — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cicd-pipeline",
+"part": 2
+},
+{
+"day": 60,
+"week": 9,
+"domain": "dva-deploy",
+"title": {
+"en": "Deployment strategies: rolling, blue/green, canary (CodeDeploy, ECS, Lambda aliases) — part 1: concepts & guided lab",
+"vi": "Chiến lược triển khai: rolling, blue/green, canary (CodeDeploy, ECS, Lambda alias) — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Shift 10% of traffic to a new Lambda version with a weighted alias, then roll back",
+"vi": "Chuyển 10% lưu lượng sang version Lambda mới bằng alias có trọng số, rồi rollback"
+},
+"topic": "deploy-strategies",
+"part": 1
+},
+{
+"day": 61,
+"week": 9,
+"domain": "dva-deploy",
+"title": {
+"en": "Deployment strategies: rolling, blue/green, canary (CodeDeploy, ECS, Lambda aliases) — part 2: design scenarios, limits & exam traps",
+"vi": "Chiến lược triển khai: rolling, blue/green, canary (CodeDeploy, ECS, Lambda alias) — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "deploy-strategies",
+"part": 2
+},
+{
+"day": 62,
+"week": 9,
+"domain": "dva-trouble",
+"title": {
+"en": "Observability: CloudWatch metrics, alarms, Logs Insights, composite alarms, X-Ray — part 1: concepts & guided lab",
+"vi": "Quan sát hệ thống: CloudWatch metric, alarm, Logs Insights, composite alarm, X-Ray — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a composite alarm from two alarms and a Logs Insights query for errors",
+"vi": "Tạo composite alarm từ hai alarm và một truy vấn Logs Insights tìm lỗi"
+},
+"topic": "observability",
+"part": 1
+},
+{
+"day": 63,
+"week": 9,
+"domain": "review",
+"title": {
+"en": "Week 9 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 9 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 64,
+"week": 10,
+"domain": "dva-trouble",
+"title": {
+"en": "Observability: CloudWatch metrics, alarms, Logs Insights, composite alarms, X-Ray — part 2: design scenarios, limits & exam traps",
+"vi": "Quan sát hệ thống: CloudWatch metric, alarm, Logs Insights, composite alarm, X-Ray — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "observability",
+"part": 2
+},
+{
+"day": 65,
+"week": 10,
+"domain": "dva-trouble",
+"title": {
+"en": "Instrumenting code: X-Ray and OpenTelemetry (ADOT), segments, annotations, sampling, CloudWatch embedded metrics — part 1: concepts & guided lab",
+"vi": "Gắn đo lường vào code: X-Ray và OpenTelemetry (ADOT), segment, annotation, sampling, CloudWatch embedded metrics — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Turn on tracing for a Lambda function behind API Gateway, add an annotation, and find the slowest call in the X-Ray trace map",
+"vi": "Bật tracing cho hàm Lambda sau API Gateway, thêm một annotation, và tìm lời gọi chậm nhất trên X-Ray trace map"
+},
+"topic": "dev-xray",
+"part": 1
+},
+{
+"day": 66,
+"week": 10,
+"domain": "dva-trouble",
+"title": {
+"en": "Instrumenting code: X-Ray and OpenTelemetry (ADOT), segments, annotations, sampling, CloudWatch embedded metrics — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Gắn đo lường vào code: X-Ray và OpenTelemetry (ADOT), segment, annotation, sampling, CloudWatch embedded metrics — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dev-xray",
+"part": 2
+},
+{
+"day": 67,
+"week": 10,
+"domain": "dva-trouble",
+"title": {
+"en": "Troubleshooting & optimization: throttling (429), retries with exponential backoff and jitter, Lambda timeout and memory tuning, Logs Insights — part 1: concepts & guided lab",
+"vi": "Xử lý sự cố & tối ưu: throttling (429), retry với exponential backoff và jitter, chỉnh timeout và bộ nhớ Lambda, Logs Insights — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Cause a throttling error on purpose, add retries with backoff, tune a Lambda function's memory with the results, and write a Logs Insights query that counts errors per minute",
+"vi": "Cố tình gây lỗi throttling, thêm retry với backoff, chỉnh bộ nhớ Lambda theo kết quả đo, và viết truy vấn Logs Insights đếm lỗi theo phút"
+},
+"topic": "dev-trouble",
+"part": 1
+},
+{
+"day": 68,
+"week": 10,
+"domain": "dva-trouble",
+"title": {
+"en": "Troubleshooting & optimization: throttling (429), retries with exponential backoff and jitter, Lambda timeout and memory tuning, Logs Insights — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Xử lý sự cố & tối ưu: throttling (429), retry với exponential backoff và jitter, chỉnh timeout và bộ nhớ Lambda, Logs Insights — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dev-trouble",
+"part": 2
+},
+{
+"day": 69,
+"week": 10,
+"domain": "dva-dev",
+"title": {
+"en": "Domain practice set: Development with AWS Services (30 questions)",
+"vi": "Bộ luyện domain: Phát triển với dịch vụ AWS (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 70,
+"week": 10,
+"domain": "review",
+"title": {
+"en": "Week 10 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 10 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 71,
+"week": 11,
+"domain": "dva-sec",
+"title": {
+"en": "Domain practice set: Security (30 questions)",
+"vi": "Bộ luyện domain: Bảo mật (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 72,
+"week": 11,
+"domain": "dva-deploy",
+"title": {
+"en": "Domain practice set: Deployment (30 questions)",
+"vi": "Bộ luyện domain: Triển khai (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 73,
+"week": 11,
+"domain": "dva-trouble",
+"title": {
+"en": "Domain practice set: Troubleshooting and Optimization (30 questions)",
+"vi": "Bộ luyện domain: Xử lý sự cố và tối ưu (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 74,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Mock exam 1 (65 questions, 130 minutes)",
+"vi": "Thi thử 1 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 75,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Mock 1 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 1: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 76,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Mock exam 2 (65 questions, 130 minutes)",
+"vi": "Thi thử 2 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 77,
+"week": 11,
+"domain": "review",
+"title": {
+"en": "Week 11 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 11 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 78,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock 2 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 2: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 79,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Weak-area review: the services you still mix up",
+"vi": "Ôn phần yếu: các dịch vụ bạn vẫn còn nhầm"
+},
+"lab": {
+"en": "Make flashcards for every pair you confused in the last two mocks",
+"vi": "Làm flashcard cho mọi cặp đã nhầm trong hai đề gần nhất"
+}
+},
+{
+"day": 80,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock exam 3 (65 questions, 130 minutes)",
+"vi": "Thi thử 3 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 81,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock 3 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 3: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 82,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock exam 4 (65 questions, 130 minutes)",
+"vi": "Thi thử 4 (65 câu, 130 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 83,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock 4 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 4: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 84,
+"week": 12,
+"domain": "review",
+"title": {
+"en": "Week 12 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 12 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 85,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Key numbers & limits summary sheet",
+"vi": "Bảng tóm tắt các con số & giới hạn quan trọng"
+},
+"lab": {
+"en": "One page: quotas, timeouts, sizes and retention periods this exam uses",
+"vi": "Một trang: quota, timeout, kích thước và thời gian lưu mà đề hay dùng"
+}
+},
+{
+"day": 86,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Exam-day strategy and booking",
+"vi": "Chiến lược ngày thi và đặt lịch"
+},
+"lab": {
+"en": "Book the exam (Pearson VUE), check your ID and plan time: about 120 seconds per question",
+"vi": "Đặt lịch thi (Pearson VUE), kiểm tra giấy tờ và chia thời gian: khoảng 120 giây mỗi câu"
+}
+},
+{
+"day": 87,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Exam day: light review & take DVA-C02",
+"vi": "Ngày thi: ôn nhẹ & thi DVA-C02"
+},
+"lab": {
+"en": "Read your summary sheet once, then pass the exam (720/1000)",
+"vi": "Đọc bảng tóm tắt một lần, rồi đi thi và đậu (720/1000)"
+}
+}
+]

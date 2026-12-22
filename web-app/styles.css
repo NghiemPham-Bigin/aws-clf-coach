@@ -316,3 +316,27 @@ footer .wrap{padding-bottom:84px}
 .gamecta .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary)}
 .gamecta b{color:var(--ink)}.gamecta p{margin:2px 0 10px;color:var(--mute);font-size:14px}
 .gamecta .btn{margin:0 8px 8px 0}
+
+/* ---------- many courses, shared lessons ---------- */
+.courses{gap:14px 18px;align-items:flex-start}
+.cgrp{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.cgrp .clv{flex-basis:100%;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mute)}
+.card.shared{display:flex;gap:16px;align-items:flex-start}
+.card.shared .ic,.crbox .ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--tint);color:var(--primary)}
+.card.shared h3{margin:4px 0 6px}
+.card.shared p{margin:0;color:var(--mute)}
+.card.shared p b{color:var(--ink);font-weight:600}
+.crbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 18px;padding:14px 16px;border:1px dashed var(--primary);border-radius:16px;background:color-mix(in srgb,var(--tint) 60%,transparent)}
+.crbox>div{flex:1 1 240px;min-width:0}
+.crbox b{display:block;margin:2px 0}
+.crbox p{margin:0;color:var(--mute);font-size:14px}
+.cell.cr:not(.done){background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,transparent) 0 4px,transparent 4px 8px);border-style:dashed}
+.cell .i{width:12px;height:12px}
+.legend .lcr{display:inline-flex;align-items:center;gap:6px}
+.legend .lcr::before{display:none}
+.legend .lcr .i{width:14px;height:14px}
+#list .crs{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:12px;color:var(--primary)}
+#list .crs .i{width:12px;height:12px}
+.cell.cr .i{margin-left:auto;opacity:.7}
+.card.shared{padding:22px 24px}
+@media(max-width:520px){.cgrp{width:100%}.cgrp a{flex:1 1 calc(50% - 4px);min-width:0;padding:8px 12px}.courses a b{white-space:nowrap}}

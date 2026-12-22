@@ -1,0 +1,1127 @@
+[
+{
+"day": 1,
+"week": 1,
+"domain": "exam",
+"title": {
+"en": "SCS-C03 exam guide, question style & a security engineer's threat model",
+"vi": "Đề cương SCS-C03, dạng câu hỏi & mô hình mối đe doạ của kỹ sư bảo mật"
+},
+"lab": {
+"en": "Write a one-page threat model (STRIDE) for a web app on AWS and list the AWS service that answers each threat",
+"vi": "Viết mô hình mối đe doạ một trang (STRIDE) cho một web app trên AWS và ghi dịch vụ AWS xử lý từng mối đe doạ"
+}
+},
+{
+"day": 2,
+"week": 1,
+"domain": "scs-det",
+"title": {
+"en": "Threat detection: GuardDuty, Inspector, Macie, Security Hub, Detective — part 1: concepts & guided lab",
+"vi": "Phát hiện mối đe doạ: GuardDuty, Inspector, Macie, Security Hub, Detective — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Enable GuardDuty (trial), generate sample findings and send high-severity ones to SNS via EventBridge",
+"vi": "Bật GuardDuty (dùng thử), tạo finding mẫu và gửi finding mức cao tới SNS qua EventBridge"
+},
+"topic": "threat-detect",
+"part": 1
+},
+{
+"day": 3,
+"week": 1,
+"domain": "scs-det",
+"title": {
+"en": "Threat detection: GuardDuty, Inspector, Macie, Security Hub, Detective — part 2: design scenarios, limits & exam traps",
+"vi": "Phát hiện mối đe doạ: GuardDuty, Inspector, Macie, Security Hub, Detective — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "threat-detect",
+"part": 2
+},
+{
+"day": 4,
+"week": 1,
+"domain": "scs-det",
+"title": {
+"en": "Detection at scale: GuardDuty across an organization, delegated administrator, Security Lake, Detective investigations — part 1: concepts & guided lab",
+"vi": "Phát hiện quy mô lớn: GuardDuty cho cả organization, delegated administrator, Security Lake, điều tra bằng Detective — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Turn on GuardDuty with sample findings, make one account the delegated administrator, and trace a sample finding in Detective",
+"vi": "Bật GuardDuty và tạo sample finding, đặt một tài khoản làm delegated administrator, và lần theo một finding mẫu trong Detective"
+},
+"topic": "detect-scale",
+"part": 1
+},
+{
+"day": 5,
+"week": 1,
+"domain": "scs-det",
+"title": {
+"en": "Detection at scale: GuardDuty across an organization, delegated administrator, Security Lake, Detective investigations — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Phát hiện quy mô lớn: GuardDuty cho cả organization, delegated administrator, Security Lake, điều tra bằng Detective — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "detect-scale",
+"part": 2
+},
+{
+"day": 6,
+"week": 1,
+"domain": "scs-det",
+"title": {
+"en": "Security logging architecture: a log archive account, CloudTrail Lake, S3 Object Lock for logs, Athena queries — part 1: concepts & guided lab",
+"vi": "Kiến trúc log bảo mật: tài khoản log archive, CloudTrail Lake, S3 Object Lock cho log, truy vấn bằng Athena — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Send CloudTrail to a bucket with Object Lock in another account, then find every ConsoleLogin without MFA with an Athena or CloudTrail Lake query",
+"vi": "Gửi CloudTrail vào bucket có Object Lock ở tài khoản khác, rồi tìm mọi ConsoleLogin không có MFA bằng truy vấn Athena hoặc CloudTrail Lake"
+},
+"topic": "log-arch",
+"part": 1
+},
+{
+"day": 7,
+"week": 1,
+"domain": "review",
+"title": {
+"en": "Week 1 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 1 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 8,
+"week": 2,
+"domain": "scs-det",
+"title": {
+"en": "Security logging architecture: a log archive account, CloudTrail Lake, S3 Object Lock for logs, Athena queries — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Kiến trúc log bảo mật: tài khoản log archive, CloudTrail Lake, S3 Object Lock cho log, truy vấn bằng Athena — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "log-arch",
+"part": 2
+},
+{
+"day": 9,
+"week": 2,
+"domain": "scs-det",
+"title": {
+"en": "Auditing: CloudTrail (organization trails, data events), AWS Config rules and remediation — part 1: concepts & guided lab",
+"vi": "Kiểm toán: CloudTrail (organization trail, data event), AWS Config rule và khắc phục — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Add a Config rule for public S3 buckets with automatic remediation",
+"vi": "Thêm Config rule cho S3 bucket công khai với khắc phục tự động"
+},
+"topic": "cloudtrail-config",
+"part": 1
+},
+{
+"day": 10,
+"week": 2,
+"domain": "scs-det",
+"title": {
+"en": "Auditing: CloudTrail (organization trails, data events), AWS Config rules and remediation — part 2: design scenarios, limits & exam traps",
+"vi": "Kiểm toán: CloudTrail (organization trail, data event), AWS Config rule và khắc phục — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cloudtrail-config",
+"part": 2
+},
+{
+"day": 11,
+"week": 2,
+"domain": "scs-inc",
+"title": {
+"en": "Incident response playbooks: compromised EC2 instance, leaked access keys, exposed S3 data; isolation and forensics — part 1: concepts & guided lab",
+"vi": "Playbook ứng phó sự cố: EC2 bị chiếm quyền, access key bị lộ, dữ liệu S3 bị công khai; cô lập và điều tra — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Practise isolating an instance: swap in a no-traffic security group, snapshot its EBS volume, tag it for forensics, and disable a test access key",
+"vi": "Tập cô lập một instance: đổi sang security group chặn mọi traffic, snapshot ổ EBS, gắn tag điều tra, và vô hiệu hoá một access key thử"
+},
+"topic": "ir-playbooks",
+"part": 1
+},
+{
+"day": 12,
+"week": 2,
+"domain": "scs-inc",
+"title": {
+"en": "Incident response playbooks: compromised EC2 instance, leaked access keys, exposed S3 data; isolation and forensics — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Playbook ứng phó sự cố: EC2 bị chiếm quyền, access key bị lộ, dữ liệu S3 bị công khai; cô lập và điều tra — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ir-playbooks",
+"part": 2
+},
+{
+"day": 13,
+"week": 2,
+"domain": "scs-inc",
+"title": {
+"en": "Automated remediation: EventBridge rules, AWS Config remediation with SSM Automation, AWS Health events — part 1: concepts & guided lab",
+"vi": "Tự động khắc phục: rule EventBridge, Config remediation bằng SSM Automation, sự kiện AWS Health — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create an AWS Config rule for security groups that allow SSH from anywhere and fix them automatically with an SSM Automation document",
+"vi": "Tạo rule AWS Config cho security group mở SSH từ mọi nơi và tự sửa bằng một tài liệu SSM Automation"
+},
+"topic": "remediation",
+"part": 1
+},
+{
+"day": 14,
+"week": 2,
+"domain": "review",
+"title": {
+"en": "Week 2 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 2 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 15,
+"week": 3,
+"domain": "scs-inc",
+"title": {
+"en": "Automated remediation: EventBridge rules, AWS Config remediation with SSM Automation, AWS Health events — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Tự động khắc phục: rule EventBridge, Config remediation bằng SSM Automation, sự kiện AWS Health — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "remediation",
+"part": 2
+},
+{
+"day": 16,
+"week": 3,
+"domain": "scs-infra",
+"title": {
+"en": "Security groups vs NACLs, VPC Flow Logs, AWS Network Firewall — part 1: concepts & guided lab",
+"vi": "Security group vs NACL, VPC Flow Logs, AWS Network Firewall — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Enable VPC Flow Logs to CloudWatch Logs and find REJECT records with Logs Insights",
+"vi": "Bật VPC Flow Logs vào CloudWatch Logs và tìm bản ghi REJECT bằng Logs Insights"
+},
+"topic": "sg-nacl",
+"part": 1
+},
+{
+"day": 17,
+"week": 3,
+"domain": "scs-infra",
+"title": {
+"en": "Security groups vs NACLs, VPC Flow Logs, AWS Network Firewall — part 2: design scenarios, limits & exam traps",
+"vi": "Security group vs NACL, VPC Flow Logs, AWS Network Firewall — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "sg-nacl",
+"part": 2
+},
+{
+"day": 18,
+"week": 3,
+"domain": "scs-infra",
+"title": {
+"en": "VPC endpoints: gateway vs interface, PrivateLink, endpoint policies — part 1: concepts & guided lab",
+"vi": "VPC endpoint: gateway vs interface, PrivateLink, endpoint policy — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Let a private instance reach S3 through a gateway endpoint restricted by an endpoint policy",
+"vi": "Cho instance trong private subnet truy cập S3 qua gateway endpoint có endpoint policy giới hạn"
+},
+"topic": "vpc-endpoints",
+"part": 1
+},
+{
+"day": 19,
+"week": 3,
+"domain": "scs-infra",
+"title": {
+"en": "VPC endpoints: gateway vs interface, PrivateLink, endpoint policies — part 2: design scenarios, limits & exam traps",
+"vi": "VPC endpoint: gateway vs interface, PrivateLink, endpoint policy — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "vpc-endpoints",
+"part": 2
+},
+{
+"day": 20,
+"week": 3,
+"domain": "scs-infra",
+"title": {
+"en": "Network security deep dive: Network Firewall rules, Route 53 Resolver DNS Firewall, Verified Access, VPC Lattice auth policies — part 1: concepts & guided lab",
+"vi": "Bảo mật mạng chuyên sâu: rule Network Firewall, Route 53 Resolver DNS Firewall, Verified Access, auth policy của VPC Lattice — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Block a test domain with DNS Firewall and an outbound domain with a Network Firewall rule, prove both from an instance, then delete the firewall",
+"vi": "⚠ Chặn một domain thử bằng DNS Firewall và một domain đi ra bằng rule Network Firewall, kiểm chứng từ một instance, rồi xoá firewall"
+},
+"topic": "net-sec",
+"part": 1
+},
+{
+"day": 21,
+"week": 3,
+"domain": "review",
+"title": {
+"en": "Week 3 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 3 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 22,
+"week": 4,
+"domain": "scs-infra",
+"title": {
+"en": "Network security deep dive: Network Firewall rules, Route 53 Resolver DNS Firewall, Verified Access, VPC Lattice auth policies — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Bảo mật mạng chuyên sâu: rule Network Firewall, Route 53 Resolver DNS Firewall, Verified Access, auth policy của VPC Lattice — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "net-sec",
+"part": 2
+},
+{
+"day": 23,
+"week": 4,
+"domain": "scs-infra",
+"title": {
+"en": "Edge and network protection: AWS WAF, Shield Advanced, Firewall Manager — part 1: concepts & guided lab",
+"vi": "Bảo vệ edge và mạng: AWS WAF, Shield Advanced, Firewall Manager — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Attach a WAF web ACL with a rate-based rule to a CloudFront distribution",
+"vi": "Gắn WAF web ACL có rate-based rule vào một CloudFront distribution"
+},
+"topic": "waf-shield",
+"part": 1
+},
+{
+"day": 24,
+"week": 4,
+"domain": "scs-infra",
+"title": {
+"en": "Edge and network protection: AWS WAF, Shield Advanced, Firewall Manager — part 2: design scenarios, limits & exam traps",
+"vi": "Bảo vệ edge và mạng: AWS WAF, Shield Advanced, Firewall Manager — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "waf-shield",
+"part": 2
+},
+{
+"day": 25,
+"week": 4,
+"domain": "scs-infra",
+"title": {
+"en": "Compute and container security: EC2 hardening, IMDSv2, Inspector, patching, GuardDuty Runtime Monitoring, ECR scanning — part 1: concepts & guided lab",
+"vi": "Bảo mật compute và container: gia cố EC2, IMDSv2, Inspector, vá lỗi, GuardDuty Runtime Monitoring, quét ECR — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Require IMDSv2 on an instance, turn on Amazon Inspector for EC2 and ECR, and read the top finding with its fix",
+"vi": "Bắt buộc IMDSv2 cho một instance, bật Amazon Inspector cho EC2 và ECR, và đọc finding nghiêm trọng nhất cùng cách sửa"
+},
+"topic": "compute-sec",
+"part": 1
+},
+{
+"day": 26,
+"week": 4,
+"domain": "scs-infra",
+"title": {
+"en": "Compute and container security: EC2 hardening, IMDSv2, Inspector, patching, GuardDuty Runtime Monitoring, ECR scanning — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Bảo mật compute và container: gia cố EC2, IMDSv2, Inspector, vá lỗi, GuardDuty Runtime Monitoring, quét ECR — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "compute-sec",
+"part": 2
+},
+{
+"day": 27,
+"week": 4,
+"domain": "scs-iam",
+"title": {
+"en": "IAM deep dive: policy evaluation logic, identity vs resource policies, permission boundaries — part 1: concepts & guided lab",
+"vi": "IAM chuyên sâu: logic đánh giá policy, identity vs resource policy, permission boundary — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Attach a permissions boundary to an IAM user and prove with the policy simulator which actions are denied",
+"vi": "Gắn permissions boundary cho IAM user và chứng minh bằng policy simulator những action nào bị từ chối"
+},
+"topic": "iam-policy",
+"part": 1
+},
+{
+"day": 28,
+"week": 4,
+"domain": "review",
+"title": {
+"en": "Week 4 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 4 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 29,
+"week": 5,
+"domain": "scs-iam",
+"title": {
+"en": "IAM deep dive: policy evaluation logic, identity vs resource policies, permission boundaries — part 2: design scenarios, limits & exam traps",
+"vi": "IAM chuyên sâu: logic đánh giá policy, identity vs resource policy, permission boundary — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "iam-policy",
+"part": 2
+},
+{
+"day": 30,
+"week": 5,
+"domain": "scs-iam",
+"title": {
+"en": "IAM roles, STS AssumeRole, cross-account access, IAM Identity Center — part 1: concepts & guided lab",
+"vi": "IAM role, STS AssumeRole, truy cập chéo tài khoản, IAM Identity Center — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a role with a trust policy and assume it from the CLI with aws sts assume-role",
+"vi": "Tạo role với trust policy và assume nó từ CLI bằng aws sts assume-role"
+},
+"topic": "iam-roles",
+"part": 1
+},
+{
+"day": 31,
+"week": 5,
+"domain": "scs-iam",
+"title": {
+"en": "IAM roles, STS AssumeRole, cross-account access, IAM Identity Center — part 2: design scenarios, limits & exam traps",
+"vi": "IAM role, STS AssumeRole, truy cập chéo tài khoản, IAM Identity Center — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "iam-roles",
+"part": 2
+},
+{
+"day": 32,
+"week": 5,
+"domain": "scs-iam",
+"title": {
+"en": "IAM advanced: condition keys, ABAC, session policies, IAM Access Analyzer policy checks and unused access, Verified Permissions — part 1: concepts & guided lab",
+"vi": "IAM nâng cao: condition key, ABAC, session policy, kiểm tra policy và quyền không dùng bằng IAM Access Analyzer, Verified Permissions — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Write a policy with aws:SourceIp, aws:PrincipalTag and aws:MultiFactorAuthPresent conditions, validate it with Access Analyzer, and test it with the policy simulator",
+"vi": "Viết policy có điều kiện aws:SourceIp, aws:PrincipalTag và aws:MultiFactorAuthPresent, kiểm tra bằng Access Analyzer, và thử bằng policy simulator"
+},
+"topic": "iam-adv",
+"part": 1
+},
+{
+"day": 33,
+"week": 5,
+"domain": "scs-iam",
+"title": {
+"en": "IAM advanced: condition keys, ABAC, session policies, IAM Access Analyzer policy checks and unused access, Verified Permissions — part 2: scenarios, troubleshooting & exam traps",
+"vi": "IAM nâng cao: condition key, ABAC, session policy, kiểm tra policy và quyền không dùng bằng IAM Access Analyzer, Verified Permissions — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "iam-adv",
+"part": 2
+},
+{
+"day": 34,
+"week": 5,
+"domain": "scs-iam",
+"title": {
+"en": "Amazon Cognito: user pools vs identity pools, SAML/OIDC federation — part 1: concepts & guided lab",
+"vi": "Amazon Cognito: user pool vs identity pool, liên kết SAML/OIDC — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a user pool and an identity pool that gives signed-in users read access to one S3 prefix",
+"vi": "Tạo user pool và identity pool cho người dùng đã đăng nhập quyền đọc một prefix S3"
+},
+"topic": "cognito",
+"part": 1
+},
+{
+"day": 35,
+"week": 5,
+"domain": "review",
+"title": {
+"en": "Week 5 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 5 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 36,
+"week": 6,
+"domain": "scs-iam",
+"title": {
+"en": "Amazon Cognito: user pools vs identity pools, SAML/OIDC federation — part 2: design scenarios, limits & exam traps",
+"vi": "Amazon Cognito: user pool vs identity pool, liên kết SAML/OIDC — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cognito",
+"part": 2
+},
+{
+"day": 37,
+"week": 6,
+"domain": "scs-data",
+"title": {
+"en": "AWS KMS deep dive: key policies, envelope encryption, multi-Region keys, CloudHSM — part 1: concepts & guided lab",
+"vi": "AWS KMS chuyên sâu: key policy, envelope encryption, multi-Region key, CloudHSM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a customer managed key with a key policy and use it for SSE-KMS on an S3 bucket",
+"vi": "Tạo customer managed key có key policy và dùng nó cho SSE-KMS trên một S3 bucket"
+},
+"topic": "kms",
+"part": 1
+},
+{
+"day": 38,
+"week": 6,
+"domain": "scs-data",
+"title": {
+"en": "AWS KMS deep dive: key policies, envelope encryption, multi-Region keys, CloudHSM — part 2: design scenarios, limits & exam traps",
+"vi": "AWS KMS chuyên sâu: key policy, envelope encryption, multi-Region key, CloudHSM — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "kms",
+"part": 2
+},
+{
+"day": 39,
+"week": 6,
+"domain": "scs-data",
+"title": {
+"en": "KMS and CloudHSM advanced: grants, cross-account keys, rotation, imported key material, external key stores, multi-Region keys — part 1: concepts & guided lab",
+"vi": "KMS và CloudHSM nâng cao: grant, key chéo tài khoản, xoay vòng key, key material nhập từ ngoài, external key store, multi-Region key — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Share a KMS key with a second account through its key policy, use it there with a grant, and turn on automatic rotation",
+"vi": "Chia sẻ một KMS key cho tài khoản thứ hai qua key policy, dùng nó ở đó bằng grant, và bật xoay vòng tự động"
+},
+"topic": "kms-adv",
+"part": 1
+},
+{
+"day": 40,
+"week": 6,
+"domain": "scs-data",
+"title": {
+"en": "KMS and CloudHSM advanced: grants, cross-account keys, rotation, imported key material, external key stores, multi-Region keys — part 2: scenarios, troubleshooting & exam traps",
+"vi": "KMS và CloudHSM nâng cao: grant, key chéo tài khoản, xoay vòng key, key material nhập từ ngoài, external key store, multi-Region key — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "kms-adv",
+"part": 2
+},
+{
+"day": 41,
+"week": 6,
+"domain": "scs-data",
+"title": {
+"en": "S3 security: bucket policies, Block Public Access, presigned URLs, Object Lock, encryption — part 1: concepts & guided lab",
+"vi": "Bảo mật S3: bucket policy, Block Public Access, presigned URL, Object Lock, mã hoá — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Generate a presigned URL and write a bucket policy that denies uploads without encryption over TLS",
+"vi": "Tạo presigned URL và viết bucket policy từ chối upload không mã hoá hoặc không qua TLS"
+},
+"topic": "s3-security",
+"part": 1
+},
+{
+"day": 42,
+"week": 6,
+"domain": "review",
+"title": {
+"en": "Week 6 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 6 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 43,
+"week": 7,
+"domain": "scs-data",
+"title": {
+"en": "S3 security: bucket policies, Block Public Access, presigned URLs, Object Lock, encryption — part 2: design scenarios, limits & exam traps",
+"vi": "Bảo mật S3: bucket policy, Block Public Access, presigned URL, Object Lock, mã hoá — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "s3-security",
+"part": 2
+},
+{
+"day": 44,
+"week": 7,
+"domain": "scs-data",
+"title": {
+"en": "Database security: encryption at rest and in transit, IAM DB auth, Secrets Manager rotation — part 1: concepts & guided lab",
+"vi": "Bảo mật database: mã hoá at rest và in transit, IAM DB auth, xoay vòng bằng Secrets Manager — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Store database credentials in Secrets Manager with rotation and read them from the CLI",
+"vi": "Lưu thông tin đăng nhập database trong Secrets Manager có rotation và đọc từ CLI"
+},
+"topic": "db-security",
+"part": 1
+},
+{
+"day": 45,
+"week": 7,
+"domain": "scs-data",
+"title": {
+"en": "Database security: encryption at rest and in transit, IAM DB auth, Secrets Manager rotation — part 2: design scenarios, limits & exam traps",
+"vi": "Bảo mật database: mã hoá at rest và in transit, IAM DB auth, xoay vòng bằng Secrets Manager — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "db-security",
+"part": 2
+},
+{
+"day": 46,
+"week": 7,
+"domain": "scs-data",
+"title": {
+"en": "Secrets and certificates: ACM, Secrets Manager vs Parameter Store — part 1: concepts & guided lab",
+"vi": "Secret và chứng chỉ: ACM, Secrets Manager vs Parameter Store — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Store one value in Parameter Store and one in Secrets Manager; compare cost, rotation and access",
+"vi": "Lưu một giá trị trong Parameter Store và một trong Secrets Manager; so sánh chi phí, rotation và truy cập"
+},
+"topic": "secrets-certs",
+"part": 1
+},
+{
+"day": 47,
+"week": 7,
+"domain": "scs-data",
+"title": {
+"en": "Secrets and certificates: ACM, Secrets Manager vs Parameter Store — part 2: design scenarios, limits & exam traps",
+"vi": "Secret và chứng chỉ: ACM, Secrets Manager vs Parameter Store — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "secrets-certs",
+"part": 2
+},
+{
+"day": 48,
+"week": 7,
+"domain": "scs-data",
+"title": {
+"en": "Data protection architectures: encryption everywhere, data classification, least privilege at scale — part 1: concepts & guided lab",
+"vi": "Kiến trúc bảo vệ dữ liệu: mã hoá mọi nơi, phân loại dữ liệu, least privilege ở quy mô lớn — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Scenario practice: secure a 3-tier app end to end and list every control you used",
+"vi": "Luyện tình huống: bảo mật một app 3 tầng từ đầu đến cuối và liệt kê mọi biện pháp đã dùng"
+},
+"topic": "data-protection",
+"part": 1
+},
+{
+"day": 49,
+"week": 7,
+"domain": "review",
+"title": {
+"en": "Week 7 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 7 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 50,
+"week": 8,
+"domain": "scs-data",
+"title": {
+"en": "Data protection architectures: encryption everywhere, data classification, least privilege at scale — part 2: design scenarios, limits & exam traps",
+"vi": "Kiến trúc bảo vệ dữ liệu: mã hoá mọi nơi, phân loại dữ liệu, least privilege ở quy mô lớn — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "data-protection",
+"part": 2
+},
+{
+"day": 51,
+"week": 8,
+"domain": "scs-gov",
+"title": {
+"en": "Multi-account strategy: AWS Organizations, SCPs, Control Tower, RAM — part 1: concepts & guided lab",
+"vi": "Chiến lược nhiều tài khoản: AWS Organizations, SCP, Control Tower, RAM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create an organization with one member account and an SCP that denies all Regions except two",
+"vi": "Tạo organization với một tài khoản thành viên và một SCP chặn mọi Region trừ hai Region"
+},
+"topic": "multi-account",
+"part": 1
+},
+{
+"day": 52,
+"week": 8,
+"domain": "scs-gov",
+"title": {
+"en": "Multi-account strategy: AWS Organizations, SCPs, Control Tower, RAM — part 2: design scenarios, limits & exam traps",
+"vi": "Chiến lược nhiều tài khoản: AWS Organizations, SCP, Control Tower, RAM — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "multi-account",
+"part": 2
+},
+{
+"day": 53,
+"week": 8,
+"domain": "scs-gov",
+"title": {
+"en": "Governance at scale: Control Tower guardrails, SCP patterns, RAM sharing, tagging strategy",
+"vi": "Quản trị ở quy mô lớn: guardrail Control Tower, mẫu SCP, chia sẻ RAM, chiến lược tag"
+},
+"lab": {
+"en": "Design an OU structure with SCPs and shared VPC subnets for a 3-team company",
+"vi": "Thiết kế cấu trúc OU với SCP và subnet VPC dùng chung cho công ty có 3 nhóm"
+},
+"topic": "governance",
+"part": 1
+},
+{
+"day": 54,
+"week": 8,
+"domain": "scs-gov",
+"title": {
+"en": "Security governance: SCPs and resource control policies (RCPs), declarative policies, Control Tower controls, Audit Manager, AWS Artifact — part 1: concepts & guided lab",
+"vi": "Quản trị bảo mật: SCP và resource control policy (RCP), declarative policy, control của Control Tower, Audit Manager, AWS Artifact — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Write an RCP that blocks access to your S3 buckets from outside the organization, test it, and download one compliance report from AWS Artifact",
+"vi": "Viết một RCP chặn truy cập bucket S3 từ ngoài organization, kiểm tra nó, và tải một báo cáo tuân thủ từ AWS Artifact"
+},
+"topic": "gov-sec",
+"part": 1
+},
+{
+"day": 55,
+"week": 8,
+"domain": "scs-gov",
+"title": {
+"en": "Security governance: SCPs and resource control policies (RCPs), declarative policies, Control Tower controls, Audit Manager, AWS Artifact — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Quản trị bảo mật: SCP và resource control policy (RCP), declarative policy, control của Control Tower, Audit Manager, AWS Artifact — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "gov-sec",
+"part": 2
+},
+{
+"day": 56,
+"week": 8,
+"domain": "review",
+"title": {
+"en": "Week 8 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 8 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 57,
+"week": 9,
+"domain": "scs-gov",
+"title": {
+"en": "Compliance automation: Config conformance packs, Security Hub automation rules, Audit Manager, Control Tower controls — part 1: concepts & guided lab",
+"vi": "Tự động hoá tuân thủ: conformance pack của Config, automation rule của Security Hub, Audit Manager, control của Control Tower — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Deploy a Config conformance pack and add a Security Hub automation rule that suppresses one accepted finding with a note",
+"vi": "Triển khai một conformance pack của Config và thêm automation rule của Security Hub để bỏ qua một finding đã chấp nhận, có ghi chú"
+},
+"topic": "compliance-auto",
+"part": 1
+},
+{
+"day": 58,
+"week": 9,
+"domain": "scs-gov",
+"title": {
+"en": "Compliance automation: Config conformance packs, Security Hub automation rules, Audit Manager, Control Tower controls — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Tự động hoá tuân thủ: conformance pack của Config, automation rule của Security Hub, Audit Manager, control của Control Tower — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "compliance-auto",
+"part": 2
+},
+{
+"day": 59,
+"week": 9,
+"domain": "scs-det",
+"title": {
+"en": "Domain practice set: Detection (30 questions)",
+"vi": "Bộ luyện domain: Phát hiện (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 60,
+"week": 9,
+"domain": "scs-inc",
+"title": {
+"en": "Domain practice set: Incident Response (30 questions)",
+"vi": "Bộ luyện domain: Ứng phó sự cố (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 61,
+"week": 9,
+"domain": "scs-infra",
+"title": {
+"en": "Domain practice set: Infrastructure Security (30 questions)",
+"vi": "Bộ luyện domain: Bảo mật hạ tầng (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 62,
+"week": 9,
+"domain": "scs-iam",
+"title": {
+"en": "Domain practice set: Identity and Access Management (30 questions)",
+"vi": "Bộ luyện domain: Quản lý danh tính và truy cập (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 63,
+"week": 9,
+"domain": "review",
+"title": {
+"en": "Week 9 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 9 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 64,
+"week": 10,
+"domain": "scs-data",
+"title": {
+"en": "Domain practice set: Data Protection (30 questions)",
+"vi": "Bộ luyện domain: Bảo vệ dữ liệu (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 65,
+"week": 10,
+"domain": "scs-gov",
+"title": {
+"en": "Domain practice set: Security Foundations and Governance (30 questions)",
+"vi": "Bộ luyện domain: Nền tảng bảo mật và quản trị (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 66,
+"week": 10,
+"domain": "exam",
+"title": {
+"en": "Mock exam 1 (65 questions, 170 minutes)",
+"vi": "Thi thử 1 (65 câu, 170 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 67,
+"week": 10,
+"domain": "exam",
+"title": {
+"en": "Mock 1 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 1: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 68,
+"week": 10,
+"domain": "exam",
+"title": {
+"en": "Mock exam 2 (65 questions, 170 minutes)",
+"vi": "Thi thử 2 (65 câu, 170 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 69,
+"week": 10,
+"domain": "exam",
+"title": {
+"en": "Mock 2 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 2: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 70,
+"week": 10,
+"domain": "review",
+"title": {
+"en": "Week 10 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 10 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 71,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Weak-area review: the services you still mix up",
+"vi": "Ôn phần yếu: các dịch vụ bạn vẫn còn nhầm"
+},
+"lab": {
+"en": "Make flashcards for every pair you confused in the last two mocks",
+"vi": "Làm flashcard cho mọi cặp đã nhầm trong hai đề gần nhất"
+}
+},
+{
+"day": 72,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Mock exam 3 (65 questions, 170 minutes)",
+"vi": "Thi thử 3 (65 câu, 170 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 73,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Mock 3 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 3: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 74,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Mock exam 4 (65 questions, 170 minutes)",
+"vi": "Thi thử 4 (65 câu, 170 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 75,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Mock 4 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 4: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 76,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Key numbers & limits summary sheet",
+"vi": "Bảng tóm tắt các con số & giới hạn quan trọng"
+},
+"lab": {
+"en": "One page: quotas, timeouts, sizes and retention periods this exam uses",
+"vi": "Một trang: quota, timeout, kích thước và thời gian lưu mà đề hay dùng"
+}
+},
+{
+"day": 77,
+"week": 11,
+"domain": "review",
+"title": {
+"en": "Week 11 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 11 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 78,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Exam-day strategy and booking",
+"vi": "Chiến lược ngày thi và đặt lịch"
+},
+"lab": {
+"en": "Book the exam (Pearson VUE), check your ID and plan time: about 160 seconds per question",
+"vi": "Đặt lịch thi (Pearson VUE), kiểm tra giấy tờ và chia thời gian: khoảng 160 giây mỗi câu"
+}
+},
+{
+"day": 79,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Exam day: light review & take SCS-C03",
+"vi": "Ngày thi: ôn nhẹ & thi SCS-C03"
+},
+"lab": {
+"en": "Read your summary sheet once, then pass the exam (750/1000)",
+"vi": "Đọc bảng tóm tắt một lần, rồi đi thi và đậu (750/1000)"
+}
+}
+]

@@ -1,0 +1,1218 @@
+[
+{
+"day": 1,
+"week": 1,
+"domain": "exam",
+"title": {
+"en": "SAP-C02 exam guide: long scenarios, eliminating options & time management (75 questions, 180 minutes)",
+"vi": "Đề cương SAP-C02: câu tình huống dài, loại trừ đáp án & chia thời gian (75 câu, 180 phút)"
+},
+"lab": {
+"en": "Answer 5 long professional-level scenarios against the clock and write down, for each, the one requirement that decided it",
+"vi": "Làm 5 câu tình huống dài mức professional có bấm giờ và ghi lại, cho từng câu, yêu cầu quyết định đáp án"
+}
+},
+{
+"day": 2,
+"week": 1,
+"domain": "sap-org",
+"title": {
+"en": "Multi-account strategy: AWS Organizations, SCPs, Control Tower, RAM — part 1: concepts & guided lab",
+"vi": "Chiến lược nhiều tài khoản: AWS Organizations, SCP, Control Tower, RAM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create an organization with one member account and an SCP that denies all Regions except two",
+"vi": "Tạo organization với một tài khoản thành viên và một SCP chặn mọi Region trừ hai Region"
+},
+"topic": "multi-account",
+"part": 1
+},
+{
+"day": 3,
+"week": 1,
+"domain": "sap-org",
+"title": {
+"en": "Multi-account strategy: AWS Organizations, SCPs, Control Tower, RAM — part 2: design scenarios, limits & exam traps",
+"vi": "Chiến lược nhiều tài khoản: AWS Organizations, SCP, Control Tower, RAM — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "multi-account",
+"part": 2
+},
+{
+"day": 4,
+"week": 1,
+"domain": "sap-org",
+"title": {
+"en": "Governance at scale: Control Tower guardrails, SCP patterns, RAM sharing, tagging strategy",
+"vi": "Quản trị ở quy mô lớn: guardrail Control Tower, mẫu SCP, chia sẻ RAM, chiến lược tag"
+},
+"lab": {
+"en": "Design an OU structure with SCPs and shared VPC subnets for a 3-team company",
+"vi": "Thiết kế cấu trúc OU với SCP và subnet VPC dùng chung cho công ty có 3 nhóm"
+},
+"topic": "governance",
+"part": 1
+},
+{
+"day": 5,
+"week": 1,
+"domain": "sap-org",
+"title": {
+"en": "Identity at scale: IAM Identity Center with an external IdP, permission sets, ABAC with session tags, cross-account access patterns — part 1: concepts & guided lab",
+"vi": "Danh tính quy mô lớn: IAM Identity Center với IdP bên ngoài, permission set, ABAC với session tag, các mẫu truy cập chéo tài khoản — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create two permission sets in IAM Identity Center and an ABAC policy that only allows access to resources with the user's project tag",
+"vi": "Tạo hai permission set trong IAM Identity Center và một policy ABAC chỉ cho truy cập tài nguyên có tag project của người dùng"
+},
+"topic": "identity-scale",
+"part": 1
+},
+{
+"day": 6,
+"week": 1,
+"domain": "sap-org",
+"title": {
+"en": "Identity at scale: IAM Identity Center with an external IdP, permission sets, ABAC with session tags, cross-account access patterns — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Danh tính quy mô lớn: IAM Identity Center với IdP bên ngoài, permission set, ABAC với session tag, các mẫu truy cập chéo tài khoản — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "identity-scale",
+"part": 2
+},
+{
+"day": 7,
+"week": 1,
+"domain": "review",
+"title": {
+"en": "Week 1 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 1 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 8,
+"week": 2,
+"domain": "sap-org",
+"title": {
+"en": "Multi-account networking: Transit Gateway hub-and-spoke, centralized egress and inspection, shared VPCs with RAM, VPC IPAM — part 1: concepts & guided lab",
+"vi": "Mạng nhiều tài khoản: Transit Gateway hub-and-spoke, egress và kiểm tra tập trung, shared VPC qua RAM, VPC IPAM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Connect two VPCs in two accounts through a Transit Gateway with a shared egress VPC, test the routes, then delete the attachments",
+"vi": "⚠ Nối hai VPC ở hai tài khoản qua Transit Gateway với một VPC egress dùng chung, kiểm tra route, rồi xoá các attachment"
+},
+"topic": "net-scale",
+"part": 1
+},
+{
+"day": 9,
+"week": 2,
+"domain": "sap-org",
+"title": {
+"en": "Multi-account networking: Transit Gateway hub-and-spoke, centralized egress and inspection, shared VPCs with RAM, VPC IPAM — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Mạng nhiều tài khoản: Transit Gateway hub-and-spoke, egress và kiểm tra tập trung, shared VPC qua RAM, VPC IPAM — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "net-scale",
+"part": 2
+},
+{
+"day": 10,
+"week": 2,
+"domain": "sap-org",
+"title": {
+"en": "Hybrid connectivity: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — part 1: concepts & guided lab",
+"vi": "Kết nối hybrid: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Peer two VPCs, add routes both ways and test connectivity between instances",
+"vi": "Peer hai VPC, thêm route hai chiều và kiểm tra kết nối giữa các instance"
+},
+"topic": "hybrid-net",
+"part": 1
+},
+{
+"day": 11,
+"week": 2,
+"domain": "sap-org",
+"title": {
+"en": "Hybrid connectivity: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — part 2: design scenarios, limits & exam traps",
+"vi": "Kết nối hybrid: VPC peering, Transit Gateway, Site-to-Site VPN, Direct Connect — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "hybrid-net",
+"part": 2
+},
+{
+"day": 12,
+"week": 2,
+"domain": "sap-org",
+"title": {
+"en": "Direct Connect at scale: Direct Connect gateway, LAGs, resiliency models, MACsec, VPN as a backup — part 1: concepts & guided lab",
+"vi": "Direct Connect quy mô lớn: Direct Connect gateway, LAG, các mô hình resiliency, MACsec, VPN làm dự phòng — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Design (no build) the maximum-resiliency Direct Connect setup for two Regions with a VPN backup, and estimate its monthly cost from the pricing page",
+"vi": "Thiết kế (không dựng) mô hình Direct Connect resiliency cao nhất cho hai Region kèm VPN dự phòng, và ước tính chi phí tháng từ trang giá"
+},
+"topic": "dx-adv",
+"part": 1
+},
+{
+"day": 13,
+"week": 2,
+"domain": "sap-org",
+"title": {
+"en": "Direct Connect at scale: Direct Connect gateway, LAGs, resiliency models, MACsec, VPN as a backup — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Direct Connect quy mô lớn: Direct Connect gateway, LAG, các mô hình resiliency, MACsec, VPN làm dự phòng — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dx-adv",
+"part": 2
+},
+{
+"day": 14,
+"week": 2,
+"domain": "review",
+"title": {
+"en": "Week 2 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 2 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 15,
+"week": 3,
+"domain": "sap-org",
+"title": {
+"en": "Route 53 Resolver: inbound and outbound endpoints, forwarding rules, private hosted zones, DNS Firewall — part 1: concepts & guided lab",
+"vi": "Route 53 Resolver: inbound và outbound endpoint, forwarding rule, private hosted zone, DNS Firewall — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Create a private hosted zone and an outbound Resolver endpoint with a forwarding rule, test name resolution with dig, then delete the endpoint",
+"vi": "⚠ Tạo private hosted zone và một outbound Resolver endpoint có forwarding rule, kiểm tra phân giải tên bằng dig, rồi xoá endpoint"
+},
+"topic": "hybrid-dns",
+"part": 1
+},
+{
+"day": 16,
+"week": 3,
+"domain": "sap-org",
+"title": {
+"en": "Route 53 Resolver: inbound and outbound endpoints, forwarding rules, private hosted zones, DNS Firewall — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Route 53 Resolver: inbound và outbound endpoint, forwarding rule, private hosted zone, DNS Firewall — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "hybrid-dns",
+"part": 2
+},
+{
+"day": 17,
+"week": 3,
+"domain": "sap-org",
+"title": {
+"en": "Organization cost strategy: consolidated billing, sharing Reserved Instances and Savings Plans, chargeback with cost categories and tags — part 1: concepts & guided lab",
+"vi": "Chiến lược chi phí cho tổ chức: consolidated billing, chia sẻ Reserved Instance và Savings Plans, phân bổ chi phí bằng cost category và tag — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create cost categories by team, a budget per account with an alert, and a Cost Explorer report grouped by cost category",
+"vi": "Tạo cost category theo nhóm, một budget cho mỗi tài khoản có cảnh báo, và báo cáo Cost Explorer nhóm theo cost category"
+},
+"topic": "org-cost",
+"part": 1
+},
+{
+"day": 18,
+"week": 3,
+"domain": "sap-org",
+"title": {
+"en": "Organization cost strategy: consolidated billing, sharing Reserved Instances and Savings Plans, chargeback with cost categories and tags — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Chiến lược chi phí cho tổ chức: consolidated billing, chia sẻ Reserved Instance và Savings Plans, phân bổ chi phí bằng cost category và tag — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "org-cost",
+"part": 2
+},
+{
+"day": 19,
+"week": 3,
+"domain": "sap-new",
+"title": {
+"en": "New solutions at scale: event-driven architectures, service quotas, fan-out, idempotency and ordering — part 1: concepts & guided lab",
+"vi": "Giải pháp mới quy mô lớn: kiến trúc hướng sự kiện, service quota, fan-out, idempotency và thứ tự — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Design an order system that handles 10× peak traffic with EventBridge, SQS and Lambda; list every quota it depends on and how you raise it",
+"vi": "Thiết kế hệ thống đặt hàng chịu được traffic gấp 10 lần đỉnh bằng EventBridge, SQS và Lambda; liệt kê mọi quota nó phụ thuộc và cách tăng"
+},
+"topic": "new-events",
+"part": 1
+},
+{
+"day": 20,
+"week": 3,
+"domain": "sap-new",
+"title": {
+"en": "New solutions at scale: event-driven architectures, service quotas, fan-out, idempotency and ordering — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Giải pháp mới quy mô lớn: kiến trúc hướng sự kiện, service quota, fan-out, idempotency và thứ tự — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "new-events",
+"part": 2
+},
+{
+"day": 21,
+"week": 3,
+"domain": "review",
+"title": {
+"en": "Week 3 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 3 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 22,
+"week": 4,
+"domain": "sap-new",
+"title": {
+"en": "Data platforms for new solutions: S3 data lakes with Lake Formation, streaming ingestion, Redshift, OpenSearch — part 1: concepts & guided lab",
+"vi": "Nền tảng dữ liệu cho giải pháp mới: data lake trên S3 với Lake Formation, nạp dữ liệu streaming, Redshift, OpenSearch — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Land a stream into S3 with Data Firehose, catalog it with a Glue crawler, grant one column to a user with Lake Formation, and query it with Athena",
+"vi": "Đưa một luồng dữ liệu vào S3 bằng Data Firehose, lập catalog bằng Glue crawler, cấp quyền một cột cho người dùng bằng Lake Formation, và truy vấn bằng Athena"
+},
+"topic": "new-data",
+"part": 1
+},
+{
+"day": 23,
+"week": 4,
+"domain": "sap-new",
+"title": {
+"en": "Data platforms for new solutions: S3 data lakes with Lake Formation, streaming ingestion, Redshift, OpenSearch — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Nền tảng dữ liệu cho giải pháp mới: data lake trên S3 với Lake Formation, nạp dữ liệu streaming, Redshift, OpenSearch — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "new-data",
+"part": 2
+},
+{
+"day": 24,
+"week": 4,
+"domain": "sap-new",
+"title": {
+"en": "Security for new solutions: account-level isolation, encryption strategy, secrets, network segmentation — part 1: concepts & guided lab",
+"vi": "Bảo mật cho giải pháp mới: tách biệt theo tài khoản, chiến lược mã hoá, secret, phân vùng mạng — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Write the security design (accounts, keys, secrets, network zones) for a payments workload and check it against the Well-Architected Security pillar",
+"vi": "Viết thiết kế bảo mật (tài khoản, key, secret, vùng mạng) cho một workload thanh toán và đối chiếu với trụ cột Security của Well-Architected"
+},
+"topic": "new-security",
+"part": 1
+},
+{
+"day": 25,
+"week": 4,
+"domain": "sap-new",
+"title": {
+"en": "Security for new solutions: account-level isolation, encryption strategy, secrets, network segmentation — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Bảo mật cho giải pháp mới: tách biệt theo tài khoản, chiến lược mã hoá, secret, phân vùng mạng — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "new-security",
+"part": 2
+},
+{
+"day": 26,
+"week": 4,
+"domain": "sap-new",
+"title": {
+"en": "Business continuity for new solutions: RTO/RPO-driven design, AWS Elastic Disaster Recovery, multi-Region data stores — part 1: concepts & guided lab",
+"vi": "Liên tục kinh doanh cho giải pháp mới: thiết kế theo RTO/RPO, AWS Elastic Disaster Recovery, kho dữ liệu nhiều Region — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Pick a DR strategy for three workloads with different RTO/RPO targets and estimate the monthly standby cost of each",
+"vi": "Chọn chiến lược DR cho ba workload có RTO/RPO khác nhau và ước tính chi phí dự phòng hằng tháng của từng cái"
+},
+"topic": "new-bc",
+"part": 1
+},
+{
+"day": 27,
+"week": 4,
+"domain": "sap-new",
+"title": {
+"en": "Business continuity for new solutions: RTO/RPO-driven design, AWS Elastic Disaster Recovery, multi-Region data stores — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Liên tục kinh doanh cho giải pháp mới: thiết kế theo RTO/RPO, AWS Elastic Disaster Recovery, kho dữ liệu nhiều Region — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "new-bc",
+"part": 2
+},
+{
+"day": 28,
+"week": 4,
+"domain": "review",
+"title": {
+"en": "Week 4 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 4 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 29,
+"week": 5,
+"domain": "sap-new",
+"title": {
+"en": "Amazon Aurora: storage model, replicas, Global Database, Serverless v2 — part 1: concepts & guided lab",
+"vi": "Amazon Aurora: mô hình lưu trữ, replica, Global Database, Serverless v2 — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Create an Aurora Serverless v2 cluster with min capacity, connect once, then delete it",
+"vi": "⚠ Tạo cluster Aurora Serverless v2 với capacity tối thiểu, kết nối một lần, rồi xoá"
+},
+"topic": "aurora",
+"part": 1
+},
+{
+"day": 30,
+"week": 5,
+"domain": "sap-new",
+"title": {
+"en": "Amazon Aurora: storage model, replicas, Global Database, Serverless v2 — part 2: design scenarios, limits & exam traps",
+"vi": "Amazon Aurora: mô hình lưu trữ, replica, Global Database, Serverless v2 — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "aurora",
+"part": 2
+},
+{
+"day": 31,
+"week": 5,
+"domain": "sap-new",
+"title": {
+"en": "DynamoDB design: partition keys, GSI/LSI, capacity modes, DAX, Streams, global tables — part 1: concepts & guided lab",
+"vi": "Thiết kế DynamoDB: partition key, GSI/LSI, chế độ capacity, DAX, Streams, global table — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Design a table with a GSI for two access patterns and query both from the CLI",
+"vi": "Thiết kế bảng có GSI cho hai access pattern và truy vấn cả hai từ CLI"
+},
+"topic": "dynamodb",
+"part": 1
+},
+{
+"day": 32,
+"week": 5,
+"domain": "sap-new",
+"title": {
+"en": "DynamoDB design: partition keys, GSI/LSI, capacity modes, DAX, Streams, global tables — part 2: design scenarios, limits & exam traps",
+"vi": "Thiết kế DynamoDB: partition key, GSI/LSI, chế độ capacity, DAX, Streams, global table — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dynamodb",
+"part": 2
+},
+{
+"day": 33,
+"week": 5,
+"domain": "sap-new",
+"title": {
+"en": "CloudFront deep dive (origins, OAC, cache behaviours, edge functions) & Global Accelerator — part 1: concepts & guided lab",
+"vi": "CloudFront chuyên sâu (origin, OAC, cache behaviour, edge function) & Global Accelerator — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Serve a private S3 bucket through CloudFront with Origin Access Control",
+"vi": "Phục vụ một S3 bucket private qua CloudFront với Origin Access Control"
+},
+"topic": "cloudfront",
+"part": 1
+},
+{
+"day": 34,
+"week": 5,
+"domain": "sap-new",
+"title": {
+"en": "CloudFront deep dive (origins, OAC, cache behaviours, edge functions) & Global Accelerator — part 2: design scenarios, limits & exam traps",
+"vi": "CloudFront chuyên sâu (origin, OAC, cache behaviour, edge function) & Global Accelerator — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cloudfront",
+"part": 2
+},
+{
+"day": 35,
+"week": 5,
+"domain": "review",
+"title": {
+"en": "Week 5 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 5 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 36,
+"week": 6,
+"domain": "sap-new",
+"title": {
+"en": "DR in depth: backup & restore, pilot light, warm standby, multi-site active/active — part 1: concepts & guided lab",
+"vi": "DR chuyên sâu: backup & restore, pilot light, warm standby, multi-site active/active — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Build a pilot-light copy in a second Region and fail over with Route 53",
+"vi": "Dựng bản pilot light ở Region thứ hai và failover bằng Route 53"
+},
+"topic": "dr-depth",
+"part": 1
+},
+{
+"day": 37,
+"week": 6,
+"domain": "sap-new",
+"title": {
+"en": "DR in depth: backup & restore, pilot light, warm standby, multi-site active/active — part 2: design scenarios, limits & exam traps",
+"vi": "DR chuyên sâu: backup & restore, pilot light, warm standby, multi-site active/active — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dr-depth",
+"part": 2
+},
+{
+"day": 38,
+"week": 6,
+"domain": "sap-imp",
+"title": {
+"en": "Continuous improvement of operations: observability gaps, deployment safety, automating manual work — part 1: concepts & guided lab",
+"vi": "Cải tiến liên tục vận hành: lỗ hổng giám sát, triển khai an toàn, tự động hoá việc làm tay — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Review an existing workload with the Well-Architected Tool, record three high-risk issues and turn one into an automated fix",
+"vi": "Đánh giá một workload có sẵn bằng Well-Architected Tool, ghi ba vấn đề rủi ro cao và biến một vấn đề thành bản sửa tự động"
+},
+"topic": "improve-ops",
+"part": 1
+},
+{
+"day": 39,
+"week": 6,
+"domain": "sap-imp",
+"title": {
+"en": "Continuous improvement of operations: observability gaps, deployment safety, automating manual work — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Cải tiến liên tục vận hành: lỗ hổng giám sát, triển khai an toàn, tự động hoá việc làm tay — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "improve-ops",
+"part": 2
+},
+{
+"day": 40,
+"week": 6,
+"domain": "sap-imp",
+"title": {
+"en": "Improving existing solutions: performance bottlenecks, right-sizing, purchase options, storage tiering at scale — part 1: concepts & guided lab",
+"vi": "Cải tiến giải pháp có sẵn: điểm nghẽn hiệu năng, chọn cỡ hợp lý, phương án mua, phân tầng lưu trữ quy mô lớn — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Use Compute Optimizer, Cost Explorer rightsizing and S3 Storage Lens to write a savings plan for an account, with numbers",
+"vi": "Dùng Compute Optimizer, gợi ý rightsizing của Cost Explorer và S3 Storage Lens để viết kế hoạch tiết kiệm cho một tài khoản, có số liệu"
+},
+"topic": "improve-cost-perf",
+"part": 1
+},
+{
+"day": 41,
+"week": 6,
+"domain": "sap-imp",
+"title": {
+"en": "Improving existing solutions: performance bottlenecks, right-sizing, purchase options, storage tiering at scale — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Cải tiến giải pháp có sẵn: điểm nghẽn hiệu năng, chọn cỡ hợp lý, phương án mua, phân tầng lưu trữ quy mô lớn — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "improve-cost-perf",
+"part": 2
+},
+{
+"day": 42,
+"week": 6,
+"domain": "review",
+"title": {
+"en": "Week 6 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 6 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 43,
+"week": 7,
+"domain": "sap-imp",
+"title": {
+"en": "Improving reliability and security of existing workloads: removing single points of failure, patching at scale, fixing findings — part 1: concepts & guided lab",
+"vi": "Cải tiến độ tin cậy và bảo mật cho workload có sẵn: bỏ điểm lỗi đơn, vá quy mô lớn, xử lý finding — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Find the single points of failure in a given architecture diagram and redesign it; run AWS Resilience Hub on one app if you can",
+"vi": "Tìm các điểm lỗi đơn trong một sơ đồ kiến trúc cho sẵn và thiết kế lại; nếu được, chạy AWS Resilience Hub cho một ứng dụng"
+},
+"topic": "improve-reliability",
+"part": 1
+},
+{
+"day": 44,
+"week": 7,
+"domain": "sap-imp",
+"title": {
+"en": "Improving reliability and security of existing workloads: removing single points of failure, patching at scale, fixing findings — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Cải tiến độ tin cậy và bảo mật cho workload có sẵn: bỏ điểm lỗi đơn, vá quy mô lớn, xử lý finding — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "improve-reliability",
+"part": 2
+},
+{
+"day": 45,
+"week": 7,
+"domain": "sap-imp",
+"title": {
+"en": "Cost governance: Cost Explorer, Budgets actions, Cost and Usage Reports, tags, Anomaly Detection — part 1: concepts & guided lab",
+"vi": "Quản trị chi phí: Cost Explorer, Budgets action, Cost and Usage Report, tag, Anomaly Detection — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a budget action that applies a deny policy when a test budget is exceeded",
+"vi": "Tạo budget action áp một deny policy khi budget thử bị vượt"
+},
+"topic": "cost-governance",
+"part": 1
+},
+{
+"day": 46,
+"week": 7,
+"domain": "sap-imp",
+"title": {
+"en": "Cost governance: Cost Explorer, Budgets actions, Cost and Usage Reports, tags, Anomaly Detection — part 2: design scenarios, limits & exam traps",
+"vi": "Quản trị chi phí: Cost Explorer, Budgets action, Cost and Usage Report, tag, Anomaly Detection — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cost-governance",
+"part": 2
+},
+{
+"day": 47,
+"week": 7,
+"domain": "sap-mig",
+"title": {
+"en": "Migration assessment and planning: Migration Evaluator, Application Discovery Service, portfolio analysis, wave planning, landing zones — part 1: concepts & guided lab",
+"vi": "Đánh giá và lập kế hoạch migration: Migration Evaluator, Application Discovery Service, phân tích danh mục, lập wave, landing zone — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Take a list of 12 applications, pick one of the 7 Rs for each with a reason, and group them into three migration waves",
+"vi": "Lấy danh sách 12 ứng dụng, chọn một trong 7 R cho từng cái kèm lý do, và chia thành ba wave migration"
+},
+"topic": "mig-assess",
+"part": 1
+},
+{
+"day": 48,
+"week": 7,
+"domain": "sap-mig",
+"title": {
+"en": "Migration assessment and planning: Migration Evaluator, Application Discovery Service, portfolio analysis, wave planning, landing zones — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Đánh giá và lập kế hoạch migration: Migration Evaluator, Application Discovery Service, phân tích danh mục, lập wave, landing zone — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "mig-assess",
+"part": 2
+},
+{
+"day": 49,
+"week": 7,
+"domain": "review",
+"title": {
+"en": "Week 7 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 7 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 50,
+"week": 8,
+"domain": "sap-mig",
+"title": {
+"en": "Migration: 7 Rs, Application Migration Service, DMS & SCT, Migration Hub — part 1: concepts & guided lab",
+"vi": "Migration: 7 R, Application Migration Service, DMS & SCT, Migration Hub — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Scenario practice: pick the R strategy and the migration service for 8 applications",
+"vi": "Luyện tình huống: chọn chiến lược R và dịch vụ migration cho 8 ứng dụng"
+},
+"topic": "migration",
+"part": 1
+},
+{
+"day": 51,
+"week": 8,
+"domain": "sap-mig",
+"title": {
+"en": "Migration: 7 Rs, Application Migration Service, DMS & SCT, Migration Hub — part 2: design scenarios, limits & exam traps",
+"vi": "Migration: 7 R, Application Migration Service, DMS & SCT, Migration Hub — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "migration",
+"part": 2
+},
+{
+"day": 52,
+"week": 8,
+"domain": "sap-mig",
+"title": {
+"en": "Large-scale data migration: DMS with change data capture, Snowball Edge, DataSync, Transfer Family, cutover planning — part 1: concepts & guided lab",
+"vi": "Migration dữ liệu quy mô lớn: DMS với change data capture, Snowball Edge, DataSync, Transfer Family, kế hoạch cutover — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Replicate a small MySQL database to Aurora with DMS full load + CDC, change a row on the source, check it arrives, then delete the replication instance",
+"vi": "⚠ Sao chép một database MySQL nhỏ sang Aurora bằng DMS full load + CDC, sửa một dòng ở nguồn, kiểm tra nó sang tới đích, rồi xoá replication instance"
+},
+"topic": "mig-data",
+"part": 1
+},
+{
+"day": 53,
+"week": 8,
+"domain": "sap-mig",
+"title": {
+"en": "Large-scale data migration: DMS with change data capture, Snowball Edge, DataSync, Transfer Family, cutover planning — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Migration dữ liệu quy mô lớn: DMS với change data capture, Snowball Edge, DataSync, Transfer Family, kế hoạch cutover — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "mig-data",
+"part": 2
+},
+{
+"day": 54,
+"week": 8,
+"domain": "sap-mig",
+"title": {
+"en": "Hybrid storage & data transfer: Storage Gateway, DataSync, Snow Family, Transfer Family — part 1: concepts & guided lab",
+"vi": "Lưu trữ hybrid & chuyển dữ liệu: Storage Gateway, DataSync, Snow Family, Transfer Family — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Scenario practice: choose the transfer or hybrid storage service for 8 cases with sizes and deadlines",
+"vi": "Luyện tình huống: chọn dịch vụ chuyển dữ liệu hoặc lưu trữ hybrid cho 8 trường hợp có dung lượng và hạn chót"
+},
+"topic": "data-transfer",
+"part": 1
+},
+{
+"day": 55,
+"week": 8,
+"domain": "sap-mig",
+"title": {
+"en": "Hybrid storage & data transfer: Storage Gateway, DataSync, Snow Family, Transfer Family — part 2: design scenarios, limits & exam traps",
+"vi": "Lưu trữ hybrid & chuyển dữ liệu: Storage Gateway, DataSync, Snow Family, Transfer Family — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "data-transfer",
+"part": 2
+},
+{
+"day": 56,
+"week": 8,
+"domain": "review",
+"title": {
+"en": "Week 8 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 8 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 57,
+"week": 9,
+"domain": "sap-mig",
+"title": {
+"en": "Modernization: re-platforming to containers, refactoring to serverless, the strangler fig pattern, purpose-built databases — part 1: concepts & guided lab",
+"vi": "Hiện đại hoá: chuyển sang container, refactor sang serverless, mẫu strangler fig, database chuyên dụng — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Plan the strangler fig migration of a monolith: which route moves first behind an ALB or API Gateway, and how you roll back",
+"vi": "Lập kế hoạch strangler fig cho một ứng dụng monolith: route nào chuyển trước sau ALB hoặc API Gateway, và rollback thế nào"
+},
+"topic": "modernize",
+"part": 1
+},
+{
+"day": 58,
+"week": 9,
+"domain": "sap-mig",
+"title": {
+"en": "Modernization: re-platforming to containers, refactoring to serverless, the strangler fig pattern, purpose-built databases — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Hiện đại hoá: chuyển sang container, refactor sang serverless, mẫu strangler fig, database chuyên dụng — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "modernize",
+"part": 2
+},
+{
+"day": 59,
+"week": 9,
+"domain": "sap-org",
+"title": {
+"en": "Long-scenario drill 1: Design Solutions for Organizational Complexity (10 professional scenarios)",
+"vi": "Luyện tình huống dài 1: Thiết kế cho tổ chức phức tạp (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 60,
+"week": 9,
+"domain": "sap-new",
+"title": {
+"en": "Long-scenario drill 1: Design for New Solutions (10 professional scenarios)",
+"vi": "Luyện tình huống dài 1: Thiết kế giải pháp mới (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 61,
+"week": 9,
+"domain": "sap-imp",
+"title": {
+"en": "Long-scenario drill 1: Continuous Improvement for Existing Solutions (10 professional scenarios)",
+"vi": "Luyện tình huống dài 1: Cải tiến liên tục giải pháp có sẵn (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 62,
+"week": 9,
+"domain": "sap-mig",
+"title": {
+"en": "Long-scenario drill 1: Accelerate Workload Migration and Modernization (10 professional scenarios)",
+"vi": "Luyện tình huống dài 1: Đẩy nhanh migration và hiện đại hoá (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 63,
+"week": 9,
+"domain": "review",
+"title": {
+"en": "Week 9 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 9 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 64,
+"week": 10,
+"domain": "sap-org",
+"title": {
+"en": "Long-scenario drill 2: Design Solutions for Organizational Complexity (10 professional scenarios)",
+"vi": "Luyện tình huống dài 2: Thiết kế cho tổ chức phức tạp (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 65,
+"week": 10,
+"domain": "sap-new",
+"title": {
+"en": "Long-scenario drill 2: Design for New Solutions (10 professional scenarios)",
+"vi": "Luyện tình huống dài 2: Thiết kế giải pháp mới (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 66,
+"week": 10,
+"domain": "sap-imp",
+"title": {
+"en": "Long-scenario drill 2: Continuous Improvement for Existing Solutions (10 professional scenarios)",
+"vi": "Luyện tình huống dài 2: Cải tiến liên tục giải pháp có sẵn (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 67,
+"week": 10,
+"domain": "sap-mig",
+"title": {
+"en": "Long-scenario drill 2: Accelerate Workload Migration and Modernization (10 professional scenarios)",
+"vi": "Luyện tình huống dài 2: Đẩy nhanh migration và hiện đại hoá (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 68,
+"week": 10,
+"domain": "sap-org",
+"title": {
+"en": "Domain practice set: Design Solutions for Organizational Complexity (30 questions)",
+"vi": "Bộ luyện domain: Thiết kế cho tổ chức phức tạp (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 69,
+"week": 10,
+"domain": "sap-new",
+"title": {
+"en": "Domain practice set: Design for New Solutions (30 questions)",
+"vi": "Bộ luyện domain: Thiết kế giải pháp mới (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 70,
+"week": 10,
+"domain": "review",
+"title": {
+"en": "Week 10 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 10 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 71,
+"week": 11,
+"domain": "sap-imp",
+"title": {
+"en": "Domain practice set: Continuous Improvement for Existing Solutions (30 questions)",
+"vi": "Bộ luyện domain: Cải tiến liên tục giải pháp có sẵn (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 72,
+"week": 11,
+"domain": "sap-mig",
+"title": {
+"en": "Domain practice set: Accelerate Workload Migration and Modernization (30 questions)",
+"vi": "Bộ luyện domain: Đẩy nhanh migration và hiện đại hoá (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 73,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Mock exam 1 (75 questions, 180 minutes)",
+"vi": "Thi thử 1 (75 câu, 180 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 74,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Mock 1 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 1: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 75,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Mock exam 2 (75 questions, 180 minutes)",
+"vi": "Thi thử 2 (75 câu, 180 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 76,
+"week": 11,
+"domain": "exam",
+"title": {
+"en": "Mock 2 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 2: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 77,
+"week": 11,
+"domain": "review",
+"title": {
+"en": "Week 11 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 11 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 78,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Weak-area review: the services you still mix up",
+"vi": "Ôn phần yếu: các dịch vụ bạn vẫn còn nhầm"
+},
+"lab": {
+"en": "Make flashcards for every pair you confused in the last two mocks",
+"vi": "Làm flashcard cho mọi cặp đã nhầm trong hai đề gần nhất"
+}
+},
+{
+"day": 79,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock exam 3 (75 questions, 180 minutes)",
+"vi": "Thi thử 3 (75 câu, 180 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 80,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock 3 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 3: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 81,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock exam 4 (75 questions, 180 minutes)",
+"vi": "Thi thử 4 (75 câu, 180 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 82,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Mock 4 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 4: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 83,
+"week": 12,
+"domain": "exam",
+"title": {
+"en": "Key numbers & limits summary sheet",
+"vi": "Bảng tóm tắt các con số & giới hạn quan trọng"
+},
+"lab": {
+"en": "One page: quotas, timeouts, sizes and retention periods this exam uses",
+"vi": "Một trang: quota, timeout, kích thước và thời gian lưu mà đề hay dùng"
+}
+},
+{
+"day": 84,
+"week": 12,
+"domain": "review",
+"title": {
+"en": "Week 12 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 12 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 85,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Exam-day strategy and booking",
+"vi": "Chiến lược ngày thi và đặt lịch"
+},
+"lab": {
+"en": "Book the exam (Pearson VUE), check your ID and plan time: about 140 seconds per question",
+"vi": "Đặt lịch thi (Pearson VUE), kiểm tra giấy tờ và chia thời gian: khoảng 140 giây mỗi câu"
+}
+},
+{
+"day": 86,
+"week": 13,
+"domain": "exam",
+"title": {
+"en": "Exam day: light review & take SAP-C02",
+"vi": "Ngày thi: ôn nhẹ & thi SAP-C02"
+},
+"lab": {
+"en": "Read your summary sheet once, then pass the exam (750/1000)",
+"vi": "Đọc bảng tóm tắt một lần, rồi đi thi và đậu (750/1000)"
+}
+}
+]

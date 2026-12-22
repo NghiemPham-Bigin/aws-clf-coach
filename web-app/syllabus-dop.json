@@ -1,0 +1,1500 @@
+[
+{
+"day": 1,
+"week": 1,
+"domain": "exam",
+"title": {
+"en": "DOP-C02 exam guide: long scenarios, eliminating options & time management (75 questions, 180 minutes)",
+"vi": "Đề cương DOP-C02: câu tình huống dài, loại trừ đáp án & chia thời gian (75 câu, 180 phút)"
+},
+"lab": {
+"en": "Draw the release path of one of your own apps from commit to production and mark each manual step you will automate in this course",
+"vi": "Vẽ đường đi phát hành của một ứng dụng của bạn từ commit đến production và đánh dấu từng bước làm tay sẽ tự động hoá trong khoá này"
+}
+},
+{
+"day": 2,
+"week": 1,
+"domain": "dop-sdlc",
+"title": {
+"en": "Continuous integration with CodeBuild: buildspec.yml, artifacts, caching, environment variables, test reports, Git sources — part 1: concepts & guided lab",
+"vi": "Tích hợp liên tục với CodeBuild: buildspec.yml, artifact, cache, biến môi trường, báo cáo test, nguồn Git — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a CodeBuild project from a GitHub repository with a buildspec that runs unit tests and publishes a test report",
+"vi": "Tạo project CodeBuild từ một repo GitHub với buildspec chạy unit test và xuất báo cáo test"
+},
+"topic": "cicd-build",
+"part": 1
+},
+{
+"day": 3,
+"week": 1,
+"domain": "dop-sdlc",
+"title": {
+"en": "Continuous integration with CodeBuild: buildspec.yml, artifacts, caching, environment variables, test reports, Git sources — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Tích hợp liên tục với CodeBuild: buildspec.yml, artifact, cache, biến môi trường, báo cáo test, nguồn Git — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cicd-build",
+"part": 2
+},
+{
+"day": 4,
+"week": 1,
+"domain": "dop-sdlc",
+"title": {
+"en": "CodeDeploy: appspec, lifecycle hooks, EC2/on-premises, Lambda and ECS deployments, automatic rollback — part 1: concepts & guided lab",
+"vi": "CodeDeploy: appspec, lifecycle hook, triển khai cho EC2/on-premises, Lambda và ECS, tự động rollback — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Deploy a new Lambda version with CodeDeploy using Canary10Percent5Minutes and a CloudWatch alarm that rolls back automatically",
+"vi": "Triển khai phiên bản Lambda mới bằng CodeDeploy với Canary10Percent5Minutes và một CloudWatch alarm để tự rollback"
+},
+"topic": "cicd-deploy",
+"part": 1
+},
+{
+"day": 5,
+"week": 1,
+"domain": "dop-sdlc",
+"title": {
+"en": "CodeDeploy: appspec, lifecycle hooks, EC2/on-premises, Lambda and ECS deployments, automatic rollback — part 2: scenarios, troubleshooting & exam traps",
+"vi": "CodeDeploy: appspec, lifecycle hook, triển khai cho EC2/on-premises, Lambda và ECS, tự động rollback — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cicd-deploy",
+"part": 2
+},
+{
+"day": 6,
+"week": 1,
+"domain": "dop-sdlc",
+"title": {
+"en": "CodePipeline: stages, actions, manual approvals, artifacts, triggers — part 1: concepts & guided lab",
+"vi": "CodePipeline: stage, action, phê duyệt thủ công, artifact, trigger — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Build a pipeline GitHub → CodeBuild → manual approval → deploy, push a commit and follow it through every stage",
+"vi": "Dựng pipeline GitHub → CodeBuild → phê duyệt thủ công → deploy, đẩy một commit và theo dõi nó qua từng stage"
+},
+"topic": "cicd-pipeline",
+"part": 1
+},
+{
+"day": 7,
+"week": 1,
+"domain": "review",
+"title": {
+"en": "Week 1 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 1 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 8,
+"week": 2,
+"domain": "dop-sdlc",
+"title": {
+"en": "CodePipeline: stages, actions, manual approvals, artifacts, triggers — part 2: scenarios, troubleshooting & exam traps",
+"vi": "CodePipeline: stage, action, phê duyệt thủ công, artifact, trigger — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cicd-pipeline",
+"part": 2
+},
+{
+"day": 9,
+"week": 2,
+"domain": "dop-sdlc",
+"title": {
+"en": "Advanced pipelines: multi-account and multi-Region CodePipeline, cross-account roles, artifact encryption — part 1: concepts & guided lab",
+"vi": "Pipeline nâng cao: CodePipeline nhiều tài khoản và nhiều Region, role chéo tài khoản, mã hoá artifact — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Extend a pipeline to deploy into a second account with a cross-account role and a customer managed KMS key for artifacts",
+"vi": "Mở rộng pipeline để deploy sang tài khoản thứ hai bằng role chéo tài khoản và KMS key do bạn quản lý cho artifact"
+},
+"topic": "pipeline-adv",
+"part": 1
+},
+{
+"day": 10,
+"week": 2,
+"domain": "dop-sdlc",
+"title": {
+"en": "Advanced pipelines: multi-account and multi-Region CodePipeline, cross-account roles, artifact encryption — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Pipeline nâng cao: CodePipeline nhiều tài khoản và nhiều Region, role chéo tài khoản, mã hoá artifact — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "pipeline-adv",
+"part": 2
+},
+{
+"day": 11,
+"week": 2,
+"domain": "dop-sdlc",
+"title": {
+"en": "Testing and quality gates: unit, integration and load tests in CodeBuild, test reports, image scanning, approval rules — part 1: concepts & guided lab",
+"vi": "Kiểm thử và cổng chất lượng: unit, integration và load test trong CodeBuild, báo cáo test, quét image, quy tắc phê duyệt — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Add an integration-test stage and an Amazon Inspector container image scan gate to your pipeline, and make a failing test stop the release",
+"vi": "Thêm stage integration test và cổng quét image bằng Amazon Inspector vào pipeline, và cho một test lỗi chặn bản phát hành"
+},
+"topic": "pipeline-test",
+"part": 1
+},
+{
+"day": 12,
+"week": 2,
+"domain": "dop-sdlc",
+"title": {
+"en": "Testing and quality gates: unit, integration and load tests in CodeBuild, test reports, image scanning, approval rules — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Kiểm thử và cổng chất lượng: unit, integration và load test trong CodeBuild, báo cáo test, quét image, quy tắc phê duyệt — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "pipeline-test",
+"part": 2
+},
+{
+"day": 13,
+"week": 2,
+"domain": "dop-sdlc",
+"title": {
+"en": "Deployment strategies: rolling, blue/green, canary (CodeDeploy, ECS, Lambda aliases) — part 1: concepts & guided lab",
+"vi": "Chiến lược triển khai: rolling, blue/green, canary (CodeDeploy, ECS, Lambda alias) — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Shift 10% of traffic to a new Lambda version with a weighted alias, then roll back",
+"vi": "Chuyển 10% lưu lượng sang version Lambda mới bằng alias có trọng số, rồi rollback"
+},
+"topic": "deploy-strategies",
+"part": 1
+},
+{
+"day": 14,
+"week": 2,
+"domain": "review",
+"title": {
+"en": "Week 2 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 2 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 15,
+"week": 3,
+"domain": "dop-sdlc",
+"title": {
+"en": "Deployment strategies: rolling, blue/green, canary (CodeDeploy, ECS, Lambda aliases) — part 2: design scenarios, limits & exam traps",
+"vi": "Chiến lược triển khai: rolling, blue/green, canary (CodeDeploy, ECS, Lambda alias) — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "deploy-strategies",
+"part": 2
+},
+{
+"day": 16,
+"week": 3,
+"domain": "dop-sdlc",
+"title": {
+"en": "Container CI/CD: ECR, ECS blue/green with CodeDeploy, EKS deployments, image scanning — part 1: concepts & guided lab",
+"vi": "CI/CD cho container: ECR, ECS blue/green với CodeDeploy, triển khai EKS, quét image — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "⚠ Deploy an ECS service with CodeDeploy blue/green, test traffic shifting with a test listener, then delete everything",
+"vi": "⚠ Triển khai ECS service bằng CodeDeploy blue/green, thử chuyển traffic qua test listener, rồi xoá hết"
+},
+"topic": "container-cicd",
+"part": 1
+},
+{
+"day": 17,
+"week": 3,
+"domain": "dop-sdlc",
+"title": {
+"en": "Container CI/CD: ECR, ECS blue/green with CodeDeploy, EKS deployments, image scanning — part 2: scenarios, troubleshooting & exam traps",
+"vi": "CI/CD cho container: ECR, ECS blue/green với CodeDeploy, triển khai EKS, quét image — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "container-cicd",
+"part": 2
+},
+{
+"day": 18,
+"week": 3,
+"domain": "dop-iac",
+"title": {
+"en": "Infrastructure as Code for architects: CloudFormation stacks, StackSets, drift, Beanstalk — part 1: concepts & guided lab",
+"vi": "IaC cho kiến trúc sư: CloudFormation stack, StackSets, drift, Beanstalk — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Deploy a VPC + EC2 stack, change a resource by hand, detect drift, then delete the stack",
+"vi": "Triển khai stack VPC + EC2, sửa tay một tài nguyên, phát hiện drift, rồi xoá stack"
+},
+"topic": "iac",
+"part": 1
+},
+{
+"day": 19,
+"week": 3,
+"domain": "dop-iac",
+"title": {
+"en": "Infrastructure as Code for architects: CloudFormation stacks, StackSets, drift, Beanstalk — part 2: design scenarios, limits & exam traps",
+"vi": "IaC cho kiến trúc sư: CloudFormation stack, StackSets, drift, Beanstalk — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "iac",
+"part": 2
+},
+{
+"day": 20,
+"week": 3,
+"domain": "dop-iac",
+"title": {
+"en": "CloudFormation operations: change sets, stack policies, termination protection, cfn-init and cfn-signal, fixing failed stacks — part 1: concepts & guided lab",
+"vi": "Vận hành CloudFormation: change set, stack policy, termination protection, cfn-init và cfn-signal, xử lý stack lỗi — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Update a stack through a change set, protect its database with a stack policy, and fix a stack stuck in UPDATE_ROLLBACK_FAILED",
+"vi": "Cập nhật stack qua change set, bảo vệ database bằng stack policy, và xử lý một stack bị kẹt ở UPDATE_ROLLBACK_FAILED"
+},
+"topic": "cfn-ops",
+"part": 1
+},
+{
+"day": 21,
+"week": 3,
+"domain": "review",
+"title": {
+"en": "Week 3 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 3 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 22,
+"week": 4,
+"domain": "dop-iac",
+"title": {
+"en": "CloudFormation operations: change sets, stack policies, termination protection, cfn-init and cfn-signal, fixing failed stacks — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Vận hành CloudFormation: change set, stack policy, termination protection, cfn-init và cfn-signal, xử lý stack lỗi — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cfn-ops",
+"part": 2
+},
+{
+"day": 23,
+"week": 4,
+"domain": "dop-iac",
+"title": {
+"en": "Advanced CloudFormation: nested stacks, custom resources, macros, modules, cfn-lint and cfn-guard, Hooks — part 1: concepts & guided lab",
+"vi": "CloudFormation nâng cao: nested stack, custom resource, macro, module, cfn-lint và cfn-guard, Hooks — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Write a Lambda-backed custom resource and a cfn-guard rule, and run cfn-lint and cfn-guard in a CodeBuild step",
+"vi": "Viết một custom resource chạy bằng Lambda và một rule cfn-guard, rồi chạy cfn-lint và cfn-guard trong một bước CodeBuild"
+},
+"topic": "cfn-adv",
+"part": 1
+},
+{
+"day": 24,
+"week": 4,
+"domain": "dop-iac",
+"title": {
+"en": "Advanced CloudFormation: nested stacks, custom resources, macros, modules, cfn-lint and cfn-guard, Hooks — part 2: scenarios, troubleshooting & exam traps",
+"vi": "CloudFormation nâng cao: nested stack, custom resource, macro, module, cfn-lint và cfn-guard, Hooks — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cfn-adv",
+"part": 2
+},
+{
+"day": 25,
+"week": 4,
+"domain": "dop-iac",
+"title": {
+"en": "AWS SAM and AWS CDK: serverless templates, sam local, cdk synth and deploy — part 1: concepts & guided lab",
+"vi": "AWS SAM và AWS CDK: template serverless, sam local, cdk synth và deploy — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a SAM app with sam init, test it with sam local invoke, deploy it with sam deploy --guided, then rebuild the same stack in CDK and delete both",
+"vi": "Tạo app SAM bằng sam init, thử bằng sam local invoke, deploy bằng sam deploy --guided, rồi dựng lại stack đó bằng CDK và xoá cả hai"
+},
+"topic": "sam-cdk",
+"part": 1
+},
+{
+"day": 26,
+"week": 4,
+"domain": "dop-iac",
+"title": {
+"en": "AWS SAM and AWS CDK: serverless templates, sam local, cdk synth and deploy — part 2: scenarios, troubleshooting & exam traps",
+"vi": "AWS SAM và AWS CDK: template serverless, sam local, cdk synth và deploy — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "sam-cdk",
+"part": 2
+},
+{
+"day": 27,
+"week": 4,
+"domain": "dop-iac",
+"title": {
+"en": "CDK at scale: constructs, CDK Pipelines, testing infrastructure code — part 1: concepts & guided lab",
+"vi": "CDK quy mô lớn: construct, CDK Pipelines, kiểm thử code hạ tầng — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Build a CDK Pipeline that deploys one stack to two stages with a manual approval between them, plus one assertion test",
+"vi": "Dựng CDK Pipeline deploy một stack qua hai stage có bước phê duyệt ở giữa, kèm một assertion test"
+},
+"topic": "cdk-pipelines",
+"part": 1
+},
+{
+"day": 28,
+"week": 4,
+"domain": "review",
+"title": {
+"en": "Week 4 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 4 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 29,
+"week": 5,
+"domain": "dop-iac",
+"title": {
+"en": "CDK at scale: constructs, CDK Pipelines, testing infrastructure code — part 2: scenarios, troubleshooting & exam traps",
+"vi": "CDK quy mô lớn: construct, CDK Pipelines, kiểm thử code hạ tầng — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cdk-pipelines",
+"part": 2
+},
+{
+"day": 30,
+"week": 5,
+"domain": "dop-iac",
+"title": {
+"en": "Configuration management: AppConfig feature flags, Parameter Store hierarchies, State Manager associations — part 1: concepts & guided lab",
+"vi": "Quản lý cấu hình: feature flag với AppConfig, phân cấp Parameter Store, association của State Manager — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Ship a feature flag with AppConfig and roll it out gradually with a deployment strategy that rolls back on an alarm",
+"vi": "Phát hành một feature flag bằng AppConfig và bật dần theo deployment strategy có rollback khi alarm kêu"
+},
+"topic": "appconfig",
+"part": 1
+},
+{
+"day": 31,
+"week": 5,
+"domain": "dop-iac",
+"title": {
+"en": "Configuration management: AppConfig feature flags, Parameter Store hierarchies, State Manager associations — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Quản lý cấu hình: feature flag với AppConfig, phân cấp Parameter Store, association của State Manager — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "appconfig",
+"part": 2
+},
+{
+"day": 32,
+"week": 5,
+"domain": "dop-iac",
+"title": {
+"en": "AWS Systems Manager: Session Manager, Run Command, Patch Manager, State Manager, Automation runbooks — part 1: concepts & guided lab",
+"vi": "AWS Systems Manager: Session Manager, Run Command, Patch Manager, State Manager, runbook Automation — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Connect to an instance with Session Manager (no SSH key, no open port), run a command on a tag group with Run Command, then patch it with a Patch Manager baseline",
+"vi": "Kết nối vào instance bằng Session Manager (không SSH key, không mở port), chạy lệnh trên một nhóm theo tag bằng Run Command, rồi vá bằng baseline của Patch Manager"
+},
+"topic": "ssm",
+"part": 1
+},
+{
+"day": 33,
+"week": 5,
+"domain": "dop-iac",
+"title": {
+"en": "AWS Systems Manager: Session Manager, Run Command, Patch Manager, State Manager, Automation runbooks — part 2: scenarios, troubleshooting & exam traps",
+"vi": "AWS Systems Manager: Session Manager, Run Command, Patch Manager, State Manager, runbook Automation — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ssm",
+"part": 2
+},
+{
+"day": 34,
+"week": 5,
+"domain": "dop-iac",
+"title": {
+"en": "Multi-account strategy: AWS Organizations, SCPs, Control Tower, RAM — part 1: concepts & guided lab",
+"vi": "Chiến lược nhiều tài khoản: AWS Organizations, SCP, Control Tower, RAM — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create an organization with one member account and an SCP that denies all Regions except two",
+"vi": "Tạo organization với một tài khoản thành viên và một SCP chặn mọi Region trừ hai Region"
+},
+"topic": "multi-account",
+"part": 1
+},
+{
+"day": 35,
+"week": 5,
+"domain": "review",
+"title": {
+"en": "Week 5 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 5 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 36,
+"week": 6,
+"domain": "dop-iac",
+"title": {
+"en": "Multi-account strategy: AWS Organizations, SCPs, Control Tower, RAM — part 2: design scenarios, limits & exam traps",
+"vi": "Chiến lược nhiều tài khoản: AWS Organizations, SCP, Control Tower, RAM — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "multi-account",
+"part": 2
+},
+{
+"day": 37,
+"week": 6,
+"domain": "dop-res",
+"title": {
+"en": "Designing for high availability: multi-AZ, stateless tiers, session state, multi-Region — part 1: concepts & guided lab",
+"vi": "Thiết kế high availability: multi-AZ, tầng stateless, session state, multi-Region — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Move web sessions into DynamoDB so any instance in the ASG can serve any user",
+"vi": "Chuyển session web vào DynamoDB để mọi instance trong ASG phục vụ được mọi người dùng"
+},
+"topic": "ha-design",
+"part": 1
+},
+{
+"day": 38,
+"week": 6,
+"domain": "dop-res",
+"title": {
+"en": "Designing for high availability: multi-AZ, stateless tiers, session state, multi-Region — part 2: design scenarios, limits & exam traps",
+"vi": "Thiết kế high availability: multi-AZ, tầng stateless, session state, multi-Region — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "ha-design",
+"part": 2
+},
+{
+"day": 39,
+"week": 6,
+"domain": "dop-res",
+"title": {
+"en": "Auto Scaling deep dive: policies, lifecycle hooks, warm pools, termination policies — part 1: concepts & guided lab",
+"vi": "Auto Scaling chuyên sâu: policy, lifecycle hook, warm pool, termination policy — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create an ASG with target tracking plus a scheduled action, and a lifecycle hook on launch",
+"vi": "Tạo ASG có target tracking cộng một scheduled action, và một lifecycle hook khi launch"
+},
+"topic": "asg",
+"part": 1
+},
+{
+"day": 40,
+"week": 6,
+"domain": "dop-res",
+"title": {
+"en": "Auto Scaling deep dive: policies, lifecycle hooks, warm pools, termination policies — part 2: design scenarios, limits & exam traps",
+"vi": "Auto Scaling chuyên sâu: policy, lifecycle hook, warm pool, termination policy — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "asg",
+"part": 2
+},
+{
+"day": 41,
+"week": 6,
+"domain": "dop-res",
+"title": {
+"en": "DR in depth: backup & restore, pilot light, warm standby, multi-site active/active — part 1: concepts & guided lab",
+"vi": "DR chuyên sâu: backup & restore, pilot light, warm standby, multi-site active/active — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Build a pilot-light copy in a second Region and fail over with Route 53",
+"vi": "Dựng bản pilot light ở Region thứ hai và failover bằng Route 53"
+},
+"topic": "dr-depth",
+"part": 1
+},
+{
+"day": 42,
+"week": 6,
+"domain": "review",
+"title": {
+"en": "Week 6 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 6 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 43,
+"week": 7,
+"domain": "dop-res",
+"title": {
+"en": "DR in depth: backup & restore, pilot light, warm standby, multi-site active/active — part 2: design scenarios, limits & exam traps",
+"vi": "DR chuyên sâu: backup & restore, pilot light, warm standby, multi-site active/active — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "dr-depth",
+"part": 2
+},
+{
+"day": 44,
+"week": 7,
+"domain": "dop-res",
+"title": {
+"en": "Multi-Region resilience: Route 53 Application Recovery Controller, DynamoDB global tables, Aurora Global Database, failover runbooks — part 1: concepts & guided lab",
+"vi": "Khả năng chống chịu nhiều Region: Route 53 Application Recovery Controller, DynamoDB global table, Aurora Global Database, runbook failover — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Set up Route 53 failover records between two Regions, then practise a failover and a failback with a written runbook",
+"vi": "Cấu hình bản ghi failover Route 53 giữa hai Region, rồi tập failover và failback theo một runbook viết sẵn"
+},
+"topic": "multi-region",
+"part": 1
+},
+{
+"day": 45,
+"week": 7,
+"domain": "dop-res",
+"title": {
+"en": "Multi-Region resilience: Route 53 Application Recovery Controller, DynamoDB global tables, Aurora Global Database, failover runbooks — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Khả năng chống chịu nhiều Region: Route 53 Application Recovery Controller, DynamoDB global table, Aurora Global Database, runbook failover — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "multi-region",
+"part": 2
+},
+{
+"day": 46,
+"week": 7,
+"domain": "dop-mon",
+"title": {
+"en": "Observability: CloudWatch metrics, alarms, Logs Insights, composite alarms, X-Ray — part 1: concepts & guided lab",
+"vi": "Quan sát hệ thống: CloudWatch metric, alarm, Logs Insights, composite alarm, X-Ray — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a composite alarm from two alarms and a Logs Insights query for errors",
+"vi": "Tạo composite alarm từ hai alarm và một truy vấn Logs Insights tìm lỗi"
+},
+"topic": "observability",
+"part": 1
+},
+{
+"day": 47,
+"week": 7,
+"domain": "dop-mon",
+"title": {
+"en": "Observability: CloudWatch metrics, alarms, Logs Insights, composite alarms, X-Ray — part 2: design scenarios, limits & exam traps",
+"vi": "Quan sát hệ thống: CloudWatch metric, alarm, Logs Insights, composite alarm, X-Ray — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "observability",
+"part": 2
+},
+{
+"day": 48,
+"week": 7,
+"domain": "dop-mon",
+"title": {
+"en": "CloudWatch for operations: the CloudWatch agent, custom metrics, dashboards, anomaly detection, metric filters, log subscriptions — part 1: concepts & guided lab",
+"vi": "CloudWatch cho vận hành: CloudWatch agent, custom metric, dashboard, anomaly detection, metric filter, log subscription — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Install the CloudWatch agent to send memory and disk metrics, alarm when disk use passes 80%, and build a dashboard for the instance",
+"vi": "Cài CloudWatch agent để gửi metric bộ nhớ và ổ đĩa, đặt alarm khi ổ đĩa dùng quá 80%, và dựng dashboard cho instance"
+},
+"topic": "cw-ops",
+"part": 1
+},
+{
+"day": 49,
+"week": 7,
+"domain": "review",
+"title": {
+"en": "Week 7 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 7 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 50,
+"week": 8,
+"domain": "dop-mon",
+"title": {
+"en": "CloudWatch for operations: the CloudWatch agent, custom metrics, dashboards, anomaly detection, metric filters, log subscriptions — part 2: scenarios, troubleshooting & exam traps",
+"vi": "CloudWatch cho vận hành: CloudWatch agent, custom metric, dashboard, anomaly detection, metric filter, log subscription — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cw-ops",
+"part": 2
+},
+{
+"day": 51,
+"week": 8,
+"domain": "dop-mon",
+"title": {
+"en": "Monitoring at scale: CloudWatch cross-account observability, Synthetics canaries, RUM, log aggregation with OpenSearch and Firehose — part 1: concepts & guided lab",
+"vi": "Giám sát quy mô lớn: CloudWatch cross-account observability, Synthetics canary, RUM, gom log bằng OpenSearch và Firehose — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a Synthetics canary for your API and share its metrics and logs to a monitoring account",
+"vi": "Tạo Synthetics canary cho API và chia sẻ metric, log của nó sang một tài khoản giám sát"
+},
+"topic": "mon-scale",
+"part": 1
+},
+{
+"day": 52,
+"week": 8,
+"domain": "dop-mon",
+"title": {
+"en": "Monitoring at scale: CloudWatch cross-account observability, Synthetics canaries, RUM, log aggregation with OpenSearch and Firehose — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Giám sát quy mô lớn: CloudWatch cross-account observability, Synthetics canary, RUM, gom log bằng OpenSearch và Firehose — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "mon-scale",
+"part": 2
+},
+{
+"day": 53,
+"week": 8,
+"domain": "dop-inc",
+"title": {
+"en": "SNS fan-out and Amazon EventBridge (rules, buses, Pipes, Scheduler) — part 1: concepts & guided lab",
+"vi": "SNS fan-out và Amazon EventBridge (rule, bus, Pipes, Scheduler) — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Fan out one SNS topic to two SQS queues, then route an EventBridge rule to the topic",
+"vi": "Fan out một SNS topic tới hai SQS queue, rồi định tuyến một EventBridge rule tới topic"
+},
+"topic": "sns-eventbridge",
+"part": 1
+},
+{
+"day": 54,
+"week": 8,
+"domain": "dop-inc",
+"title": {
+"en": "SNS fan-out and Amazon EventBridge (rules, buses, Pipes, Scheduler) — part 2: design scenarios, limits & exam traps",
+"vi": "SNS fan-out và Amazon EventBridge (rule, bus, Pipes, Scheduler) — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "sns-eventbridge",
+"part": 2
+},
+{
+"day": 55,
+"week": 8,
+"domain": "dop-inc",
+"title": {
+"en": "Incident and event response: EventBridge + Lambda + SSM Automation, Incident Manager, AWS Health events, auto-rollback — part 1: concepts & guided lab",
+"vi": "Ứng phó sự cố và sự kiện: EventBridge + Lambda + SSM Automation, Incident Manager, sự kiện AWS Health, tự rollback — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Wire a CloudWatch alarm to an SSM Automation runbook that restarts a service, trigger the alarm, and read the execution history",
+"vi": "Nối một CloudWatch alarm với runbook SSM Automation khởi động lại service, kích hoạt alarm, và đọc lịch sử chạy"
+},
+"topic": "incident",
+"part": 1
+},
+{
+"day": 56,
+"week": 8,
+"domain": "review",
+"title": {
+"en": "Week 8 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 8 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 57,
+"week": 9,
+"domain": "dop-inc",
+"title": {
+"en": "Incident and event response: EventBridge + Lambda + SSM Automation, Incident Manager, AWS Health events, auto-rollback — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Ứng phó sự cố và sự kiện: EventBridge + Lambda + SSM Automation, Incident Manager, sự kiện AWS Health, tự rollback — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "incident",
+"part": 2
+},
+{
+"day": 58,
+"week": 9,
+"domain": "dop-inc",
+"title": {
+"en": "Automated remediation: EventBridge rules, AWS Config remediation with SSM Automation, AWS Health events — part 1: concepts & guided lab",
+"vi": "Tự động khắc phục: rule EventBridge, Config remediation bằng SSM Automation, sự kiện AWS Health — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create an AWS Config rule for security groups that allow SSH from anywhere and fix them automatically with an SSM Automation document",
+"vi": "Tạo rule AWS Config cho security group mở SSH từ mọi nơi và tự sửa bằng một tài liệu SSM Automation"
+},
+"topic": "remediation",
+"part": 1
+},
+{
+"day": 59,
+"week": 9,
+"domain": "dop-inc",
+"title": {
+"en": "Automated remediation: EventBridge rules, AWS Config remediation with SSM Automation, AWS Health events — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Tự động khắc phục: rule EventBridge, Config remediation bằng SSM Automation, sự kiện AWS Health — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "remediation",
+"part": 2
+},
+{
+"day": 60,
+"week": 9,
+"domain": "dop-sec",
+"title": {
+"en": "IAM roles, STS AssumeRole, cross-account access, IAM Identity Center — part 1: concepts & guided lab",
+"vi": "IAM role, STS AssumeRole, truy cập chéo tài khoản, IAM Identity Center — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Create a role with a trust policy and assume it from the CLI with aws sts assume-role",
+"vi": "Tạo role với trust policy và assume nó từ CLI bằng aws sts assume-role"
+},
+"topic": "iam-roles",
+"part": 1
+},
+{
+"day": 61,
+"week": 9,
+"domain": "dop-sec",
+"title": {
+"en": "IAM roles, STS AssumeRole, cross-account access, IAM Identity Center — part 2: design scenarios, limits & exam traps",
+"vi": "IAM role, STS AssumeRole, truy cập chéo tài khoản, IAM Identity Center — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "iam-roles",
+"part": 2
+},
+{
+"day": 62,
+"week": 9,
+"domain": "dop-sec",
+"title": {
+"en": "Secrets and certificates: ACM, Secrets Manager vs Parameter Store — part 1: concepts & guided lab",
+"vi": "Secret và chứng chỉ: ACM, Secrets Manager vs Parameter Store — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Store one value in Parameter Store and one in Secrets Manager; compare cost, rotation and access",
+"vi": "Lưu một giá trị trong Parameter Store và một trong Secrets Manager; so sánh chi phí, rotation và truy cập"
+},
+"topic": "secrets-certs",
+"part": 1
+},
+{
+"day": 63,
+"week": 9,
+"domain": "review",
+"title": {
+"en": "Week 9 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 9 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 64,
+"week": 10,
+"domain": "dop-sec",
+"title": {
+"en": "Secrets and certificates: ACM, Secrets Manager vs Parameter Store — part 2: design scenarios, limits & exam traps",
+"vi": "Secret và chứng chỉ: ACM, Secrets Manager vs Parameter Store — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "secrets-certs",
+"part": 2
+},
+{
+"day": 65,
+"week": 10,
+"domain": "dop-sec",
+"title": {
+"en": "Auditing: CloudTrail (organization trails, data events), AWS Config rules and remediation — part 1: concepts & guided lab",
+"vi": "Kiểm toán: CloudTrail (organization trail, data event), AWS Config rule và khắc phục — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Add a Config rule for public S3 buckets with automatic remediation",
+"vi": "Thêm Config rule cho S3 bucket công khai với khắc phục tự động"
+},
+"topic": "cloudtrail-config",
+"part": 1
+},
+{
+"day": 66,
+"week": 10,
+"domain": "dop-sec",
+"title": {
+"en": "Auditing: CloudTrail (organization trails, data events), AWS Config rules and remediation — part 2: design scenarios, limits & exam traps",
+"vi": "Kiểm toán: CloudTrail (organization trail, data event), AWS Config rule và khắc phục — phần 2: tình huống thiết kế, giới hạn & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build with one design change for a new requirement (cost, scale or failure), then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua bằng một thay đổi thiết kế cho yêu cầu mới (chi phí, quy mô hoặc sự cố), rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "cloudtrail-config",
+"part": 2
+},
+{
+"day": 67,
+"week": 10,
+"domain": "dop-sec",
+"title": {
+"en": "Compliance automation: Config conformance packs, Security Hub automation rules, Audit Manager, Control Tower controls — part 1: concepts & guided lab",
+"vi": "Tự động hoá tuân thủ: conformance pack của Config, automation rule của Security Hub, Audit Manager, control của Control Tower — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Deploy a Config conformance pack and add a Security Hub automation rule that suppresses one accepted finding with a note",
+"vi": "Triển khai một conformance pack của Config và thêm automation rule của Security Hub để bỏ qua một finding đã chấp nhận, có ghi chú"
+},
+"topic": "compliance-auto",
+"part": 1
+},
+{
+"day": 68,
+"week": 10,
+"domain": "dop-sec",
+"title": {
+"en": "Compliance automation: Config conformance packs, Security Hub automation rules, Audit Manager, Control Tower controls — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Tự động hoá tuân thủ: conformance pack của Config, automation rule của Security Hub, Audit Manager, control của Control Tower — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "compliance-auto",
+"part": 2
+},
+{
+"day": 69,
+"week": 10,
+"domain": "dop-sec",
+"title": {
+"en": "Security in the pipeline: least-privilege pipeline roles, secrets in builds, code signing with AWS Signer, SBOMs and scanning — part 1: concepts & guided lab",
+"vi": "Bảo mật trong pipeline: role pipeline quyền tối thiểu, secret trong build, ký code bằng AWS Signer, SBOM và quét lỗ hổng — phần 1: khái niệm & lab có hướng dẫn"
+},
+"lab": {
+"en": "Move a hard-coded secret out of a buildspec into Secrets Manager, and sign a Lambda package with AWS Signer before it deploys",
+"vi": "Chuyển một secret viết cứng trong buildspec sang Secrets Manager, và ký gói Lambda bằng AWS Signer trước khi deploy"
+},
+"topic": "pipeline-sec",
+"part": 1
+},
+{
+"day": 70,
+"week": 10,
+"domain": "review",
+"title": {
+"en": "Week 10 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 10 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 71,
+"week": 11,
+"domain": "dop-sec",
+"title": {
+"en": "Security in the pipeline: least-privilege pipeline roles, secrets in builds, code signing with AWS Signer, SBOMs and scanning — part 2: scenarios, troubleshooting & exam traps",
+"vi": "Bảo mật trong pipeline: role pipeline quyền tối thiểu, secret trong build, ký code bằng AWS Signer, SBOM và quét lỗ hổng — phần 2: tình huống, xử lý sự cố & bẫy đề"
+},
+"lab": {
+"en": "Extend yesterday's build for a new requirement or a failure you cause on purpose, fix it, then answer 10 scenario questions on this topic",
+"vi": "Mở rộng bài lab hôm qua cho một yêu cầu mới hoặc một sự cố bạn cố tình gây ra, sửa nó, rồi làm 10 câu tình huống về chủ đề này"
+},
+"topic": "pipeline-sec",
+"part": 2
+},
+{
+"day": 72,
+"week": 11,
+"domain": "dop-sdlc",
+"title": {
+"en": "Long-scenario drill 1: SDLC Automation (10 professional scenarios)",
+"vi": "Luyện tình huống dài 1: Tự động hoá SDLC (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 73,
+"week": 11,
+"domain": "dop-iac",
+"title": {
+"en": "Long-scenario drill 1: Configuration Management and IaC (10 professional scenarios)",
+"vi": "Luyện tình huống dài 1: Quản lý cấu hình và IaC (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 74,
+"week": 11,
+"domain": "dop-res",
+"title": {
+"en": "Long-scenario drill 1: Resilient Cloud Solutions (10 professional scenarios)",
+"vi": "Luyện tình huống dài 1: Giải pháp cloud bền vững (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 75,
+"week": 11,
+"domain": "dop-mon",
+"title": {
+"en": "Long-scenario drill 1: Monitoring and Logging (10 professional scenarios)",
+"vi": "Luyện tình huống dài 1: Giám sát và log (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 76,
+"week": 11,
+"domain": "dop-inc",
+"title": {
+"en": "Long-scenario drill 1: Incident and Event Response (10 professional scenarios)",
+"vi": "Luyện tình huống dài 1: Ứng phó sự cố và sự kiện (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 77,
+"week": 11,
+"domain": "review",
+"title": {
+"en": "Week 11 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 11 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 78,
+"week": 12,
+"domain": "dop-sec",
+"title": {
+"en": "Long-scenario drill 1: Security and Compliance (10 professional scenarios)",
+"vi": "Luyện tình huống dài 1: Bảo mật và tuân thủ (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 79,
+"week": 12,
+"domain": "dop-sdlc",
+"title": {
+"en": "Long-scenario drill 2: SDLC Automation (10 professional scenarios)",
+"vi": "Luyện tình huống dài 2: Tự động hoá SDLC (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 80,
+"week": 12,
+"domain": "dop-iac",
+"title": {
+"en": "Long-scenario drill 2: Configuration Management and IaC (10 professional scenarios)",
+"vi": "Luyện tình huống dài 2: Quản lý cấu hình và IaC (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 81,
+"week": 12,
+"domain": "dop-res",
+"title": {
+"en": "Long-scenario drill 2: Resilient Cloud Solutions (10 professional scenarios)",
+"vi": "Luyện tình huống dài 2: Giải pháp cloud bền vững (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 82,
+"week": 12,
+"domain": "dop-mon",
+"title": {
+"en": "Long-scenario drill 2: Monitoring and Logging (10 professional scenarios)",
+"vi": "Luyện tình huống dài 2: Giám sát và log (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 83,
+"week": 12,
+"domain": "dop-inc",
+"title": {
+"en": "Long-scenario drill 2: Incident and Event Response (10 professional scenarios)",
+"vi": "Luyện tình huống dài 2: Ứng phó sự cố và sự kiện (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 84,
+"week": 12,
+"domain": "review",
+"title": {
+"en": "Week 12 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 12 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 85,
+"week": 13,
+"domain": "dop-sec",
+"title": {
+"en": "Long-scenario drill 2: Security and Compliance (10 professional scenarios)",
+"vi": "Luyện tình huống dài 2: Bảo mật và tuân thủ (10 tình huống mức professional)"
+},
+"lab": {
+"en": "Read each scenario once, underline the requirements, eliminate two options, then decide; about 2.4 minutes each",
+"vi": "Đọc mỗi tình huống một lần, gạch chân các yêu cầu, loại hai phương án, rồi chọn; khoảng 2,4 phút mỗi câu"
+}
+},
+{
+"day": 86,
+"week": 13,
+"domain": "dop-sdlc",
+"title": {
+"en": "Domain practice set: SDLC Automation (30 questions)",
+"vi": "Bộ luyện domain: Tự động hoá SDLC (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 87,
+"week": 13,
+"domain": "dop-iac",
+"title": {
+"en": "Domain practice set: Configuration Management and IaC (30 questions)",
+"vi": "Bộ luyện domain: Quản lý cấu hình và IaC (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 88,
+"week": 13,
+"domain": "dop-res",
+"title": {
+"en": "Domain practice set: Resilient Cloud Solutions (30 questions)",
+"vi": "Bộ luyện domain: Giải pháp cloud bền vững (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 89,
+"week": 13,
+"domain": "dop-mon",
+"title": {
+"en": "Domain practice set: Monitoring and Logging (30 questions)",
+"vi": "Bộ luyện domain: Giám sát và log (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 90,
+"week": 13,
+"domain": "dop-inc",
+"title": {
+"en": "Domain practice set: Incident and Event Response (30 questions)",
+"vi": "Bộ luyện domain: Ứng phó sự cố và sự kiện (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 91,
+"week": 13,
+"domain": "review",
+"title": {
+"en": "Week 13 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 13 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 92,
+"week": 14,
+"domain": "dop-sec",
+"title": {
+"en": "Domain practice set: Security and Compliance (30 questions)",
+"vi": "Bộ luyện domain: Bảo mật và tuân thủ (30 câu)"
+},
+"lab": {
+"en": "Answer under time pressure; write a one-line rule for every miss",
+"vi": "Làm bài có bấm giờ; viết một quy tắc một dòng cho mỗi câu sai"
+}
+},
+{
+"day": 93,
+"week": 14,
+"domain": "exam",
+"title": {
+"en": "Mock exam 1 (75 questions, 180 minutes)",
+"vi": "Thi thử 1 (75 câu, 180 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 94,
+"week": 14,
+"domain": "exam",
+"title": {
+"en": "Mock 1 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 1: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 95,
+"week": 14,
+"domain": "exam",
+"title": {
+"en": "Mock exam 2 (75 questions, 180 minutes)",
+"vi": "Thi thử 2 (75 câu, 180 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain"
+}
+},
+{
+"day": 96,
+"week": 14,
+"domain": "exam",
+"title": {
+"en": "Mock 2 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 2: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 97,
+"week": 14,
+"domain": "exam",
+"title": {
+"en": "Weak-area review: the services you still mix up",
+"vi": "Ôn phần yếu: các dịch vụ bạn vẫn còn nhầm"
+},
+"lab": {
+"en": "Make flashcards for every pair you confused in the last two mocks",
+"vi": "Làm flashcard cho mọi cặp đã nhầm trong hai đề gần nhất"
+}
+},
+{
+"day": 98,
+"week": 14,
+"domain": "review",
+"title": {
+"en": "Week 14 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 14 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 99,
+"week": 15,
+"domain": "exam",
+"title": {
+"en": "Mock exam 3 (75 questions, 180 minutes)",
+"vi": "Thi thử 3 (75 câu, 180 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 100,
+"week": 15,
+"domain": "exam",
+"title": {
+"en": "Mock 3 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 3: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 101,
+"week": 15,
+"domain": "exam",
+"title": {
+"en": "Mock exam 4 (75 questions, 180 minutes)",
+"vi": "Thi thử 4 (75 câu, 180 phút)"
+},
+"lab": {
+"en": "Take the mock under exam conditions; log every wrong answer with its domain; target ≥ 80%",
+"vi": "Làm đề trong điều kiện thật; ghi lại mọi câu sai kèm domain; mục tiêu ≥ 80%"
+}
+},
+{
+"day": 102,
+"week": 15,
+"domain": "exam",
+"title": {
+"en": "Mock 4 review: every wrong answer, by domain",
+"vi": "Chữa thi thử 4: mọi câu sai, theo domain"
+},
+"lab": {
+"en": "Rewrite notes for every missed question and redo them tomorrow morning",
+"vi": "Viết lại ghi chú cho mọi câu sai và làm lại vào sáng mai"
+}
+},
+{
+"day": 103,
+"week": 15,
+"domain": "exam",
+"title": {
+"en": "Key numbers & limits summary sheet",
+"vi": "Bảng tóm tắt các con số & giới hạn quan trọng"
+},
+"lab": {
+"en": "One page: quotas, timeouts, sizes and retention periods this exam uses",
+"vi": "Một trang: quota, timeout, kích thước và thời gian lưu mà đề hay dùng"
+}
+},
+{
+"day": 104,
+"week": 15,
+"domain": "exam",
+"title": {
+"en": "Exam-day strategy and booking",
+"vi": "Chiến lược ngày thi và đặt lịch"
+},
+"lab": {
+"en": "Book the exam (Pearson VUE), check your ID and plan time: about 140 seconds per question",
+"vi": "Đặt lịch thi (Pearson VUE), kiểm tra giấy tờ và chia thời gian: khoảng 140 giây mỗi câu"
+}
+},
+{
+"day": 105,
+"week": 15,
+"domain": "review",
+"title": {
+"en": "Week 15 review + 15-question scenario quiz",
+"vi": "Ôn tập tuần 15 + quiz 15 câu tình huống"
+},
+"lab": {
+"en": "Delete everything you built this week (check ⚠ resources first), then redo the hardest step from memory",
+"vi": "Xoá mọi thứ đã dựng trong tuần (kiểm tra tài nguyên ⚠ trước), rồi làm lại bước khó nhất theo trí nhớ"
+}
+},
+{
+"day": 106,
+"week": 16,
+"domain": "exam",
+"title": {
+"en": "Exam day: light review & take DOP-C02",
+"vi": "Ngày thi: ôn nhẹ & thi DOP-C02"
+},
+"lab": {
+"en": "Read your summary sheet once, then pass the exam (750/1000)",
+"vi": "Đọc bảng tóm tắt một lần, rồi đi thi và đậu (750/1000)"
+}
+}
+]
