@@ -1,6 +1,6 @@
 // Trạng thái và thao tác của trang chơi: thiết kế, chọn, hoàn tác, sắp xếp tầng, chạy mô phỏng
 import { reactive, computed } from 'vue';
-import { TV, S, LEVELS, TYPES, FLAVORS, ZONES, ALLOWED, PORTS, COMPUTE, STORE, portFor, NW, NH, save, designOf, blank, toast, narrow } from '../store.js';
+import { TV, S, LEVELS, TYPES, FLAVORS, ZONES, ALLOWED, PORTS, COMPUTE, STORE, portFor, NW, NH, save, designOf, blank, toast, narrow, tr as t_ } from '../store.js';
 
 export const G = reactive({lv: 0, sel: null, play: null, tick: null, speed: 14, menu: null, tmp: '', link: null, W: 1200, H: 800, tb: 0});
 export const V = reactive({x: 0, y: 0, z: 1});
@@ -90,7 +90,7 @@ function freeSpot(x, y, dir = 'down'){
   }
   return {x, y};
 }
-const full = () => D().nodes.length - 1 >= L.value.maxNodes && (toast(`Màn này cho tối đa ${L.value.maxNodes} khối.`), true);
+const full = () => D().nodes.length - 1 >= L.value.maxNodes && (toast(t_(`Màn này cho tối đa ${L.value.maxNodes} khối.`, `This level allows at most ${L.value.maxNodes} blocks.`)), true);
 const newId = () => 'n' + Date.now().toString(36) + Math.floor(Math.random() * 99);
 
 export function addNode(type){
@@ -108,7 +108,7 @@ export function addNode(type){
 export function duplicate(id){
   const n = byId(id);
   if (!n || running()) return;
-  if (n.type === 'client') return toast('Mỗi màn chỉ có một khối Người dùng.');
+  if (n.type === 'client') return toast(t_('Mỗi màn chỉ có một khối Người dùng.', 'Each level has only one Users block.'));
   if (full()) return;
   pushHist();
   const s = JSON.parse(JSON.stringify(n.s));
@@ -125,12 +125,13 @@ export function duplicate(id){
     copied++;
   }
   G.sel = {node: nid}; edited();
-  toast(`Đã nhân bản ${TYPES[n.type].name}` + (copied ? ` kèm ${copied} đường nối` : '') + (skipped ? `; bỏ ${skipped} đường vì cổng phía trước đã đủ` : '') + '.');
+  toast(t_(`Đã nhân bản ${TYPES[n.type].name}` + (copied ? ` kèm ${copied} đường nối` : '') + (skipped ? `; bỏ ${skipped} đường vì cổng phía trước đã đủ` : '') + '.',
+    `Duplicated ${TYPES[n.type].name}` + (copied ? ` with ${copied} wire${copied > 1 ? 's' : ''}` : '') + (skipped ? `; skipped ${skipped} because the port before it is full` : '') + '.'));
 }
 export function removeNode(id){
   const n = byId(id);
   if (!n || running()) return;
-  if (n.type === 'client') return toast('Không xoá được khối Người dùng.');
+  if (n.type === 'client') return toast(t_('Không xoá được khối Người dùng.', 'The Users block cannot be deleted.'));
   pushHist();
   const d = D();
   d.nodes = d.nodes.filter(x => x.id !== id);
@@ -149,15 +150,15 @@ export function delSel(){
 function whyNot(a, b, d = D()){
   const A = byId(a), B = byId(b);
   const q = portFor(A.type, B.type);
-  if (!q) return `${TYPES[A.type].name} không nối tới ${TYPES[B.type].name} được.`;
-  if (d.edges.some(e => e.a === a && e.b === b)) return 'Hai khối này đã nối với nhau.';
+  if (!q) return t_(`${TYPES[A.type].name} không nối tới ${TYPES[B.type].name} được.`, `${TYPES[A.type].name} cannot connect to ${TYPES[B.type].name}.`);
+  if (d.edges.some(e => e.a === a && e.b === b)) return t_('Hai khối này đã nối với nhau.', 'These two blocks are already connected.');
   const used = d.edges.filter(e => e.a === a && q.to.includes(byId(e.b)?.type));
   if (q.max && used.length >= q.max) {
-    if (A.type === 'client' && q.p === 'http') return 'Cổng http của Người dùng chỉ nối một khối. Muốn chia tải, đặt ALB ở giữa.';
-    if (q.p === 'mail') return 'Tối đa hai SES: một chính, một dự phòng ở Region khác.';
-    return `Cổng ${q.p} của ${TYPES[A.type].name} chỉ nối ${q.max} khối.`;
+    if (A.type === 'client' && q.p === 'http') return t_('Cổng http của Người dùng chỉ nối một khối. Muốn chia tải, đặt ALB ở giữa.', 'The http port of Users connects to one block only. To spread the load, put an ALB in between.');
+    if (q.p === 'mail') return t_('Tối đa hai SES: một chính, một dự phòng ở Region khác.', 'At most two SES: one primary, one fallback in another Region.');
+    return t_(`Cổng ${q.p} của ${TYPES[A.type].name} chỉ nối ${q.max} khối.`, `The ${q.p} port of ${TYPES[A.type].name} connects to ${q.max} block${q.max > 1 ? 's' : ''} only.`);
   }
-  if (COMPUTE.includes(A.type) && STORE.includes(B.type) && d.edges.some(e => e.a === a && STORE.includes(byId(e.b)?.type))) return `${TYPES[A.type].name} chỉ nối một CSDL chính (RDS hoặc DynamoDB).`;
+  if (COMPUTE.includes(A.type) && STORE.includes(B.type) && d.edges.some(e => e.a === a && STORE.includes(byId(e.b)?.type))) return t_(`${TYPES[A.type].name} chỉ nối một CSDL chính (RDS hoặc DynamoDB).`, `${TYPES[A.type].name} connects to one primary database only (RDS or DynamoDB).`);
   return null;
 }
 const provFb = (a, d = D()) => { const p = d.edges.filter(e => e.a === a && byId(e.b)?.type === 'prov'); return p.length === 1 && !p[0].fb; };
@@ -190,19 +191,19 @@ export function startMove(){ pushHist(); }
 export function endMove(moved){ if (!moved) hist.pop(); else commit(); hs(); }
 export function undo(){
   if (running()) return;
-  if (!hist.length) return toast('Không còn gì để hoàn tác.');
+  if (!hist.length) return toast(t_('Không còn gì để hoàn tác.', 'Nothing left to undo.'));
   fut.push(JSON.stringify(D())); replace(JSON.parse(hist.pop())); hs(); G.sel = null; edited();
 }
 export function redo(){
   if (running()) return;
-  if (!fut.length) return toast('Không còn gì để làm lại.');
+  if (!fut.length) return toast(t_('Không còn gì để làm lại.', 'Nothing left to redo.'));
   hist.push(JSON.stringify(D())); replace(JSON.parse(fut.pop())); hs(); G.sel = null; edited();
 }
 export function clearAll(){
   if (running()) return;
   const st = L.value.start;
   pushHist(); replace(st ? startLaidOut(L.value) : blank()); G.sel = null; edited(); fit();
-  toast(st ? 'Đã đưa về thiết kế ban đầu của màn. Bấm Hoàn tác nếu lỡ tay.' : 'Đã xoá. Bấm Hoàn tác nếu lỡ tay.');
+  toast(st ? t_('Đã đưa về thiết kế ban đầu của màn. Bấm Hoàn tác nếu lỡ tay.', 'Back to the starting design of this level. Press Undo if that was a mistake.') : t_('Đã xoá. Bấm Hoàn tác nếu lỡ tay.', 'Cleared. Press Undo if that was a mistake.'));
 }
 
 // ---------- sắp xếp theo tầng ----------
@@ -240,9 +241,9 @@ export function layout(d){
 export function arrange(){
   if (running()) return;
   const d = D();
-  if (d.nodes.length < 2) return toast('Bảng còn trống, chưa có gì để sắp xếp.');
+  if (d.nodes.length < 2) return toast(t_('Bảng còn trống, chưa có gì để sắp xếp.', 'The board is empty, nothing to arrange.'));
   const to = layout(d);
-  if (d.nodes.every(n => n.x === to[n.id].x && n.y === to[n.id].y)) { fit(); return toast('Các khối đã thẳng hàng theo tầng.'); }
+  if (d.nodes.every(n => n.x === to[n.id].x && n.y === to[n.id].y)) { fit(); return toast(t_('Các khối đã thẳng hàng theo tầng.', 'The blocks are already lined up in tiers.')); }
   pushHist();
   const from = Object.fromEntries(d.nodes.map(n => [n.id, {x: n.x, y: n.y}]));
   const done = () => { d.nodes.forEach(n => Object.assign(n, to[n.id])); commit(); fit(); };
@@ -261,7 +262,7 @@ export function run(){
   const d = D();
   const errs = TV.validate(L.value, d);
   if (errs.length) return toast(errs[0]);
-  if (d.nodes.length < 2) return toast('Bảng còn trống. Thêm khối và nối từ Người dùng.');
+  if (d.nodes.length < 2) return toast(t_('Bảng còn trống. Thêm khối và nối từ Người dùng.', 'The board is empty. Add blocks and connect them from Users.'));
   clearResult(); G.sel = null; G.menu = null;
   const out = TV.simulate(L.value, JSON.parse(JSON.stringify(d)));
   G.play = {series: out.series, res: out.res, i: 0, done: false};
@@ -312,12 +313,12 @@ export function useAnswer(){
   pushHist(); replace(answerLaidOut()); G.sel = null; edited();
   setOpen('ans', false);
   requestAnimationFrame(fit);
-  toast('Đã dựng đáp án lên bảng. Bấm Chạy thử để xem, hoặc Hoàn tác để về thiết kế của bạn.');
+  toast(t_('Đã dựng đáp án lên bảng. Bấm Chạy thử để xem, hoặc Hoàn tác để về thiết kế của bạn.', 'The answer is on the board. Press Run to watch it, or Undo to go back to your design.'));
 }
 
 // ---------- hướng dẫn nối dây: những dây còn thiếu trong thiết kế hiện tại ----------
 const nm = n => TYPES[n.type].name + (n.type === 'app' && D().nodes.filter(x => x.type === 'app').length > 1 ? ` (${ZONES[n.s.zone || 'A']})` : '');
-const or = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' hoặc ' + a[a.length - 1];
+const or = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + t_(' hoặc ', ' or ') + a[a.length - 1];
 export function wiringTodo(){
   const d = D(), lv = L.value, tr = lv.traffic, out = [];
   const outs = n => d.edges.filter(e => e.a === n.id).map(e => byId(e.b)).filter(Boolean);
@@ -334,31 +335,31 @@ export function wiringTodo(){
   const cl = d.nodes.find(n => n.type === 'client');
   const co = outs(cl);
   const FRONT = ['lb', 'apigw', 'app'];
-  if (!co.length) need(cl, onBoard(['cdn']).length && !onBoard(FRONT).length ? 'file' : 'http', onBoard(['cdn']).length && !onBoard(FRONT).length ? ['cdn'] : FRONT, 'mọi yêu cầu bắt đầu từ Người dùng');
-  else if (tr.static && onBoard(['cdn']).length && !co.some(n => n.type === 'cdn')) step('Người dùng', 'file', 'CloudFront', 'để CloudFront trả ảnh thay cho EC2');
+  if (!co.length) need(cl, onBoard(['cdn']).length && !onBoard(FRONT).length ? 'file' : 'http', onBoard(['cdn']).length && !onBoard(FRONT).length ? ['cdn'] : FRONT, t_('mọi yêu cầu bắt đầu từ Người dùng', 'every request starts from Users'));
+  else if (tr.static && onBoard(['cdn']).length && !co.some(n => n.type === 'cdn')) step(TYPES.client.name, 'file', 'CloudFront', t_('để CloudFront trả ảnh thay cho EC2', 'so CloudFront serves images instead of EC2'));
   for (const n of d.nodes) {
     if (n.type === 'client') continue;
     if (!ins(n).length) {
       const src = d.nodes.filter(m => m !== n && portFor(m.type, n.type));
       const p = src.length ? portFor(src[0].type, n.type).p : null;
-      if (src.length) step(or([...new Set(src.map(nm))]), p, nm(n), `${TYPES[n.type].name} chưa có dây vào`);
+      if (src.length) step(or([...new Set(src.map(nm))]), p, nm(n), t_(`${TYPES[n.type].name} chưa có dây vào`, `${TYPES[n.type].name} has no incoming wire`));
       continue;
     }
     const o = outs(n), has = t => o.some(x => t.includes(x.type));
     const isC = COMPUTE.includes(n.type), stores = onBoard(STORE).length ? [...new Set(onBoard(STORE).map(x => x.type))] : ['db', 'ddb'];
-    if (n.type === 'lb' && !has(COMPUTE)) need(n, 'http', onBoard(['lambda']).length && !onBoard(['app']).length ? ['lambda'] : ['app'], 'ALB chưa chia cho EC2 nào');
-    if (n.type === 'apigw' && !has(['lambda'])) need(n, 'http', ['lambda'], 'API Gateway cần Lambda để chạy code');
-    if (n.type === 'cdn' && !has(FRONT) && !co.some(x => x.type !== 'cdn') && (tr.read || tr.write || tr.job)) need(n, 'miss', FRONT, 'yêu cầu không phải ảnh cần về origin');
+    if (n.type === 'lb' && !has(COMPUTE)) need(n, 'http', onBoard(['lambda']).length && !onBoard(['app']).length ? ['lambda'] : ['app'], t_('ALB chưa chia cho EC2 nào', 'the ALB does not send to any EC2 yet'));
+    if (n.type === 'apigw' && !has(['lambda'])) need(n, 'http', ['lambda'], t_('API Gateway cần Lambda để chạy code', 'API Gateway needs Lambda to run code'));
+    if (n.type === 'cdn' && !has(FRONT) && !co.some(x => x.type !== 'cdn') && (tr.read || tr.write || tr.job)) need(n, 'miss', FRONT, t_('yêu cầu không phải ảnh cần về origin', 'non-image requests must go to the origin'));
     if (isC && (tr.read || tr.write) && !has([...STORE, 'cache', 'replica'])) {
-      if (onBoard(STORE).length || !onBoard(['cache']).length) need(n, 'data', stores, 'đọc và ghi cần nơi lưu dữ liệu');
-      else need(n, 'kv', ['cache'], 'đọc và ghi cần nơi lưu dữ liệu');
+      if (onBoard(STORE).length || !onBoard(['cache']).length) need(n, 'data', stores, t_('đọc và ghi cần nơi lưu dữ liệu', 'reads and writes need a place to store data'));
+      else need(n, 'kv', ['cache'], t_('đọc và ghi cần nơi lưu dữ liệu', 'reads and writes need a place to store data'));
     }
     if (isC && tr.write && has(['cache', 'replica']) && !has(STORE) && !onBoard(['cache']).some(c => outs(c).some(x => STORE.includes(x.type))))
-      need(n, 'data', stores, 'lượt ghi phải tới được CSDL chính');
-    if (isC && tr.job && !has(['queue', 'prov'])) need(n, onBoard(['queue']).length ? 'job' : 'mail', onBoard(['queue']).length ? ['queue'] : ['queue', 'prov'], 'email cần đường gửi đi');
-    if (n.type === 'cache' && !has([...STORE, 'replica'])) need(n, 'miss', [...stores, 'replica'], 'lượt đọc trượt và lượt ghi cần đi tiếp');
-    if (n.type === 'queue' && !has(['worker'])) need(n, 'job', ['worker'], 'cần EC2 Worker lấy việc ra làm');
-    if (n.type === 'worker' && !has(['prov'])) need(n, 'mail', ['prov'], 'worker cần SES để gửi email');
+      need(n, 'data', stores, t_('lượt ghi phải tới được CSDL chính', 'writes must reach the primary database'));
+    if (isC && tr.job && !has(['queue', 'prov'])) need(n, onBoard(['queue']).length ? 'job' : 'mail', onBoard(['queue']).length ? ['queue'] : ['queue', 'prov'], t_('email cần đường gửi đi', 'emails need a way out'));
+    if (n.type === 'cache' && !has([...STORE, 'replica'])) need(n, 'miss', [...stores, 'replica'], t_('lượt đọc trượt và lượt ghi cần đi tiếp', 'read misses and writes must go further'));
+    if (n.type === 'queue' && !has(['worker'])) need(n, 'job', ['worker'], t_('cần EC2 Worker lấy việc ra làm', 'an EC2 Worker must take the jobs'));
+    if (n.type === 'worker' && !has(['prov'])) need(n, 'mail', ['prov'], t_('worker cần SES để gửi email', 'workers need SES to send email'));
   }
   const seen = new Set();
   return out.filter(x => { const k = [x.add, x.from, x.p, x.to].join('|'); return !seen.has(k) && seen.add(k); });

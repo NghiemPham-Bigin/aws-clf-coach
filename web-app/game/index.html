@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trụ Vững AWS</title>
-<meta name="claude:search" content="Trụ Vững AWS là game giải đố kiến trúc AWS bằng tiếng Việt, viết bằng Vue, đi kèm app học AWS Coach. Có hai lộ trình màn chơi: CLF-C02 (Cloud Practitioner, 16 màn) và SAA-C03 (Solutions Architect – Associate, 17 màn). Người chơi kéo thả dịch vụ AWS như EC2, ALB, Auto Scaling, Lambda, API Gateway, RDS Multi-AZ, Read Replica, DynamoDB, ElastiCache, CloudFront, SQS và SES, chọn instance type, Availability Zone, cách mua On-Demand, Savings Plans hay Spot, rồi chạy mô phỏng có sự cố như mất một AZ, RDS hỏng, Spot bị thu hồi, SES một Region gián đoạn. Mỗi màn dạy một kiến thức kèm mẹo thi và liên kết tới ngày học trong khoá. Giao diện tối kiểu game neon.">
+<meta name="claude:search" content="Trụ Vững AWS là game giải đố kiến trúc AWS, song ngữ Việt – Anh, viết bằng Vue, đi kèm app học AWS Coach. Có hai lộ trình màn chơi: CLF-C02 (Cloud Practitioner, 16 màn) và SAA-C03 (Solutions Architect – Associate, 17 màn). Người chơi kéo thả dịch vụ AWS như EC2, ALB, Auto Scaling, Lambda, API Gateway, RDS Multi-AZ, Read Replica, DynamoDB, ElastiCache, CloudFront, SQS và SES, chọn instance type, Availability Zone, cách mua On-Demand, Savings Plans hay Spot, rồi chạy mô phỏng có sự cố như mất một AZ, RDS hỏng, Spot bị thu hồi, SES một Region gián đoạn. Mỗi màn dạy một kiến thức kèm mẹo thi và liên kết tới ngày học trong khoá. Giao diện nền trắng, xanh lá như app AWS Coach, có chế độ tối.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Saira:wdth,wght@100..125,700..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<script>{let t='light';try{if(localStorage.getItem('clf-theme')==='dark')t='dark'}catch(e){}document.documentElement.dataset.theme=t}</script>
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"vue":"./vendor/vue-3.5.47.esm-browser.prod.js"}}</script>
 </head>
 <body>
-<div id="app"><p class="boot">Đang tải Trụ Vững AWS…</p></div>
+<div id="app"><p class="boot">Trụ Vững AWS…</p></div>
 <script src="sim.js"></script>
 <script src="levels.js"></script>
+<script src="levels-en.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

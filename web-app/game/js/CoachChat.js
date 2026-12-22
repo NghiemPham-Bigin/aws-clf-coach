@@ -1,6 +1,6 @@
 // Ô chat Coach AI: nút nổi góc phải dưới, hỏi đáp về AWS và hai chứng chỉ CLF-C02, SAA-C03
 import { reactive, computed, nextTick, ref, watch } from 'vue';
-import { TV, TYPES, KNAME, COURSES, route, narrow } from './store.js';
+import { TV, TYPES, KNAME, COURSES, route, narrow, tr } from './store.js';
 import { OUT, REFUSAL } from './coach-prompt.js';
 import { G, L, D } from './play/game.js';
 import { askCoach, renderMd, CoachError } from './coach.js';
@@ -34,9 +34,9 @@ export default {
     const box = ref(null), field = ref(null);
     const inPlay = computed(() => route.value.startsWith('play-'));
     const tips = computed(() => [
-      'Khác nhau giữa RDS Multi-AZ và Read Replica?',
-      'Khi nào nên dùng Lambda thay vì EC2?',
-      inPlay.value ? 'Gợi ý hướng đi cho màn mình đang chơi' : 'Spot, Savings Plans hay On-Demand: chọn thế nào trong đề thi?',
+      tr('Khác nhau giữa RDS Multi-AZ và Read Replica?', 'What is the difference between RDS Multi-AZ and a Read Replica?'),
+      tr('Khi nào nên dùng Lambda thay vì EC2?', 'When should I use Lambda instead of EC2?'),
+      inPlay.value ? tr('Gợi ý hướng đi cho màn mình đang chơi', 'Give me a direction for the level I am playing') : tr('Spot, Savings Plans hay On-Demand: chọn thế nào trong đề thi?', 'Spot, Savings Plans or On-Demand: how do I choose on the exam?'),
     ]);
     const down = () => nextTick(() => { const el = box.value; if (el) el.scrollTop = el.scrollHeight; });
     const toggle = v => { C.open = v; if (v) nextTick(() => { field.value && field.value.focus(); down(); }); };
@@ -54,11 +54,11 @@ export default {
         const full = await askCoach(hist, playContext(), {signal: ctrl.signal, onText: t => { a.content = String(t).trim().startsWith(OUT) ? '' : t; down(); }});
         a.content = full || a.content;
         if (String(a.content).trim().startsWith(OUT) || String(full || '').trim().startsWith(OUT)) { a.content = REFUSAL; a.refused = true; }
-        if (!a.content) throw new CoachError('Coach không trả lời được, thử hỏi lại nhé.');
+        if (!a.content) throw new CoachError(tr('Coach không trả lời được, thử hỏi lại nhé.', 'Coach could not answer, please ask again.'));
       } catch (e) {
         if (ctrl && ctrl.signal.aborted) { if (!a.content) C.msgs.splice(C.msgs.indexOf(a), 1); }
         else {
-          C.err = e instanceof CoachError ? e.message : 'Coach đang gặp lỗi, thử lại sau nhé.';
+          C.err = e instanceof CoachError ? e.message : tr('Coach đang gặp lỗi, thử lại sau nhé.', 'Coach ran into an error, try again later.');
           if (!a.content) C.msgs.splice(C.msgs.indexOf(a) - 1, 2);   // bỏ câu hỏi lỗi để hỏi lại
           C.input = C.input || q;
         }
@@ -71,30 +71,31 @@ export default {
     return {C, box, field, inPlay, tips, narrow, toggle, send, stop, clear, key, renderMd};
   },
   template: `<div :class="['coachai', {inplay: inPlay}]">
-    <button v-if="!C.open" class="cfab" @click="toggle(true)" aria-label="Mở Coach AI">
+    <button v-if="!C.open" class="cfab" @click="toggle(true)" :aria-label="tr('Mở Coach AI', 'Open Coach AI')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span>Coach AI</span>
     </button>
     <section v-else class="cbox" role="dialog" aria-label="Coach AI">
       <header><span><i>AI</i>Coach AWS</span>
-        <button v-if="C.msgs.length" class="cl" @click="clear" title="Xoá cuộc trò chuyện">Làm mới</button>
-        <button class="x" @click="toggle(false)" aria-label="Đóng Coach AI">✕</button></header>
+        <button v-if="C.msgs.length" class="cl" @click="clear" :title="tr('Xoá cuộc trò chuyện', 'Clear the conversation')">{{ tr('Làm mới', 'Clear') }}</button>
+        <button class="x" @click="toggle(false)" :aria-label="tr('Đóng Coach AI', 'Close Coach AI')">✕</button></header>
       <div ref="box" class="cmsgs" aria-live="polite">
         <div v-if="!C.msgs.length" class="chello">
-          <p>Hỏi mình về <b>AWS</b> và hai chứng chỉ <b>CLF-C02</b>, <b>SAA-C03</b>: dịch vụ, kiến trúc, mẹo thi, cách giải màn… <span v-if="inPlay">Mình cũng thấy màn bạn đang chơi.</span></p>
+          <p v-if="LANG === 'en'">Ask me about <b>AWS</b> and the <b>CLF-C02</b> and <b>SAA-C03</b> certifications: services, architecture, exam tips, how to solve a level… <span v-if="inPlay">I can also see the level you are playing.</span></p>
+          <p v-else>Hỏi mình về <b>AWS</b> và hai chứng chỉ <b>CLF-C02</b>, <b>SAA-C03</b>: dịch vụ, kiến trúc, mẹo thi, cách giải màn… <span v-if="inPlay">Mình cũng thấy màn bạn đang chơi.</span></p>
           <button v-for="t in tips" :key="t" class="ctip" @click="send(t)">{{ t }}</button>
         </div>
         <div v-for="(m, i) in C.msgs" :key="i" :class="['cm', m.role]">
           <div v-if="m.role === 'user'" class="bub">{{ m.content }}</div>
-          <div v-else class="bub md"><span v-if="!m.content" class="think">Đang suy nghĩ<i>.</i><i>.</i><i>.</i></span><div v-else v-html="renderMd(m.content)"></div></div>
+          <div v-else class="bub md"><span v-if="!m.content" class="think">{{ tr('Đang suy nghĩ', 'Thinking') }}<i>.</i><i>.</i><i>.</i></span><div v-else v-html="renderMd(m.content)"></div></div>
         </div>
         <p v-if="C.err" class="cerr" role="alert">{{ C.err }}</p>
       </div>
       <form class="cin" @submit.prevent="send()">
-        <textarea ref="field" v-model="C.input" rows="2" maxlength="2000" placeholder="Ví dụ: vì sao màn này cần Multi-AZ?" @keydown="key" aria-label="Câu hỏi cho Coach"></textarea>
-        <button v-if="C.busy" type="button" class="btn sm" @click="stop">Dừng</button>
-        <button v-else type="submit" class="btn go sm" :disabled="!C.input.trim()">Gửi</button>
+        <textarea ref="field" v-model="C.input" rows="2" maxlength="2000" :placeholder="tr('Ví dụ: vì sao màn này cần Multi-AZ?', 'For example: why does this level need Multi-AZ?')" @keydown="key" :aria-label="tr('Câu hỏi cho Coach', 'Question for Coach')"></textarea>
+        <button v-if="C.busy" type="button" class="btn sm" @click="stop">{{ tr('Dừng', 'Stop') }}</button>
+        <button v-else type="submit" class="btn go sm" :disabled="!C.input.trim()">{{ tr('Gửi', 'Send') }}</button>
       </form>
-      <small class="cnote">Chỉ trả lời về AWS, CLF-C02 và SAA-C03, không tìm web. AI có thể sai: giá và hạn mức hãy kiểm tra trang AWS chính thức.</small>
+      <small class="cnote">{{ tr('Chỉ trả lời về AWS, CLF-C02 và SAA-C03, không tìm web. AI có thể sai: giá và hạn mức hãy kiểm tra trang AWS chính thức.', 'Answers only about AWS, CLF-C02 and SAA-C03, no web search. AI can be wrong: check prices and quotas on the official AWS pages.') }}</small>
     </section>
   </div>`,
 };

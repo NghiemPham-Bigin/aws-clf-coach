@@ -1,6 +1,7 @@
 // Điểm vào: dựng ứng dụng Vue và chọn trang theo địa chỉ #...
 import { createApp, computed, watch } from 'vue';
-import { route, toastMsg, restore } from './store.js';
+import { route, toastMsg, restore, tr, LANG } from './store.js';
+document.documentElement.lang = LANG;
 import { startCloud } from './cloud.js';
 import HomePage from './pages/HomePage.js';
 import LevelsPage from './pages/LevelsPage.js';
@@ -8,7 +9,7 @@ import GuidePage from './pages/GuidePage.js';
 import PlayPage from './pages/PlayPage.js';
 import CoachChat from './CoachChat.js';
 
-const TITLES = {home: 'Trụ Vững AWS', levels: 'Màn chơi · Trụ Vững AWS', guide: 'Hướng dẫn · Trụ Vững AWS'};
+const TITLES = {home: 'Trụ Vững AWS', levels: tr('Màn chơi', 'Levels') + ' · Trụ Vững AWS', guide: tr('Hướng dẫn', 'Guide') + ' · Trụ Vững AWS'};
 const App = {
   components: {HomePage, LevelsPage, GuidePage, PlayPage, CoachChat},
   setup(){
@@ -25,5 +26,5 @@ const App = {
     <div :class="['toast', {on: toastMsg}]" role="status">{{ toastMsg }}</div>`,
 };
 
-const start = data => { restore(data); createApp(App).mount('#app'); startCloud(); };
+const start = data => { restore(data); const app = createApp(App); app.config.globalProperties.tr = tr; app.config.globalProperties.LANG = LANG; app.mount('#app'); startCloud(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);

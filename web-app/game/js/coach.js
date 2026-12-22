@@ -1,5 +1,6 @@
 // Gọi Coach AI qua khả năng `sample` của trang trên claude.ai: không có công cụ, không tìm web, không cần khoá hay backend.
 import { COACH_SYSTEM, COACH_MAX_TURNS, COACH_MAX_CHARS } from './coach-prompt.js';
+import { tr } from './store.js';
 
 let sampleP = null;
 const getSample = () => sampleP ??= (window.claude && window.claude.use ? window.claude.use('sample').catch(() => null) : Promise.resolve(null));
@@ -28,12 +29,12 @@ export async function askCoach(history, context, {onText, signal} = {}) {
       return r.text;
     } catch (e) {
       if (signal && signal.aborted) throw e;
-      if (e && e.code === 'not_granted') throw new CoachError('Bạn chưa cho phép trang này hỏi Claude.');
-      if (e && e.code === 'rate_limited') throw new CoachError('Coach đang bận, thử lại sau ít phút nhé.');
-      throw new CoachError('Coach đang gặp lỗi, thử lại sau nhé.');
+      if (e && e.code === 'not_granted') throw new CoachError(tr('Bạn chưa cho phép trang này hỏi Claude.', 'You have not allowed this page to ask Claude.'));
+      if (e && e.code === 'rate_limited') throw new CoachError(tr('Coach đang bận, thử lại sau ít phút nhé.', 'Coach is busy, try again in a few minutes.'));
+      throw new CoachError(tr('Coach đang gặp lỗi, thử lại sau nhé.', 'Coach ran into an error, try again later.'));
     }
   }
-  throw new CoachError('Coach chỉ chạy khi mở game trên claude.ai (trong app AWS Coach). Không tìm web, không dùng backend.');
+  throw new CoachError(tr('Coach chỉ chạy khi mở game trên claude.ai (trong app AWS Coach). Không tìm web, không dùng backend.', 'Coach only works when the game is opened on claude.ai (inside the AWS Coach app). No web search, no backend.'));
 }
 
 // Markdown tối giản và an toàn: thoát toàn bộ HTML trước, rồi mới thêm vài thẻ định dạng

@@ -46,7 +46,7 @@ export default {
     return {style, down, move, up, front: () => front(props.p), close: () => emit('close')};
   },
   template: `<section :class="['float', 'panel', extra]" :data-p="p" :style="style" @pointerdown="front" :aria-label="title">
-    <header @pointerdown="down" @pointermove="move" @pointerup="up"><span><i>{{ mark }}</i>{{ title }}</span><button v-if="!fixed" class="x" @click="close" aria-label="Đóng">✕</button></header>
+    <header @pointerdown="down" @pointermove="move" @pointerup="up"><span><i>{{ mark }}</i>{{ title }}</span><button v-if="!fixed" class="x" @click="close" :aria-label="tr('Đóng', 'Close')">✕</button></header>
     <slot/>
   </section>`,
 };

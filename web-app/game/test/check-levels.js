@@ -16,4 +16,12 @@ for (const l of TV.LEVELS) {
   for (const k of ['id','name','lesson','exam','learn','day','story']) if (!l[k]) { bad++; line += `\n     missing ${k}`; }
   console.log(line);
 }
+// Bản tiếng Anh: đủ trường, số gợi ý và lý do khớp bản tiếng Việt
+const EN = require('../levels-en.js');
+for (const l of TV.LEVELS) {
+  const t = EN.T[l.id]; if (!t) { bad++; console.log('✗ no English text for ' + l.id); continue; }
+  for (const k of ['name','learn','story','lesson','exam']) if (!t[k]) { bad++; console.log(`✗ ${l.id}: English ${k} missing`); }
+  for (const k of ['hints','why']) if ((t[k] || []).length !== l[k].length) { bad++; console.log(`✗ ${l.id}: English ${k} has ${(t[k]||[]).length}, Vietnamese ${l[k].length}`); }
+  if (!EN.CH[l.ch]) { bad++; console.log(`✗ chapter "${l.ch}" has no English name`); }
+}
 console.log(bad ? `\n${bad} problem(s)` : '\nall levels ok'); process.exit(bad ? 1 : 0);

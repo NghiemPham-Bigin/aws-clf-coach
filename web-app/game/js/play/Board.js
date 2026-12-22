@@ -1,6 +1,6 @@
 // Bảng thiết kế: kéo khối, nối dây, kéo nền để di chuyển, lăn chuột để phóng to, chuột phải mở menu
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
-import { NW, NH, PORTS, portsOf, TYPES, toast } from '../store.js';
+import { NW, NH, PORTS, portsOf, TYPES, toast, tr } from '../store.js';
 import { Diagram } from '../ui.js';
 import { G, V, D, byId, running, clearResult, link, startMove, endMove, zoomAt } from './game.js';
 
@@ -72,7 +72,7 @@ export default {
       const p = pt(ev);
       const tgt = D().nodes.find(n => p.x >= n.x - 8 && p.x <= n.x + NW + 8 && p.y >= n.y - 8 && p.y <= n.y + NH + 8);
       if (!tgt || tgt.id === d.from) return;
-      if (!d.q.to.includes(tgt.type)) return toast(`Cổng ${d.q.p} chỉ nối tới ${d.q.to.map(t => TYPES[t].name).join(', ')}.`);
+      if (!d.q.to.includes(tgt.type)) return toast(tr(`Cổng ${d.q.p} chỉ nối tới `, `The ${d.q.p} port only connects to `) + d.q.to.map(t => TYPES[t].name).join(', ') + '.');
       link(d.from, tgt.id);
     }
     function context(ev){
@@ -87,9 +87,9 @@ export default {
     function wheel(ev){ const r = svg.value.getBoundingClientRect(); zoomAt(ev.deltaY < 0 ? 1.12 : 1 / 1.12, ev.clientX - r.left, ev.clientY - r.top); }
     return {svg, viewBox, G, D, down, move, up, context, wheel};
   },
-  template: `<svg id="board" ref="svg" :class="{linking: G.link}" :viewBox="viewBox" role="application" aria-label="Bảng thiết kế"
+  template: `<svg id="board" ref="svg" :class="{linking: G.link}" :viewBox="viewBox" role="application" :aria-label="tr('Bảng thiết kế', 'Design board')"
       @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @contextmenu="context" @wheel.prevent="wheel">
-    <defs><pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#2D2D4A" stroke-opacity=".7"/></pattern></defs>
+    <defs><pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" style="stroke:var(--line)"/></pattern></defs>
     <rect x="-6000" y="-6000" width="12000" height="12000" fill="url(#g)"/>
     <Diagram :d="D()" :tick="G.tick" :sel="G.sel" :linking="G.link"/>
     <path v-if="G.tmp" class="edge" :d="G.tmp" style="stroke:var(--cyan);stroke-dasharray:5 5"/>

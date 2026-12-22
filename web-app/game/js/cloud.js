@@ -1,7 +1,7 @@
 // Lưu tiến độ lên tài khoản người chơi (kho dữ liệu riêng của trang), để không mất khi trình duyệt xoá bộ nhớ.
 // Mỗi người một tài liệu riêng: data/users/<id>/game (tiến độ khoá học của AWS Coach nằm ở .../progress). Bản trên trình duyệt vẫn giữ làm dự phòng.
 import { toRaw } from 'vue';
-import { S, fix, save, onSave, sync, toast, totalStars } from './store.js';
+import { S, fix, save, onSave, sync, toast, totalStars , tr } from './store.js';
 
 let doc = null, ready = false, busy = false, again = false, timer = 0;
 
@@ -68,5 +68,5 @@ export async function startCloud(){
   }
   ready = true;
   save();        // ghi bản đã gộp vào trình duyệt và lên tài khoản
-  if (totalStars() > before) toast(`Đã tải tiến độ từ tài khoản của bạn: ${totalStars()} sao.`);
+  if (totalStars() > before) toast(tr(`Đã tải tiến độ từ tài khoản của bạn: ${totalStars()} sao.`, `Loaded your progress from your account: ${totalStars()} stars.`));
 }

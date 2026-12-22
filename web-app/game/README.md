@@ -2,7 +2,10 @@
 
 A puzzle game inside the AWS Coach app. The learner builds an architecture from AWS services, then runs a simulation with failures. It is based on the engine of [Trụ Vững](https://github.com/NghiemPham-Bigin/still-standing) (system-design puzzle), with the physical blocks (servers, databases, load balancers) replaced by AWS services and AWS mechanics.
 
-The UI is in Vietnamese with AWS terms in English. Prices and capacities are game numbers for comparing options, not AWS prices.
+The game is bilingual (Vietnamese / English) and uses the theme of the AWS Coach app (white background, green components, Fraunces + DM Sans, dark mode). Language and theme are shared with the study app through `localStorage` (`clf-lang`, `clf-theme`): switching either in one place applies to the other. Prices and capacities are game numbers for comparing options, not AWS prices.
+
+- UI strings use `tr(vi, en)` (from `js/store.js`, available in every template).
+- Level text in English lives in `levels-en.js`, keyed by level id; `sim.js` applies it when the language is English.
 
 ## Levels
 
@@ -32,7 +35,7 @@ cd web-app && python3 -m http.server 8765   # then open http://localhost:8765/ga
 ```
 
 ```bash
-node web-app/game/test/check-levels.js       # every answer passes with 3 stars, traps fail, start designs fail
+node web-app/game/test/check-levels.js       # every answer passes with 3 stars, traps fail, start designs fail, English text complete
 ```
 
 Progress is kept in this browser (`truvung-aws.v1`) and, on claude.ai, in the artifact store at `data/users/<id>/game`.

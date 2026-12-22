@@ -1,6 +1,6 @@
 // Menu chuột phải trên bảng: nhân bản, xoá khối; xoá đường nối; sắp xếp tầng
 import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
-import { TYPES } from '../store.js';
+import { TYPES, tr } from '../store.js';
 import { G, byId, duplicate, removeNode, removeEdge, arrange, fit, setOpen } from './game.js';
 
 const I = {
@@ -22,17 +22,17 @@ export default {
         const c = n.type === 'client';
         return [
           {h: TYPES[n.type].name},
-          {k: 'dup', t: 'Nhân bản', kb: 'Ctrl D', off: c, run: () => duplicate(n.id)},
-          {k: 'set', t: 'Thuộc tính', run: () => { G.sel = {node: n.id}; }},
-          {k: 'del', t: 'Xoá khối', kb: 'Delete', off: c, danger: true, run: () => removeNode(n.id)},
+          {k: 'dup', t: tr('Nhân bản', 'Duplicate'), kb: 'Ctrl D', off: c, run: () => duplicate(n.id)},
+          {k: 'set', t: tr('Thuộc tính', 'Properties'), run: () => { G.sel = {node: n.id}; }},
+          {k: 'del', t: tr('Xoá khối', 'Delete block'), kb: 'Delete', off: c, danger: true, run: () => removeNode(n.id)},
         ];
       }
-      if (m.edge != null) return [{h: 'Đường nối'}, {k: 'del', t: 'Xoá đường nối', kb: 'Delete', danger: true, run: () => removeEdge(m.edge)}];
+      if (m.edge != null) return [{h: tr('Đường nối', 'Connection')}, {k: 'del', t: tr('Xoá đường nối', 'Delete connection'), kb: 'Delete', danger: true, run: () => removeEdge(m.edge)}];
       return [
-        {h: 'Bảng'},
-        {k: 'add', t: 'Thêm khối', run: () => setOpen('pal', true)},
-        {k: 'lay', t: 'Sắp xếp theo tầng', run: arrange},
-        {k: 'fit', t: 'Vừa màn hình', run: fit},
+        {h: tr('Bảng', 'Board')},
+        {k: 'add', t: tr('Thêm khối', 'Add blocks'), run: () => setOpen('pal', true)},
+        {k: 'lay', t: tr('Sắp xếp theo tầng', 'Arrange by tier'), run: arrange},
+        {k: 'fit', t: tr('Vừa màn hình', 'Fit to screen'), run: fit},
       ];
     });
     watch(() => G.menu, async m => {

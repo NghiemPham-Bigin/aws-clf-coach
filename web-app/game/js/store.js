@@ -4,6 +4,12 @@ import { reactive, ref, toRaw, watch } from 'vue';
 export const TV = window.TV;
 export const { TYPES, TIERS, BUY, ZONES, CONC, ASG, FLAVORS, ALLOWED, PORTS, portFor, ORDER, LEVELS, KNAME, COMPUTE, STORE } = TV;
 export const NW = 150, NH = 64;
+// Ngôn ngữ và theme dùng chung với app AWS Coach (localStorage clf-lang, clf-theme)
+export const LANG = TV.LANG, tr = TV.tr;
+export const setLang = l => { try { localStorage.setItem('clf-lang', l); } catch (e) {} location.reload(); };
+export const theme = ref(document.documentElement.dataset.theme || 'light');
+export const toggleTheme = () => { theme.value = theme.value === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme.value;
+  try { localStorage.setItem('clf-theme', theme.value); } catch (e) {} };
 export const LEARN = {};
 for (const l of LEVELS) LEARN[l.id] = l.learn;
 // Hai lộ trình: mỗi chứng chỉ một bộ màn. Ngày học liên quan mở trong app AWS Coach (../index.html)
@@ -57,8 +63,8 @@ export const nextLevel = (c = S.course) => levelsOf(c).find(l => !S.stars[l.id])
 export const starsOf = c => levelsOf(c).reduce((a, l) => a + (S.stars[l.id] || 0), 0);
 export const designOf = id => S.designs[id] ||= blank();
 // Các loại thử thách riêng của một màn
-export const twists = l => [l.start && 'Sửa hệ thống có sẵn', l.rules.some(r => r.m === 'cost') && 'Hạn mức hoá đơn', l.tiers && 'Giới hạn instance type',
-  l.events.some(e => e.e === 'spotReclaim') && 'Spot bị thu hồi', l.events.some(e => e.e === 'zoneDown') && 'Mất một AZ'].filter(Boolean);
+export const twists = l => [l.start && tr('Sửa hệ thống có sẵn', 'Fix an existing system'), l.rules.some(r => r.m === 'cost') && tr('Hạn mức hoá đơn', 'Bill limit'), l.tiers && tr('Giới hạn instance type', 'Limited instance types'),
+  l.events.some(e => e.e === 'spotReclaim') && tr('Spot bị thu hồi', 'Spot reclaimed'), l.events.some(e => e.e === 'zoneDown') && tr('Mất một AZ', 'AZ outage')].filter(Boolean);
 
 // Thông báo nhanh ở đáy màn hình
 export const toastMsg = ref('');
@@ -77,15 +83,15 @@ export const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&l
 export const portsOf = t => (PORTS[t] || []).map((x, i, a) => ({...x, x: Math.round(NW * (i + 1) / (a.length + 1)), y: NH}));
 export const outPt = (n, bType) => { const q = portsOf(n.type).find(x => x.to.includes(bType)); return {x: n.x + (q ? q.x : NW / 2), y: n.y + NH}; };
 export const inPt = n => ({x: n.x + NW / 2, y: n.y});
-export const portTip = q => `Cổng ${q.p}: nối tới ${q.to.map(t => TYPES[t].name).join(', ')}`;
+export const portTip = q => tr(`Cổng ${q.p}: nối tới `, `Port ${q.p}: connects to `) + q.to.map(t => TYPES[t].name).join(', ');
 export const costFrom = t => TIERS[t] ? Object.values(TIERS[t])[0].cost : TYPES[t].cost || 0;
-export const costLabel = t => TYPES[t].usage ? 'theo dùng' : `từ $${costFrom(t)}`;
+export const costLabel = t => TYPES[t].usage ? tr('theo dùng', 'pay per use') : tr(`từ $${costFrom(t)}`, `from $${costFrom(t)}`);
 export const tierName = n => TIERS[n.type] ? TIERS[n.type][n.s.tier || 'S'].n : '';
 export function sub(n){
   const s = n.s;
   const spot = s.buy === 'spot' ? ' · Spot' : s.buy === 'ri' ? ' · SP' : '';
   const z = (ZONES[s.zone || 'A'] || '').replace('AZ ', '').replace(' + ', '+');
-  if (n.type === 'client') return 'lưu lượng vào';
+  if (n.type === 'client') return tr('lưu lượng vào', 'incoming traffic');
   if (n.type === 'app') return s.asg ? `ASG ${s.min || 1}–${s.max || 4} · ${z}${spot}` : `${s.count || 1}× ${tierName(n)} · ${z}${spot}`;
   if (n.type === 'lambda') return `concurrency ${s.conc || 1000}`;
   if (n.type === 'worker') return `${s.count || 1} instance${spot}`;

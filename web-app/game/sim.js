@@ -2,23 +2,27 @@
    Dựa trên bộ mô phỏng của Trụ Vững; các khối là dịch vụ AWS. Màn chơi nằm ở levels.js. */
 (function (root) {
   const KINDS = ['static', 'read', 'write', 'job'];
-  const KNAME = { static: 'Ảnh & trang tĩnh', read: 'Đọc dữ liệu', write: 'Ghi dữ liệu', job: 'Gửi email' };
+  // Ngôn ngữ: theo lựa chọn của app AWS Coach (localStorage clf-lang); khi chạy test: biến môi trường TV_LANG
+  const LANG = (() => { try { if (typeof localStorage !== 'undefined') return localStorage.getItem('clf-lang') === 'en' ? 'en' : 'vi'; } catch (e) {}
+    return typeof process !== 'undefined' && process.env && process.env.TV_LANG === 'en' ? 'en' : 'vi'; })();
+  const tr = (vi, en) => LANG === 'en' ? en : vi;
+  const KNAME = LANG === 'en' ? { static: 'Images & static pages', read: 'Data reads', write: 'Data writes', job: 'Emails' } : { static: 'Ảnh & trang tĩnh', read: 'Đọc dữ liệu', write: 'Ghi dữ liệu', job: 'Gửi email' };
 
   // cap = sức chịu mỗi giây (theo "đơn vị việc"), base = độ trễ khi rảnh (ms), cost = $/giờ (số của game, không phải bảng giá AWS)
   const TYPES = {
-    client: { name: 'Người dùng', base: 0 },
-    cdn: { name: 'CloudFront', full: 'Amazon CloudFront', base: 15, cap: 30000, cost: 25, desc: 'CDN của AWS. Trả ảnh và trang tĩnh (lưu trong S3) từ edge location gần người dùng. Yêu cầu khác đi về origin qua cổng miss.' },
-    lb: { name: 'ALB', full: 'Application Load Balancer', base: 2, cap: 6000, cost: 15, desc: 'Elastic Load Balancing. Chia yêu cầu cho các EC2 hoặc Lambda còn khoẻ (health check) và bỏ qua AZ đang gián đoạn.' },
-    apigw: { name: 'API Gateway', full: 'Amazon API Gateway', base: 10, cap: 10000, cost: 0, usage: 0.05, desc: 'Cửa vào REST/HTTP API được quản lý, thường đặt trước Lambda. Không có máy để quản lý, trả tiền theo số request.' },
-    app: { name: 'EC2', full: 'Amazon EC2', base: 40, max: 3, desc: 'Máy chủ ảo. Chọn instance type, AZ và cách mua. Bật Auto Scaling để số instance tự tăng giảm theo tải.' },
-    lambda: { name: 'Lambda', full: 'AWS Lambda', base: 25, cost: 0, usage: 0.5, desc: 'Chạy code không cần quản lý máy chủ. Tự co giãn tới giới hạn concurrency, chạy sẵn trên nhiều AZ, trả tiền theo lượng việc thực làm.' },
-    cache: { name: 'ElastiCache', full: 'Amazon ElastiCache', base: 2, desc: 'Bộ nhớ đệm trong RAM (Redis OSS / Valkey). Trả lời lượt đọc lặp lại trong 2 ms; lượt trượt và lượt ghi đi xuống CSDL.' },
-    db: { name: 'RDS', full: 'Amazon RDS', base: 15, desc: 'CSDL quan hệ do AWS quản lý (vá lỗi, sao lưu). Ghi tốn gấp đôi đọc. Multi-AZ giữ một bản standby ở AZ khác và tự chuyển khi primary hỏng.' },
-    replica: { name: 'Read Replica', full: 'RDS Read Replica', base: 15, max: 4, desc: 'Bản sao chỉ đọc của RDS (nhân bản bất đồng bộ). Gánh lượt đọc để primary lo ghi. Không thay cho Multi-AZ.' },
-    ddb: { name: 'DynamoDB', full: 'Amazon DynamoDB', base: 8, cap: 1e6, cost: 0, usage: 0.25, desc: 'CSDL NoSQL serverless. Chế độ on-demand tự co giãn, dữ liệu nằm sẵn trên 3 AZ, trả tiền theo lượt đọc/ghi (ghi tốn gấp đôi).' },
-    queue: { name: 'SQS', full: 'Amazon SQS', base: 2, cost: 10, desc: 'Hàng đợi tin nhắn được quản lý. Nhận việc ngay và giữ an toàn tới khi worker xử lý xong: tách rời các tầng.' },
-    worker: { name: 'EC2 Worker', full: 'EC2 Worker', base: 0, cap: 25, cost: 15, max: 10, desc: 'Instance lấy việc từ SQS rồi gửi email qua SES. Mỗi instance gửi 25 email/giây.' },
-    prov: { name: 'SES', full: 'Amazon SES', base: 300, cap: 120, cost: 10, desc: 'Dịch vụ gửi email của AWS, chạy theo Region. Trong game mỗi Region gửi tối đa 120 email/giây.' },
+    client: { name: tr('Người dùng', 'Users'), base: 0 },
+    cdn: { name: 'CloudFront', full: 'Amazon CloudFront', base: 15, cap: 30000, cost: 25, desc: tr('CDN của AWS. Trả ảnh và trang tĩnh (lưu trong S3) từ edge location gần người dùng. Yêu cầu khác đi về origin qua cổng miss.', 'The AWS CDN. Serves images and static pages (stored in S3) from edge locations near users. Other requests go to the origin through the miss port.') },
+    lb: { name: 'ALB', full: 'Application Load Balancer', base: 2, cap: 6000, cost: 15, desc: tr('Elastic Load Balancing. Chia yêu cầu cho các EC2 hoặc Lambda còn khoẻ (health check) và bỏ qua AZ đang gián đoạn.', 'Elastic Load Balancing. Spreads requests over healthy EC2 instances or Lambda (health checks) and skips an AZ that is down.') },
+    apigw: { name: 'API Gateway', full: 'Amazon API Gateway', base: 10, cap: 10000, cost: 0, usage: 0.05, desc: tr('Cửa vào REST/HTTP API được quản lý, thường đặt trước Lambda. Không có máy để quản lý, trả tiền theo số request.', 'A managed front door for REST/HTTP APIs, usually placed before Lambda. No servers to manage, billed per request.') },
+    app: { name: 'EC2', full: 'Amazon EC2', base: 40, max: 3, desc: tr('Máy chủ ảo. Chọn instance type, AZ và cách mua. Bật Auto Scaling để số instance tự tăng giảm theo tải.', 'Virtual servers. Choose the instance type, AZ and purchase option. Turn on Auto Scaling so the instance count follows the load.') },
+    lambda: { name: 'Lambda', full: 'AWS Lambda', base: 25, cost: 0, usage: 0.5, desc: tr('Chạy code không cần quản lý máy chủ. Tự co giãn tới giới hạn concurrency, chạy sẵn trên nhiều AZ, trả tiền theo lượng việc thực làm.', 'Runs code without managing servers. Scales up to its concurrency limit, already runs across several AZs, billed by the work actually done.') },
+    cache: { name: 'ElastiCache', full: 'Amazon ElastiCache', base: 2, desc: tr('Bộ nhớ đệm trong RAM (Redis OSS / Valkey). Trả lời lượt đọc lặp lại trong 2 ms; lượt trượt và lượt ghi đi xuống CSDL.', 'In-memory cache (Redis OSS / Valkey). Answers repeated reads in 2 ms; misses and writes go on to the database.') },
+    db: { name: 'RDS', full: 'Amazon RDS', base: 15, desc: tr('CSDL quan hệ do AWS quản lý (vá lỗi, sao lưu). Ghi tốn gấp đôi đọc. Multi-AZ giữ một bản standby ở AZ khác và tự chuyển khi primary hỏng.', 'Relational database managed by AWS (patching, backups). Writes cost twice as much as reads. Multi-AZ keeps a standby in another AZ and fails over when the primary breaks.') },
+    replica: { name: 'Read Replica', full: 'RDS Read Replica', base: 15, max: 4, desc: tr('Bản sao chỉ đọc của RDS (nhân bản bất đồng bộ). Gánh lượt đọc để primary lo ghi. Không thay cho Multi-AZ.', 'A read-only copy of RDS (asynchronous replication). Takes reads so the primary handles writes. Not a replacement for Multi-AZ.') },
+    ddb: { name: 'DynamoDB', full: 'Amazon DynamoDB', base: 8, cap: 1e6, cost: 0, usage: 0.25, desc: tr('CSDL NoSQL serverless. Chế độ on-demand tự co giãn, dữ liệu nằm sẵn trên 3 AZ, trả tiền theo lượt đọc/ghi (ghi tốn gấp đôi).', 'Serverless NoSQL database. On-demand mode scales by itself, data is already spread over 3 AZs, billed per read/write (writes cost double).') },
+    queue: { name: 'SQS', full: 'Amazon SQS', base: 2, cost: 10, desc: tr('Hàng đợi tin nhắn được quản lý. Nhận việc ngay và giữ an toàn tới khi worker xử lý xong: tách rời các tầng.', 'Managed message queue. Accepts work at once and keeps it safe until a worker finishes it: decouples the tiers.') },
+    worker: { name: 'EC2 Worker', full: tr('EC2 Worker', 'EC2 workers'), base: 0, cap: 25, cost: 15, max: 10, desc: tr('Instance lấy việc từ SQS rồi gửi email qua SES. Mỗi instance gửi 25 email/giây.', 'Instances that take jobs from SQS and send email through SES. Each instance sends 25 emails/second.') },
+    prov: { name: 'SES', full: 'Amazon SES', base: 300, cap: 120, cost: 10, desc: tr('Dịch vụ gửi email của AWS, chạy theo Region. Trong game mỗi Region gửi tối đa 120 email/giây.', 'The AWS email service, per Region. In the game each Region sends at most 120 emails/second.') },
   };
   // Instance type / cỡ máy. n = tên hiển thị
   const TIERS = {
@@ -99,31 +103,31 @@
   function validate(level, d) {
     const errs = [];
     const by = Object.fromEntries(d.nodes.map(n => [n.id, n]));
-    if (d.nodes.length - 1 > level.maxNodes) errs.push(`Màn này cho tối đa ${level.maxNodes} khối.`);
-    if (level.palette) for (const n of d.nodes) if (n.type !== 'client' && !level.palette.includes(n.type)) errs.push(`Màn này không có ${TYPES[n.type].name}.`);
-    if (level.tiers) for (const n of d.nodes) { const ok = level.tiers[n.type]; if (ok && !ok.includes((n.s && n.s.tier) || 'S')) errs.push(`Màn này chỉ có ${TYPES[n.type].name} ${ok.map(k => TIERS[n.type][k].n).join(', ')}.`); }
+    if (d.nodes.length - 1 > level.maxNodes) errs.push(tr(`Màn này cho tối đa ${level.maxNodes} khối.`, `This level allows at most ${level.maxNodes} blocks.`));
+    if (level.palette) for (const n of d.nodes) if (n.type !== 'client' && !level.palette.includes(n.type)) errs.push(tr(`Màn này không có ${TYPES[n.type].name}.`, `${TYPES[n.type].name} is not available in this level.`));
+    if (level.tiers) for (const n of d.nodes) { const ok = level.tiers[n.type]; if (ok && !ok.includes((n.s && n.s.tier) || 'S')) errs.push(tr(`Màn này chỉ có ${TYPES[n.type].name} ${ok.map(k => TIERS[n.type][k].n).join(', ')}.`, `This level only offers ${TYPES[n.type].name} ${ok.map(k => TIERS[n.type][k].n).join(', ')}.`)); }
     for (const e of d.edges) {
       const a = by[e.a], b = by[e.b];
       if (!a || !b) continue;
-      if (!(ALLOWED[a.type] || []).includes(b.type)) errs.push(`${TYPES[a.type].name} không nối được tới ${TYPES[b.type].name}.`);
+      if (!(ALLOWED[a.type] || []).includes(b.type)) errs.push(tr(`${TYPES[a.type].name} không nối được tới ${TYPES[b.type].name}.`, `${TYPES[a.type].name} cannot connect to ${TYPES[b.type].name}.`));
     }
     const out = id => d.edges.filter(e => e.a === id).map(e => by[e.b]).filter(Boolean);
     const ins = id => d.edges.filter(e => e.b === id).map(e => by[e.a]).filter(Boolean);
     const cl = d.nodes.find(n => n.type === 'client');
-    if (out(cl.id).filter(x => x.type !== 'cdn').length > 1) errs.push('Người dùng chỉ vào qua một cửa http. Muốn chia cho nhiều EC2, hãy đặt ALB ở giữa.');
-    if (out(cl.id).filter(x => x.type === 'cdn').length > 1) errs.push('Người dùng chỉ nối một CloudFront.');
+    if (out(cl.id).filter(x => x.type !== 'cdn').length > 1) errs.push(tr('Người dùng chỉ vào qua một cửa http. Muốn chia cho nhiều EC2, hãy đặt ALB ở giữa.', 'Users come in through one http door. To spread over several EC2 blocks, put an ALB in between.'));
+    if (out(cl.id).filter(x => x.type === 'cdn').length > 1) errs.push(tr('Người dùng chỉ nối một CloudFront.', 'Users connect to one CloudFront only.'));
     for (const n of d.nodes) {
       const o = out(n.id), s = n.s || {};
-      if (n.type === 'cdn' && o.length > 1) errs.push('CloudFront chỉ chuyển về một origin.');
-      if (o.filter(x => x.type === 'prov').length > 2) errs.push('Mỗi khối chỉ nối tối đa hai SES: một chính, một dự phòng.');
-      if (COMPUTE.includes(n.type) && o.filter(x => STORE.includes(x.type)).length > 1) errs.push(`${TYPES[n.type].name} chỉ nối một CSDL chính (RDS hoặc DynamoDB).`);
+      if (n.type === 'cdn' && o.length > 1) errs.push(tr('CloudFront chỉ chuyển về một origin.', 'CloudFront forwards to one origin only.'));
+      if (o.filter(x => x.type === 'prov').length > 2) errs.push(tr('Mỗi khối chỉ nối tối đa hai SES: một chính, một dự phòng.', 'Each block connects to at most two SES: one primary, one fallback.'));
+      if (COMPUTE.includes(n.type) && o.filter(x => STORE.includes(x.type)).length > 1) errs.push(tr(`${TYPES[n.type].name} chỉ nối một CSDL chính (RDS hoặc DynamoDB).`, `${TYPES[n.type].name} connects to one primary database only (RDS or DynamoDB).`));
       if (isAsg(n)) {
-        if (ins(n.id).some(x => x.type !== 'lb')) errs.push('Auto Scaling group cần ALB phía trước để chia tải cho các instance mới.');
-        if ((s.min || 1) > (s.max || 4)) errs.push('Auto Scaling: min không được lớn hơn max.');
+        if (ins(n.id).some(x => x.type !== 'lb')) errs.push(tr('Auto Scaling group cần ALB phía trước để chia tải cho các instance mới.', 'An Auto Scaling group needs an ALB in front to spread load over new instances.'));
+        if ((s.min || 1) > (s.max || 4)) errs.push(tr('Auto Scaling: min không được lớn hơn max.', 'Auto Scaling: min cannot be greater than max.'));
       } else {
         const mx = TYPES[n.type].max;
-        if (mx && (s.count || 1) > mx) errs.push(`${TYPES[n.type].name}: tối đa ${mx} instance mỗi khối${n.type === 'app' ? ' (bật Auto Scaling để có nhiều hơn)' : ''}.`);
-        if (n.type === 'app' && s.zone === 'AB') errs.push('Một nhóm EC2 cố định chỉ nằm ở một AZ. Muốn trải trên hai AZ, bật Auto Scaling hoặc dùng hai khối EC2.');
+        if (mx && (s.count || 1) > mx) errs.push(tr(`${TYPES[n.type].name}: tối đa ${mx} instance mỗi khối${n.type === 'app' ? ' (bật Auto Scaling để có nhiều hơn)' : ''}.`, `${TYPES[n.type].name}: at most ${mx} instances per block${n.type === 'app' ? ' (turn on Auto Scaling for more)' : ''}.`));
+        if (n.type === 'app' && s.zone === 'AB') errs.push(tr('Một nhóm EC2 cố định chỉ nằm ở một AZ. Muốn trải trên hai AZ, bật Auto Scaling hoặc dùng hai khối EC2.', 'A fixed EC2 group lives in one AZ. To span two AZs, turn on Auto Scaling or use two EC2 blocks.'));
       }
     }
     return [...new Set(errs)];
@@ -170,10 +174,10 @@
         for (const e of ev) {
           if (t < (e.from ?? 1e9) || t >= (e.to ?? -1)) continue;
           const zone = (n.s && n.s.zone) || 'A';
-          if (e.e === 'zoneDown' && n.type === 'app' && zone === e.zone) return 'AZ 1' + e.zone.toLowerCase() + ' gián đoạn';
-          if (e.e === 'provOut' && n.type === 'prov' && (n.s.flavor || FLAVORS[0]) === e.flavor) return 'SES ' + e.flavor + ' gián đoạn';
-          if (e.e === 'dbDown' && n.type === 'db' && (!n.s.standby || t < e.from + 1)) return 'RDS primary hỏng';
-          if (e.e === 'spotReclaim' && (n.type === 'app' || n.type === 'worker') && n.s.buy === 'spot') return 'AWS thu hồi Spot';
+          if (e.e === 'zoneDown' && n.type === 'app' && zone === e.zone) return tr('AZ 1' + e.zone.toLowerCase() + ' gián đoạn', 'AZ 1' + e.zone.toLowerCase() + ' is down');
+          if (e.e === 'provOut' && n.type === 'prov' && (n.s.flavor || FLAVORS[0]) === e.flavor) return tr('SES ' + e.flavor + ' gián đoạn', 'SES ' + e.flavor + ' is down');
+          if (e.e === 'dbDown' && n.type === 'db' && (!n.s.standby || t < e.from + 1)) return tr('RDS primary hỏng', 'RDS primary failed');
+          if (e.e === 'spotReclaim' && (n.type === 'app' || n.type === 'worker') && n.s.buy === 'spot') return tr('AWS thu hồi Spot', 'Spot reclaimed by AWS');
         }
         return null;
       };
@@ -300,12 +304,12 @@
           const rej = I[k] * (1 - a);
           if (rej > 1e-9) {
             nodeStat[n.id].rej += rej;
-            const r = dn ? dn : n.type === 'lambda' ? 'bị throttle (vượt giới hạn concurrency)' : 'quá tải';
+            const r = dn ? dn : n.type === 'lambda' ? tr('bị throttle (vượt giới hạn concurrency)', 'throttled (over the concurrency limit)') : tr('quá tải', 'overloaded');
             lostBy[n.id + '|' + r] = (lostBy[n.id + '|' + r] || 0) + rej;
           }
           const np = noPath[k] ? I[k] * a * (noPath[k] === 2 ? 1 : noPath[k]) : 0;
           if (np > 1e-9) {
-            const r = noPath[k] === 2 ? 'không còn EC2/Lambda nào khoẻ' : 'thiếu đường nối cho ' + KNAME[k].toLowerCase();
+            const r = noPath[k] === 2 ? tr('không còn EC2/Lambda nào khoẻ', 'no healthy EC2/Lambda left') : tr('thiếu đường nối cho ', 'no path for ') + KNAME[k].toLowerCase();
             lostBy[n.id + '|' + r] = (lostBy[n.id + '|' + r] || 0) + np;
           }
         });
@@ -365,7 +369,7 @@
         const ok = p.amt * s;
         if (t - p.t <= (level.rules.find(r => r.m === 'delivered') || { within: 1e9 }).within) job.onTime += ok; else job.late += ok;
         if (p.amt - ok > 1e-9) back.push({ t: p.t, amt: p.amt - ok });
-        if (p.amt - ok > 1e-9 && !provs(p.w)) lostBy[p.w + '|thiếu SES để gửi'] = (lostBy[p.w + '|thiếu SES để gửi'] || 0) + p.amt - ok;
+        if (p.amt - ok > 1e-9 && !provs(p.w)) lostBy[p.w + '|' + tr('thiếu SES để gửi', 'no SES to send')] = (lostBy[p.w + '|' + tr('thiếu SES để gửi', 'no SES to send')] || 0) + p.amt - ok;
       }
       backlog = back.concat(backlog);
 
@@ -435,11 +439,11 @@
   }
 
   function ruleText(r) {
-    const k = !r.k || r.k === 'all' ? 'mọi yêu cầu' : KNAME[r.k].toLowerCase();
-    if (r.m === 'answered') return `Trả lời ít nhất ${r.min}% ${k}`;
-    if (r.m === 'latency') return `Độ trễ trung bình của ${k} ≤ ${r.max} ms`;
-    if (r.m === 'delivered') return `Gửi ít nhất ${r.min}% email trong vòng ${r.within} giây`;
-    if (r.m === 'cost') return `Hoá đơn không quá $${r.max}/giờ`;
+    const k = !r.k || r.k === 'all' ? tr('mọi yêu cầu', 'all requests') : KNAME[r.k].toLowerCase();
+    if (r.m === 'answered') return tr(`Trả lời ít nhất ${r.min}% ${k}`, `Answer at least ${r.min}% of ${k}`);
+    if (r.m === 'latency') return tr(`Độ trễ trung bình của ${k} ≤ ${r.max} ms`, `Average latency of ${k} ≤ ${r.max} ms`);
+    if (r.m === 'delivered') return tr(`Gửi ít nhất ${r.min}% email trong vòng ${r.within} giây`, `Send at least ${r.min}% of emails within ${r.within} seconds`);
+    if (r.m === 'cost') return tr(`Hoá đơn không quá $${r.max}/giờ`, `Bill at most $${r.max}/hour`);
   }
 
   // Thêm màn: ngân sách sao tính từ đáp án (3 sao = bằng chi phí đáp án, 2 sao = cao hơn tối đa 25%)
@@ -453,7 +457,16 @@
     }
   }
 
-  const api = { KINDS, KNAME, TYPES, TIERS, BUY, ZONES, FLAVORS, CONC, ASG, ALLOWED, PORTS, portFor, ORDER, LEVELS, COMPUTE, STORE,
+  // Bản dịch nội dung màn (levels-en.js): chỉ áp dụng khi đúng ngôn ngữ đang chọn
+  function addText(lang, { CH, T }) {
+    if (lang !== LANG) return;
+    for (const l of LEVELS) {
+      const t = T[l.id]; if (t) Object.assign(l, t);
+      const c = CH[l.ch]; if (c) { l.ch = c[0]; l.topic = c[1]; }
+    }
+  }
+
+  const api = { LANG, tr, addText, KINDS, KNAME, TYPES, TIERS, BUY, ZONES, FLAVORS, CONC, ASG, ALLOWED, PORTS, portFor, ORDER, LEVELS, COMPUTE, STORE,
     capOf, costOf, totalCost, usageBased, isAsg, validate, simulate, ruleText, answerDesign, addLevels };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TV = api;
 })(this);

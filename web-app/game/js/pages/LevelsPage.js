@@ -21,14 +21,14 @@ export default {
   template: `<div class="view grid-bg">
   <NavBar active="levels"/>
   <section class="wrap sec">
-    <div class="sechead"><div><span class="eyebrow">Chọn lộ trình</span><h2>{{ COURSES[S.course].code }}: <span class="hl">{{ list.length }} màn</span></h2>
-      <p class="mute" style="margin:10px 0 0">Mỗi màn dạy một kiến thức AWS, có mẹo thi và liên kết tới ngày học trong khoá. Bạn đã đạt {{ starsOf(S.course) }} trên {{ list.length * 3 }} sao.</p></div></div>
-    <div class="ctabs" role="tablist" aria-label="Chứng chỉ">
+    <div class="sechead"><div><span class="eyebrow">{{ tr('Chọn lộ trình', 'Choose a track') }}</span><h2>{{ COURSES[S.course].code }}: <span class="hl">{{ list.length }} {{ tr('màn', 'levels') }}</span></h2>
+      <p class="mute" style="margin:10px 0 0">{{ tr('Mỗi màn dạy một kiến thức AWS, có mẹo thi và liên kết tới ngày học trong khoá. Bạn đã đạt ', 'Each level teaches one AWS concept, with an exam tip and a link to the matching course day. You have ') + starsOf(S.course) + tr(' trên ', ' of ') + list.length * 3 + tr(' sao.', ' stars.') }}</p></div></div>
+    <div class="ctabs" role="tablist" :aria-label="tr('Chứng chỉ', 'Certification')">
       <button v-for="(c, k) in COURSES" :key="k" role="tab" :aria-selected="String(S.course === k)" @click="pick(k)">
         <b>{{ c.code }}</b><span>{{ c.name }}</span><small>★ {{ starsOf(k) }}/{{ levelsOf(k).length * 3 }}</small></button>
     </div>
     <div v-for="(c, ci) in chs" :key="c.name" class="chap">
-      <div class="chead"><span class="cnum">Chương {{ ci + 1 }}</span><h3>{{ c.name }}</h3><span class="ctopic">{{ c.topic }}</span><span class="cst">★ {{ got(c) }}/{{ c.items.length * 3 }}</span></div>
+      <div class="chead"><span class="cnum">{{ tr('Chương', 'Chapter') }} {{ ci + 1 }}</span><h3>{{ c.name }}</h3><span class="ctopic">{{ c.topic }}</span><span class="cst">★ {{ got(c) }}/{{ c.items.length * 3 }}</span></div>
       <div class="lgrid"><LevelCard v-for="l in c.items" :key="l.id" :l="l"/></div>
     </div>
   </section>

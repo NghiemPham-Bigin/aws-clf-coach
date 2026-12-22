@@ -1,18 +1,18 @@
 // Nội dung các ô nổi trên trang chơi
 import { computed } from 'vue';
-import { TV, S, LEVELS, TYPES, TIERS, BUY, ZONES, CONC, ASG, FLAVORS, KNAME, LEARN, COURSES, narrow, costFrom, costLabel, tierName, twists, levelsOf, numOf, nextOf } from '../store.js';
+import { LANG, TV, S, LEVELS, TYPES, TIERS, BUY, ZONES, CONC, ASG, FLAVORS, KNAME, LEARN, COURSES, narrow, costFrom, costLabel, tierName, twists, levelsOf, numOf, nextOf, tr } from '../store.js';
 import { Tile, Stars, Diagram, PortCard } from '../ui.js';
 import { G, L, D, byId, addNode, setProp, removeNode, removeEdge, duplicate, setOpen, hintsOpen, answerReady, wiringTodo, moreHint, answerLaidOut, useAnswer, TRIES_FOR_ANSWER } from './game.js';
 import { NW, NH, PORTS } from '../store.js';
 
 export const evText = e => ({
-  spike: () => `Giây ${e.from}–${e.to}: lưu lượng ×${e.x}`,
-  ramp: () => `Giây ${e.from}–${e.to}: lưu lượng tăng dần tới ×${e.x}, giữ tới giây ${e.hold}`,
-  zoneDown: () => `Giây ${e.from}–${e.to}: ${ZONES[e.zone]} gián đoạn`,
-  provOut: () => `Giây ${e.from}–${e.to}: SES ${e.flavor} gián đoạn`,
-  dbDown: () => `Giây ${e.from}–${e.to}: RDS primary hỏng`,
-  cacheFlush: () => `Giây ${e.at}: ElastiCache khởi động lại, mất sạch cache`,
-  spotReclaim: () => `Giây ${e.from}–${e.to}: AWS thu hồi mọi instance Spot`,
+  spike: () => tr(`Giây ${e.from}–${e.to}: lưu lượng ×${e.x}`, `Seconds ${e.from}–${e.to}: traffic ×${e.x}`),
+  ramp: () => tr(`Giây ${e.from}–${e.to}: lưu lượng tăng dần tới ×${e.x}, giữ tới giây ${e.hold}`, `Seconds ${e.from}–${e.to}: traffic ramps up to ×${e.x}, held until second ${e.hold}`),
+  zoneDown: () => tr(`Giây ${e.from}–${e.to}: ${ZONES[e.zone]} gián đoạn`, `Seconds ${e.from}–${e.to}: ${ZONES[e.zone]} is down`),
+  provOut: () => tr(`Giây ${e.from}–${e.to}: SES ${e.flavor} gián đoạn`, `Seconds ${e.from}–${e.to}: SES ${e.flavor} is down`),
+  dbDown: () => tr(`Giây ${e.from}–${e.to}: RDS primary hỏng`, `Seconds ${e.from}–${e.to}: the RDS primary fails`),
+  cacheFlush: () => tr(`Giây ${e.at}: ElastiCache khởi động lại, mất sạch cache`, `Second ${e.at}: ElastiCache restarts and loses the whole cache`),
+  spotReclaim: () => tr(`Giây ${e.from}–${e.to}: AWS thu hồi mọi instance Spot`, `Seconds ${e.from}–${e.to}: AWS reclaims every Spot instance`),
 }[e.e]());
 
 export const BriefBody = {
@@ -22,9 +22,9 @@ export const BriefBody = {
     const goals = computed(() => L.value.rules.map((r, i) => {
       const x = res.value && res.value.rules[i];
       return {t: TV.ruleText(r), cls: x ? (x.met ? 'ok' : 'no') : '', mark: x ? (x.met ? '✓' : '✕') : '',
-        val: x ? 'Kết quả: ' + (r.m === 'latency' ? Math.round(x.actual) + ' ms' : r.m === 'cost' ? '$' + x.actual : x.actual.toFixed(1) + '%') : ''};
+        val: x ? tr('Kết quả: ', 'Result: ') + (r.m === 'latency' ? Math.round(x.actual) + ' ms' : r.m === 'cost' ? '$' + x.actual : x.actual.toFixed(1) + '%') : ''};
     }));
-    const traffic = computed(() => Object.entries(L.value.traffic).map(([k, v]) => `${KNAME[k]} ${v}/giây`).join(' · '));
+    const traffic = computed(() => Object.entries(L.value.traffic).map(([k, v]) => `${KNAME[k]} ${v}${tr('/giây', '/s')}`).join(' · '));
     const events = computed(() => (L.value.events || []).map(evText));
     const cost = computed(() => TV.totalCost(D()));
     const count = computed(() => D().nodes.length - 1);
@@ -37,27 +37,27 @@ export const BriefBody = {
     return {tw, LEARN, stars, nextLv, L, G, head, course, usage, numOf, goals, traffic, events, cost, count, opened, ready, left, moreHint, openAns: () => setOpen('ans', true)};
   },
   template: `<div class="pb brief">
-    <div v-if="stars" class="donebar"><span><b>Đã qua màn</b> <span class="stars"><span v-for="i in 3" :key="i" :class="{off: i > stars}">★</span></span></span>
-      <a v-if="nextLv" class="btn go sm" :href="'#play-' + nextLv.id">Màn kế tiếp: {{ nextLv.name }}</a><a v-else class="btn go sm" href="#levels">Xem tất cả màn</a></div>
-    <span class="eyebrow">{{ course.code }} · Màn {{ numOf(L) }}</span><h2>{{ head.a ? head.a + ' ' : '' }}<span class="hl">{{ head.b }}</span></h2>
+    <div v-if="stars" class="donebar"><span><b>{{ tr('Đã qua màn', 'Level cleared') }}</b> <span class="stars"><span v-for="i in 3" :key="i" :class="{off: i > stars}">★</span></span></span>
+      <a v-if="nextLv" class="btn go sm" :href="'#play-' + nextLv.id">{{ tr('Màn kế tiếp', 'Next level') }}: {{ nextLv.name }}</a><a v-else class="btn go sm" href="#levels">{{ tr('Xem tất cả màn', 'See all levels') }}</a></div>
+    <span class="eyebrow">{{ course.code }} · {{ tr('Màn', 'Level') }} {{ numOf(L) }}</span><h2>{{ head.a ? head.a + ' ' : '' }}<span class="hl">{{ head.b }}</span></h2>
     <p class="story">{{ L.story }}</p>
-    <div class="lesson"><b>Kiến thức của màn · {{ LEARN[L.id] }}</b><p>{{ L.lesson }}</p>
+    <div class="lesson"><b>{{ tr('Kiến thức của màn', 'What this level teaches') }} · {{ LEARN[L.id] }}</b><p>{{ L.lesson }}</p>
       <div v-if="tw.length" class="twists"><span v-for="t in tw" :key="t">{{ t }}</span></div>
-      <p class="exam"><b>Mẹo thi {{ course.code }}:</b> {{ L.exam }}</p>
-      <a class="daylink" :href="course.day(L.day)">Học lý thuyết: Ngày {{ L.day }} của khoá {{ course.code }} →</a></div>
+      <p class="exam"><b>{{ tr('Mẹo thi', 'Exam tip') }} {{ course.code }}:</b> {{ L.exam }}</p>
+      <a class="daylink" :href="course.day(L.day)">{{ tr('Học lý thuyết: Ngày ' + L.day + ' của khoá ' + course.code, 'Study the theory: ' + course.code + ' day ' + L.day) }} →</a></div>
     <ul class="goals"><li v-for="g in goals" :key="g.t" :class="g.cls"><i>{{ g.mark }}</i><span>{{ g.t }}<em v-if="g.val">{{ g.val }}</em></span></li></ul>
-    <p v-if="usage" class="note">Dấu + : Lambda, API Gateway, DynamoDB và Auto Scaling tính theo lượng dùng, hoá đơn thật có sau khi chạy.</p>
-    <div class="events"><b>Lưu lượng</b><br>{{ traffic }}<template v-if="events.length"><br><b>Sự cố</b><template v-for="e in events" :key="e"><br>{{ e }}</template></template><br><b>Thời gian chạy</b> {{ L.t }} giây</div>
-    <div class="money"><span>{{ usage ? 'Cố định/giờ' : 'Chi phí/giờ' }}<strong>\${{ cost }}{{ usage ? '+' : '' }}</strong></span><span>★★ / ★★★<strong>\${{ L.budget[0] }}/{{ L.budget[1] }}</strong></span><span>Khối<strong>{{ count }}/{{ L.maxNodes }}</strong></span></div>
+    <p v-if="usage" class="note">{{ tr('Dấu + : Lambda, API Gateway, DynamoDB và Auto Scaling tính theo lượng dùng, hoá đơn thật có sau khi chạy.', 'The + sign: Lambda, API Gateway, DynamoDB and Auto Scaling are billed by use; the real bill comes after a run.') }}</p>
+    <div class="events"><b>{{ tr('Lưu lượng', 'Traffic') }}</b><br>{{ traffic }}<template v-if="events.length"><br><b>{{ tr('Sự cố', 'Incidents') }}</b><template v-for="e in events" :key="e"><br>{{ e }}</template></template><br><b>{{ tr('Thời gian chạy', 'Run time') }}</b> {{ L.t }} {{ tr('giây', 'seconds') }}</div>
+    <div class="money"><span>{{ usage ? tr('Cố định/giờ', 'Fixed/hour') : tr('Chi phí/giờ', 'Cost/hour') }}<strong>\${{ cost }}{{ usage ? '+' : '' }}</strong></span><span>★★ / ★★★<strong>\${{ L.budget[0] }}/{{ L.budget[1] }}</strong></span><span>{{ tr('Khối', 'Blocks') }}<strong>{{ count }}/{{ L.maxNodes }}</strong></span></div>
     <div class="hints">
-      <div class="hh"><b>Gợi ý</b><span>{{ opened }}/{{ L.hints.length }} đã mở</span></div>
+      <div class="hh"><b>{{ tr('Gợi ý', 'Hints') }}</b><span>{{ opened }}/{{ L.hints.length }} {{ tr('đã mở', 'open') }}</span></div>
       <div class="dots" aria-hidden="true"><i v-for="(h, i) in L.hints" :key="i" :class="{on: i < opened}"></i></div>
       <ol v-if="opened"><li v-for="(h, i) in L.hints.slice(0, opened)" :key="i">{{ h }}</li></ol>
       <div class="row">
-        <button v-if="opened < L.hints.length" class="btn sm" @click="moreHint">{{ opened ? 'Gợi ý tiếp theo' : 'Xem gợi ý' }}</button>
-        <button class="btn pink sm" :disabled="!ready" @click="openAns">Xem đáp án + giải thích</button>
+        <button v-if="opened < L.hints.length" class="btn sm" @click="moreHint">{{ opened ? tr('Gợi ý tiếp theo', 'Next hint') : tr('Xem gợi ý', 'Show a hint') }}</button>
+        <button class="btn pink sm" :disabled="!ready" @click="openAns">{{ tr('Xem đáp án + giải thích', 'Show answer + explanation') }}</button>
       </div>
-      <p v-if="!ready" class="lock">Đáp án mở sau {{ left }} lần chạy chưa qua nữa. Thử dùng gợi ý trước nhé.</p>
+      <p v-if="!ready" class="lock">{{ tr('Đáp án mở sau ' + left + ' lần chạy chưa qua nữa. Thử dùng gợi ý trước nhé.', 'The answer unlocks after ' + left + ' more failed run' + (left > 1 ? 's' : '') + '. Try the hints first.') }}</p>
     </div>
   </div>`,
 };
@@ -70,7 +70,7 @@ export const PalBody = {
   },
   template: `<div class="pb"><div class="pal">
       <button v-for="t in L.palette" :key="t" @click="add(t)"><Tile :t="t" :size="34"/><span>{{ TYPES[t].name }}<small>{{ costLabel(t) }}</small></span></button>
-    </div><p class="note">Bấm để đặt khối lên bảng. Kéo từ cổng nhỏ ở cạnh dưới khối để nối. Chuột phải vào khối để nhân bản hoặc xoá.</p></div>`,
+    </div><p class="note">{{ tr('Bấm để đặt khối lên bảng. Kéo từ cổng nhỏ ở cạnh dưới khối để nối. Chuột phải vào khối để nhân bản hoặc xoá.', 'Click to place a block on the board. Drag from a small port on the bottom edge to connect. Right-click a block to duplicate or delete it.') }}</p></div>`,
 };
 
 export const LvlsBody = {
@@ -82,7 +82,17 @@ export const LvlsBody = {
 };
 
 export const HelpBody = {
-  template: `<div class="pb"><ul class="mini">
+  template: `<div class="pb"><ul v-if="LANG === 'en'" class="mini">
+    <li><b>Add blocks:</b> click in the Add blocks panel.</li>
+    <li><b>Connect:</b> each block has ports on its bottom edge (http, file, data, kv, job, mail, miss). Hover to see a port name, drag from a port and drop on a block outlined in green.</li>
+    <li><b>Adjust:</b> click a block to change the instance type, instance count, AZ, purchase option, Auto Scaling, Multi-AZ. Click a wire to SES to make it the fallback.</li>
+    <li><b>Right-click</b> a block: duplicate (with its wires) or delete. On a phone, hold your finger on the block.</li>
+    <li><b>Arrange:</b> the button in the top bar lines blocks up in tiers from top to bottom, with Users at the top.</li>
+    <li><b>Move around:</b> drag the empty background to pan, scroll or use the buttons at the bottom to zoom.</li>
+    <li><b>Load colors:</b> <span class="hg">green</span> fine, <span style="color:var(--warm)">amber</span> tight, <span style="color:var(--bad)">red</span> overloaded.</li>
+    <li><b>Hints:</b> open hints one by one at the end of the Brief panel. Harder levels have more hints. After 3 failed runs the answer with its explanation unlocks.</li>
+    <li><b>Keys:</b> Delete removes, Ctrl+D duplicates, Ctrl+Z undoes.</li>
+  </ul><ul v-else class="mini">
     <li><b>Thêm khối:</b> bấm trong ô Thêm khối.</li>
     <li><b>Nối:</b> mỗi khối có các cổng ở cạnh dưới (http, file, data, kv, job, mail, miss). Rê chuột để xem tên cổng, kéo từ cổng và thả vào khối được tô viền xanh.</li>
     <li><b>Chỉnh:</b> bấm vào khối để đổi instance type, số instance, AZ, cách mua, Auto Scaling, Multi-AZ. Bấm đường nối tới SES để đặt dự phòng.</li>
@@ -92,7 +102,7 @@ export const HelpBody = {
     <li><b>Màu tải:</b> <span class="hg">xanh</span> ổn, <span style="color:var(--warm)">vàng</span> căng, <span style="color:var(--bad)">đỏ</span> quá tải.</li>
     <li><b>Gợi ý:</b> mở dần từng gợi ý ở cuối ô Đề bài. Màn càng khó càng nhiều gợi ý. Chạy 3 lần chưa qua thì mở được đáp án kèm giải thích.</li>
     <li><b>Phím:</b> Delete xoá, Ctrl+D nhân bản, Ctrl+Z hoàn tác.</li>
-  </ul><p class="note"><a href="#guide">Mở trang hướng dẫn đầy đủ</a></p></div>`,
+  </ul><p class="note"><a href="#guide">{{ tr('Mở trang hướng dẫn đầy đủ', 'Open the full guide') }}</a></p></div>`,
 };
 
 export const SetBody = {
@@ -104,31 +114,31 @@ export const SetBody = {
         const T = TYPES[n.type], segs = [], v = n.s;
         const nums = (a, b) => Array.from({length: b - a + 1}, (_, i) => [a + i, a + i]);
         const allow = L.value.tiers && L.value.tiers[n.type];
-        if (TIERS[n.type]) segs.push({k: 'tier', l: n.type === 'app' ? 'Instance type' : 'Cỡ instance', cur: v.tier || 'S',
-          opts: Object.keys(TIERS[n.type]).filter(t => !allow || allow.includes(t)).map(t => [t, `${TIERS[n.type][t].n} · ${TIERS[n.type][t].cap}/giây · $${TIERS[n.type][t].cost}`])});
-        if (n.type === 'app') segs.push({k: 'asg', l: 'Auto Scaling group', cur: v.asg ? 'on' : 'off', opts: [['off', 'Tắt: số instance cố định'], ['on', 'Bật: tự co giãn']]});
+        if (TIERS[n.type]) segs.push({k: 'tier', l: n.type === 'app' ? 'Instance type' : tr('Cỡ instance', 'Instance size'), cur: v.tier || 'S',
+          opts: Object.keys(TIERS[n.type]).filter(t => !allow || allow.includes(t)).map(t => [t, `${TIERS[n.type][t].n} · ${TIERS[n.type][t].cap}${tr('/giây', '/s')} · $${TIERS[n.type][t].cost}`])});
+        if (n.type === 'app') segs.push({k: 'asg', l: 'Auto Scaling group', cur: v.asg ? 'on' : 'off', opts: [['off', tr('Tắt: số instance cố định', 'Off: fixed instance count')], ['on', tr('Bật: tự co giãn', 'On: scales by itself')]]});
         if (n.type === 'app' && v.asg) {
-          segs.push({k: 'min', l: 'Min (luôn chạy)', cur: v.min || 1, opts: nums(1, 8)});
+          segs.push({k: 'min', l: tr('Min (luôn chạy)', 'Min (always running)'), cur: v.min || 1, opts: nums(1, 8)});
           segs.push({k: 'max', l: 'Max', cur: v.max || 4, opts: nums(1, ASG.maxCap)});
         } else {
           const cnt = {app: 3, worker: 10, replica: 4}[n.type];
-          if (cnt) segs.push({k: 'count', l: n.type === 'replica' ? 'Số replica' : 'Số instance', cur: v.count || 1, opts: nums(1, cnt)});
+          if (cnt) segs.push({k: 'count', l: n.type === 'replica' ? tr('Số replica', 'Replicas') : tr('Số instance', 'Instances'), cur: v.count || 1, opts: nums(1, cnt)});
         }
         if (n.type === 'app') segs.push({k: 'zone', l: 'Availability Zone', cur: v.zone || 'A', opts: [['A', ZONES.A], ['B', ZONES.B], ...(v.asg ? [['AB', ZONES.AB]] : [])]});
-        if (n.type === 'app' || n.type === 'worker') segs.push({k: 'buy', l: 'Cách mua', cur: v.buy || 'od', opts: Object.entries(BUY).map(([k, b]) => [k, `${b.n}${b.f < 1 ? ' −' + Math.round((1 - b.f) * 100) + '%' : ''}`])});
-        if (n.type === 'lambda') segs.push({k: 'conc', l: 'Giới hạn concurrency', cur: v.conc || 1000, opts: CONC.map(c => [c, c === 5000 ? '5.000 (đã xin tăng)' : c.toLocaleString('vi-VN')])});
-        if (n.type === 'db') segs.push({k: 'standby', l: 'Multi-AZ (standby ở AZ khác, gấp đôi giá)', cur: v.standby ? 'on' : 'off', opts: [['off', 'Tắt'], ['on', 'Bật']]});
+        if (n.type === 'app' || n.type === 'worker') segs.push({k: 'buy', l: tr('Cách mua', 'Purchase option'), cur: v.buy || 'od', opts: Object.entries(BUY).map(([k, b]) => [k, `${b.n}${b.f < 1 ? ' −' + Math.round((1 - b.f) * 100) + '%' : ''}`])});
+        if (n.type === 'lambda') segs.push({k: 'conc', l: tr('Giới hạn concurrency', 'Concurrency limit'), cur: v.conc || 1000, opts: CONC.map(c => [c, c === 5000 ? tr('5.000 (đã xin tăng)', '5,000 (quota raised)') : c.toLocaleString(LANG === 'en' ? 'en-US' : 'vi-VN')])});
+        if (n.type === 'db') segs.push({k: 'standby', l: tr('Multi-AZ (standby ở AZ khác, gấp đôi giá)', 'Multi-AZ (standby in another AZ, double the price)'), cur: v.standby ? 'on' : 'off', opts: [['off', tr('Tắt', 'Off')], ['on', tr('Bật', 'On')]]});
         if (n.type === 'prov') segs.push({k: 'flavor', l: 'Region', cur: v.flavor || FLAVORS[0], opts: FLAVORS.map(f => [f, f])});
         const ports = (PORTS[n.type] || []).map(q => ({p: q.p, to: q.to.map(t => TYPES[t].name).join(', '),
           on: D().edges.filter(e => e.a === n.id && q.to.includes(byId(e.b)?.type)).map(e => TYPES[byId(e.b).type].name)}));
-        const asgNote = n.type === 'app' && v.asg ? `Target tracking giữ CPU quanh ${ASG.target * 100}%. Instance mới cần ${ASG.warm} giây mới phục vụ. Tiền tính theo số instance chạy trung bình.` : '';
-        return {node: n, ports, h: T.full || T.name, desc: n.type === 'client' ? 'Nơi lưu lượng bắt đầu. Nối tới đúng một khối.' : T.desc, note: asgNote, segs,
-          cost: n.type === 'client' ? null : T.usage ? 'theo dùng' : (v.asg ? 'từ ' : '') + '$' + TV.costOf(n)};
+        const asgNote = n.type === 'app' && v.asg ? tr(`Target tracking giữ CPU quanh ${ASG.target * 100}%. Instance mới cần ${ASG.warm} giây mới phục vụ. Tiền tính theo số instance chạy trung bình.`, `Target tracking keeps CPU around ${ASG.target * 100}%. A new instance needs ${ASG.warm} seconds before it serves. You pay for the average number of running instances.`) : '';
+        return {node: n, ports, h: T.full || T.name, desc: n.type === 'client' ? tr('Nơi lưu lượng bắt đầu. Nối tới đúng một khối.', 'Where traffic starts. Connect it to exactly one block.') : T.desc, note: asgNote, segs,
+          cost: n.type === 'client' ? null : T.usage ? tr('theo dùng', 'pay per use') : (v.asg ? tr('từ ', 'from ') : '') + '$' + TV.costOf(n)};
       }
       const e = D().edges[s.edge]; if (!e) return null;
       const a = byId(e.a), b = byId(e.b);
-      return {edge: s.edge, h: 'Đường nối', desc: `${TYPES[a.type].name} → ${TYPES[b.type].name}`, cost: null,
-        segs: b.type === 'prov' ? [{k: 'fb', l: 'Vai trò', cur: e.fb ? 'fb' : 'main', opts: [['main', 'Chính'], ['fb', 'Dự phòng']]}] : []};
+      return {edge: s.edge, h: tr('Đường nối', 'Connection'), desc: `${TYPES[a.type].name} → ${TYPES[b.type].name}`, cost: null,
+        segs: b.type === 'prov' ? [{k: 'fb', l: tr('Vai trò', 'Role'), cur: e.fb ? 'fb' : 'main', opts: [['main', tr('Chính', 'Primary')], ['fb', tr('Dự phòng', 'Fallback')]]}] : []};
     });
     return {view, setProp, removeNode, removeEdge, duplicate};
   },
@@ -136,13 +146,13 @@ export const SetBody = {
     <h3>{{ view.h }}</h3><p class="desc">{{ view.desc }}</p><p v-if="view.note" class="desc">{{ view.note }}</p>
     <template v-for="s in view.segs" :key="s.k"><label>{{ s.l }}</label>
       <div class="seg"><button v-for="[v, t] in s.opts" :key="v" :aria-pressed="String(v) === String(s.cur)" @click="setProp(s.k, v)">{{ t }}</button></div></template>
-    <template v-if="view.node && view.ports.length"><label>Cổng ra (kéo từ chấm ở cạnh dưới khối)</label>
-      <ul class="plist"><li v-for="q in view.ports" :key="q.p"><code>{{ q.p }}</code> → {{ q.to }}<span :class="q.on.length ? 'hg' : 'mute'"> · {{ q.on.length ? 'đã nối ' + q.on.join(', ') : 'chưa nối' }}</span></li></ul></template>
+    <template v-if="view.node && view.ports.length"><label>{{ tr('Cổng ra (kéo từ chấm ở cạnh dưới khối)', 'Output ports (drag from the dots on the bottom edge)') }}</label>
+      <ul class="plist"><li v-for="q in view.ports" :key="q.p"><code>{{ q.p }}</code> → {{ q.to }}<span :class="q.on.length ? 'hg' : 'mute'"> · {{ q.on.length ? tr('đã nối ', 'connected to ') + q.on.join(', ') : tr('chưa nối', 'not connected') }}</span></li></ul></template>
     <template v-if="view.node">
-      <p v-if="view.cost != null" class="desc" style="margin-top:14px">Chi phí: <b>{{ view.cost }}</b>{{ view.cost === 'theo dùng' ? '' : '/giờ' }}</p>
-      <div v-if="view.node.type !== 'client'" class="acts"><button class="btn sm" @click="duplicate(view.node.id)">Nhân bản</button><button class="btn pink sm" @click="removeNode(view.node.id)">Xoá khối</button></div>
+      <p v-if="view.cost != null" class="desc" style="margin-top:14px">{{ tr('Chi phí', 'Cost') }}: <b>{{ view.cost }}</b>{{ view.cost === tr('theo dùng', 'pay per use') ? '' : tr('/giờ', '/hour') }}</p>
+      <div v-if="view.node.type !== 'client'" class="acts"><button class="btn sm" @click="duplicate(view.node.id)">{{ tr('Nhân bản', 'Duplicate') }}</button><button class="btn pink sm" @click="removeNode(view.node.id)">{{ tr('Xoá khối', 'Delete block') }}</button></div>
     </template>
-    <div v-else class="acts"><button class="btn pink sm" @click="removeEdge(view.edge)">Xoá đường nối</button></div>
+    <div v-else class="acts"><button class="btn pink sm" @click="removeEdge(view.edge)">{{ tr('Xoá đường nối', 'Delete connection') }}</button></div>
   </div>`,
 };
 
@@ -153,25 +163,25 @@ export const ResBody = {
     const name = id => { const n = byId(id); return n ? `${TYPES[n.type].name}${n.type === 'app' ? ' (' + ZONES[n.s.zone || 'A'] + ')' : n.type === 'prov' ? ' ' + (n.s.flavor || FLAVORS[0]) : ''}` : id; };
     const bill = computed(() => { const x = r.value; if (!x) return [];
       return D().nodes.filter(n => n.type !== 'client' && x.bill[n.id] != null).map(n => ({n: name(n.id), v: x.bill[n.id],
-        k: TV.isAsg(n) ? `ASG trung bình ${x.inst[n.id]} instance` : TYPES[n.type].usage ? 'theo dùng' : ''})).sort((a, b) => b.v - a.v); });
+        k: TV.isAsg(n) ? tr(`ASG trung bình ${x.inst[n.id]} instance`, `ASG average ${x.inst[n.id]} instances`) : TYPES[n.type].usage ? tr('theo dùng', 'pay per use') : ''})).sort((a, b) => b.v - a.v); });
     const msg = computed(() => { const x = r.value; if (!x) return '';
-      return x.pass ? (x.stars === 3 ? 'Vững như kiềng ba chân, lại tiết kiệm.' : x.stars === 2 ? 'Qua màn, trong ngân sách. Cắt bớt chi phí để lấy 3 sao.' : 'Qua màn, nhưng tốn kém. Bớt khối thừa để thêm sao.')
-        : 'Hệ thống chưa trụ nổi. Xem mục tiêu nào trượt trong ô Đề bài và chỗ mất yêu cầu bên dưới.'; });
+      return x.pass ? (x.stars === 3 ? tr('Vững như kiềng ba chân, lại tiết kiệm.', 'Rock solid, and thrifty too.') : x.stars === 2 ? tr('Qua màn, trong ngân sách. Cắt bớt chi phí để lấy 3 sao.', 'Cleared within budget. Trim the cost to earn 3 stars.') : tr('Qua màn, nhưng tốn kém. Bớt khối thừa để thêm sao.', 'Cleared, but expensive. Remove extra blocks for more stars.'))
+        : tr('Hệ thống chưa trụ nổi. Xem mục tiêu nào trượt trong ô Đề bài và chỗ mất yêu cầu bên dưới.', 'The system did not hold. Check which goal failed in the Brief panel and where requests were lost below.'); });
     const next = computed(() => r.value && r.value.pass ? nextOf(L.value) : null);
     const hintLeft = computed(() => hintsOpen() < L.value.hints.length);
     return {L, LEARN, r, name, msg, next, bill, hintLeft, ready: computed(answerReady), moreHint, openAns: () => setOpen('ans', true),
       fmt: v => Math.round(v).toLocaleString('vi-VN'), close: () => setOpen('res', false)};
   },
   template: `<div class="pb" v-if="r">
-    <h3 v-if="r.pass">Trụ <span class="hg">vững!</span></h3><h3 v-else>Sập <span class="hp">rồi</span></h3>
-    <Stars :n="r.stars"/><p style="margin:6px 0 0">{{ msg }} Hoá đơn \${{ r.cost }}/giờ.</p>
-    <details class="bill"><summary>Hoá đơn theo dịch vụ</summary><ul><li v-for="b in bill" :key="b.n"><span>{{ b.n }}<em v-if="b.k"> · {{ b.k }}</em></span><b>\${{ b.v }}</b></li></ul></details>
-    <div v-if="r.pass" class="lesson learned"><b>Bạn vừa học · {{ LEARN[L.id] }}</b><p>{{ L.lesson }}</p></div>
-    <template v-if="r.lost.length"><p style="margin:12px 0 0;font-weight:600">Yêu cầu bị mất nhiều nhất ở:</p>
+    <h3 v-if="r.pass">{{ tr('Trụ', 'Still') }} <span class="hg">{{ tr('vững!', 'standing!') }}</span></h3><h3 v-else>{{ tr('Sập', 'It went') }} <span class="hp">{{ tr('rồi', 'down') }}</span></h3>
+    <Stars :n="r.stars"/><p style="margin:6px 0 0">{{ msg }} {{ tr('Hoá đơn', 'Bill') }} \${{ r.cost }}{{ tr('/giờ', '/hour') }}.</p>
+    <details class="bill"><summary>{{ tr('Hoá đơn theo dịch vụ', 'Bill by service') }}</summary><ul><li v-for="b in bill" :key="b.n"><span>{{ b.n }}<em v-if="b.k"> · {{ b.k }}</em></span><b>\${{ b.v }}</b></li></ul></details>
+    <div v-if="r.pass" class="lesson learned"><b>{{ tr('Bạn vừa học', 'You just learned') }} · {{ LEARN[L.id] }}</b><p>{{ L.lesson }}</p></div>
+    <template v-if="r.lost.length"><p style="margin:12px 0 0;font-weight:600">{{ tr('Yêu cầu bị mất nhiều nhất ở:', 'Most requests were lost at:') }}</p>
       <ul class="lost"><li v-for="x in r.lost" :key="x.id + x.why">{{ name(x.id) }}: {{ x.why }} ({{ fmt(x.v) }})</li></ul></template>
-    <div class="acts"><a v-if="next" class="btn go sm" :href="'#play-' + next.id">Màn kế tiếp</a><button class="btn sm" @click="close">Sửa thiết kế</button>
-      <button v-if="!r.pass && hintLeft" class="btn sm" @click="moreHint">Mở gợi ý</button>
-      <button v-if="!r.pass && ready" class="btn pink sm" @click="openAns">Xem đáp án</button></div>
+    <div class="acts"><a v-if="next" class="btn go sm" :href="'#play-' + next.id">{{ tr('Màn kế tiếp', 'Next level') }}</a><button class="btn sm" @click="close">{{ tr('Sửa thiết kế', 'Edit design') }}</button>
+      <button v-if="!r.pass && hintLeft" class="btn sm" @click="moreHint">{{ tr('Mở gợi ý', 'Open a hint') }}</button>
+      <button v-if="!r.pass && ready" class="btn pink sm" @click="openAns">{{ tr('Xem đáp án', 'Show answer') }}</button></div>
   </div>`,
 };
 
@@ -188,21 +198,24 @@ export const AnsBody = {
     return {L, d, res, box, useAnswer};
   },
   template: `<div class="pb ans">
-    <p class="meta">Một cách giải đạt {{ res.stars }} sao, chi phí \${{ res.cost }}/giờ. Còn cách khác, bạn cứ thử.</p>
-    <svg class="mini" :viewBox="box" aria-label="Sơ đồ đáp án"><Diagram :d="d" :ports="false"/></svg>
-    <h3 style="margin:0 0 8px">Vì sao cách này trụ vững</h3>
+    <p class="meta">{{ tr('Một cách giải đạt ' + res.stars + ' sao, chi phí $' + res.cost + '/giờ. Còn cách khác, bạn cứ thử.', 'One solution with ' + res.stars + ' stars at $' + res.cost + '/hour. Other solutions exist, feel free to try.') }}</p>
+    <svg class="mini" :viewBox="box" :aria-label="tr('Sơ đồ đáp án', 'Answer diagram')"><Diagram :d="d" :ports="false"/></svg>
+    <h3 style="margin:0 0 8px">{{ tr('Vì sao cách này trụ vững', 'Why this design holds') }}</h3>
     <ul class="why"><li v-for="w in L.why" :key="w">{{ w }}</li></ul>
-    <div class="acts"><button class="btn go sm" @click="useAnswer">Dựng đáp án lên bảng</button></div>
-    <p class="note">Thiết kế của bạn được thay bằng đáp án. Bấm Hoàn tác để lấy lại.</p>
+    <div class="acts"><button class="btn go sm" @click="useAnswer">{{ tr('Dựng đáp án lên bảng', 'Put the answer on the board') }}</button></div>
+    <p class="note">{{ tr('Thiết kế của bạn được thay bằng đáp án. Bấm Hoàn tác để lấy lại.', 'Your design is replaced by the answer. Press Undo to get it back.') }}</p>
   </div>`,
 };
 
 // Một dòng việc cần nối, dùng chung cho ô Nối dây và dòng nhắc
 export const TodoLine = {
   props: {x: Object, short: Boolean},
-  template: `<span v-if="short && x.add" :title="x.why">Thêm <b>{{ x.add }}</b>, nối từ <code>{{ x.p }}</code> của <b>{{ x.from }}</b></span>
+  template: `<span v-if="short && x.add && LANG === 'en'" :title="x.why">Add <b>{{ x.add }}</b>, connect from the <code>{{ x.p }}</code> port of <b>{{ x.from }}</b></span>
+    <span v-else-if="short && x.add" :title="x.why">Thêm <b>{{ x.add }}</b>, nối từ <code>{{ x.p }}</code> của <b>{{ x.from }}</b></span>
     <span v-else-if="short" :title="x.why"><code>{{ x.p }}</code> <b>{{ x.from }}</b> → <b>{{ x.to }}</b></span>
+    <span v-else-if="x.add && LANG === 'en'">Add <b>{{ x.add }}</b>, then drag from the <code>{{ x.p }}</code> port of <b>{{ x.from }}</b> to it <i>({{ x.why }})</i></span>
     <span v-else-if="x.add">Thêm <b>{{ x.add }}</b> rồi kéo từ cổng <code>{{ x.p }}</code> của <b>{{ x.from }}</b> tới nó <i>({{ x.why }})</i></span>
+    <span v-else-if="LANG === 'en'">Drag from the <code>{{ x.p }}</code> port on the bottom edge of <b>{{ x.from }}</b> → drop on <b>{{ x.to }}</b> <i>({{ x.why }})</i></span>
     <span v-else>Kéo từ cổng <code>{{ x.p }}</code> ở cạnh dưới <b>{{ x.from }}</b> → thả vào <b>{{ x.to }}</b> <i>({{ x.why }})</i></span>`,
 };
 
@@ -216,21 +229,26 @@ export const WireBody = {
     return {todo, types, rows, TYPES, D};
   },
   template: `<div class="pb wire">
-    <ol class="how">
+    <ol v-if="LANG === 'en'" class="how">
+      <li>Each block has <b>output ports</b>, the small dots on its <b>bottom edge</b>, each with a name (http, data, kv…). Hover over a block to see the names.</li>
+      <li>Press and hold an output port, then drag. Blocks that accept that port get a <b class="hg">green outline</b>.</li>
+      <li>Drop on a green block: the wire plugs into its <b>input port</b> in the middle of its top edge.</li>
+    </ol>
+    <ol v-else class="how">
       <li>Mỗi khối có <b>cổng ra</b> là các chấm nhỏ ở <b>cạnh dưới</b>, mỗi cổng một tên (http, data, kv…). Rê chuột lên khối để xem tên.</li>
       <li>Nhấn giữ một cổng ra rồi kéo. Các khối nối được với cổng đó sẽ có <b class="hg">viền xanh lá</b>.</li>
       <li>Thả vào khối viền xanh: dây cắm vào <b>cổng vào</b> ở giữa cạnh trên của nó.</li>
     </ol>
-    <h4>Cần nối</h4>
+    <h4>{{ tr('Cần nối', 'Still to connect') }}</h4>
     <ul v-if="todo.length" class="todo"><li v-for="(x, i) in todo" :key="i"><TodoLine :x="x"/></li></ul>
-    <p v-else-if="D().nodes.length > 1" class="done-msg">Các khối đã có đủ dây. Bấm <b>Chạy thử</b>.</p>
-    <p v-else class="mute">Thêm dịch vụ từ ô Thêm khối, rồi nối từ cổng http của Người dùng.</p>
-    <h4>Cổng của các khối trong màn này</h4>
+    <p v-else-if="D().nodes.length > 1" class="done-msg">{{ tr('Các khối đã có đủ dây. Bấm', 'Every block is wired. Press') }} <b>{{ tr('Chạy thử', 'Run') }}</b>.</p>
+    <p v-else class="mute">{{ tr('Thêm dịch vụ từ ô Thêm khối, rồi nối từ cổng http của Người dùng.', 'Add services from the Add blocks panel, then connect from the http port of Users.') }}</p>
+    <h4>{{ tr('Cổng của các khối trong màn này', 'Ports of the blocks in this level') }}</h4>
     <div class="pcs">
       <div v-for="t in types" :key="t" class="pc">
         <PortCard :t="t"/>
-        <ul><li v-for="r in rows(t)" :key="r.p"><code>{{ r.p }}</code> → {{ r.to }}<span v-if="r.max" class="mute"> · tối đa {{ r.max }}</span></li>
-          <li v-if="!rows(t).length" class="mute">Chỉ nhận dây vào, không nối đi đâu.</li></ul>
+        <ul><li v-for="r in rows(t)" :key="r.p"><code>{{ r.p }}</code> → {{ r.to }}<span v-if="r.max" class="mute"> · {{ tr('tối đa', 'at most') }} {{ r.max }}</span></li>
+          <li v-if="!rows(t).length" class="mute">{{ tr('Chỉ nhận dây vào, không nối đi đâu.', 'Only takes incoming wires, connects to nothing.') }}</li></ul>
       </div>
     </div>
   </div>`,

@@ -65,7 +65,7 @@ const T = {
     offline:'Đang xem ngoài claude.ai: chỉ có các bài mẫu đi kèm, tiến độ chỉ lưu trên trình duyệt này.',
     copy:'Sao chép',copied:'Đã chép',noQuiz:'Chưa có câu hỏi cho ngày này.',noTab:'Chưa có nội dung.',choose:n=>`chọn ${n}`,
     toDark:'Chuyển sang giao diện tối',toLight:'Chuyển sang giao diện sáng',foot:'Video tham khảo:'},
-  en:{game:'Game',gameT:'Practise with the game',gameL:'A Trụ Vững AWS level for this lesson (in Vietnamese): build the architecture from AWS services, then run a simulation with failures.',gamePlay:'Play level',
+  en:{game:'Game',gameT:'Practise with the game',gameL:'A Trụ Vững AWS level for this lesson: build the architecture from AWS services, then run a simulation with failures.',gamePlay:'Play level',
     coach:'Ask Coach',coachT:'Ask the AWS Coach',coachL:'A teacher for CLF-C02 and SAA-C03. The coach only answers about AWS and these two certifications, from Claude\'s own knowledge and the course content: no web search and no other data.',
     coachPh:'Ask about a service, an architecture, a lab or how to study…',send:'Send',stop:'Stop',clear:'Clear chat',thinking:'Coach is thinking…',
     you:'You',bot:'Coach',tryAsk:'Try asking',askLesson:'Ask Coach about this lesson',ctxL:'Asking about',ctxNone:'General question',ctxClear:'Remove lesson context',
@@ -428,7 +428,7 @@ const StudyPage = {
     const onKey = e => { if (store.drawer || e.target.closest('input,textarea,select')) return;
       if (e.key==='ArrowLeft' && store.day>1) goDay(store.day-1); if (e.key==='ArrowRight' && store.day<daysOf()) goDay(store.day+1); };
     onMounted(()=>addEventListener('keydown', onKey)); onBeforeUnmount(()=>removeEventListener('keydown', onKey));
-    return { store, t, C, H, pick, fmt, dateOf, todayN, daysOf, startOf, dashHref, DOM, TABS, TAB_IC, s, L, has, tab, hidden, html, toggleDone, onBody, goDay, games,
+    return { store, t, C, H, pick, fmt, dateOf, todayN, daysOf, startOf, dashHref, DOM, TABS, TAB_IC, s, L, has, tab, hidden, html, toggleDone, onBody, goDay, games, GAME_EN: window.GAME_EN || {},
       setTab: k => { store.tab = k; }, reveal: () => { store.revealed[H()+store.day] = true; },
       askCoach: () => { store.coachNoCtx = false; store.coachOpen = true; } };
   },
@@ -457,7 +457,7 @@ const StudyPage = {
         <div v-else class="md" v-html="html || '<p class=empty>'+(tab==='answer'?t().answerLater:t().noTab)+'</p>'"></div>
       </template>
       <div v-if="games.length" class="gamecta"><span class="ic"><Ic n="game"/></span><div><b>{{ t().gameT }}</b><p>{{ t().gameL }}</p>
-        <a v-for="g in games" :key="g.id" class="btn sm" :href="'game/index.html#play-' + g.id"><Ic n="game"/>{{ t().gamePlay }}: {{ g.name }}</a></div></div>
+        <a v-for="g in games" :key="g.id" class="btn sm" :href="'game/index.html#play-' + g.id"><Ic n="game"/>{{ t().gamePlay }}: {{ store.lang === 'en' && GAME_EN[g.id] ? GAME_EN[g.id].name : g.name }}</a></div></div>
       <div class="foot">
         <div><button class="btn ghost sm" type="button" :disabled="store.day<=1" @click="goDay(store.day-1)"><Ic n="left"/>{{ t().prev }}</button><button class="btn ghost sm" type="button" :disabled="store.day>=daysOf()" @click="goDay(store.day+1)">{{ t().next }}<Ic n="right"/></button></div>
         <button class="btn ghost sm" type="button" @click="askCoach"><Ic n="chat"/>{{ t().askLesson }}</button>
