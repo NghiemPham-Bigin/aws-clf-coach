@@ -546,7 +546,7 @@ details.hint p{margin:4px 0 0;font-size:15px;color:var(--mute)}
 .back-coach:hover{color:var(--cyan)}
 @media(max-width:860px){.back-coach{display:none}}
 .ctabs{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 30px}
-.ctabs button{display:grid;gap:2px;text-align:left;padding:14px 18px;min-width:240px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.ctabs button{display:grid;gap:2px;text-align:left;padding:14px 18px;min-width:200px;flex:1 1 200px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .ctabs button b{font-family:var(--disp);font-size:20px;}
 .ctabs button span{color:var(--mute);font-size:14px}
 .ctabs button small{color:var(--warm);font-weight:600}

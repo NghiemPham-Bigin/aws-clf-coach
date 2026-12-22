@@ -1,6 +1,6 @@
 // Trang chủ
 import { computed } from 'vue';
-import { LEVELS, TYPES, S, COURSES, levelsOf, starsOf, nextLevel, save, tr } from '../store.js';
+import { LEVELS, TYPES, S, COURSES, COURSE_DESC, levelsOf, starsOf, nextLevel, save, tr } from '../store.js';
 import { NavBar, LevelCard, Tile, Diagram } from '../ui.js';
 
 const DEMO = {nodes:[
@@ -24,7 +24,7 @@ export default {
     const stats = computed(() => [[LEVELS.length, tr('Màn chơi', 'Levels')], [`${total.value}/${LEVELS.length * 3}`, tr('Sao đã đạt', 'Stars earned')], [Object.keys(TYPES).length - 1, tr('Dịch vụ AWS', 'AWS services')]]);
     const courses = Object.entries(COURSES).map(([k, c]) => ({k, ...c, n: levelsOf(k).length, first: levelsOf(k)[0]}));
     const go = k => { S.course = k; save(); };
-    return {LEVELS, S, next, stats, total, courses, go, starsOf, first: computed(() => levelsOf(S.course).slice(0, 4)), FEATS, DEMO, TICK, COURSES};
+    return {LEVELS, S, next, stats, total, courses, go, starsOf, COURSE_DESC, first: computed(() => levelsOf(S.course).slice(0, 4)), FEATS, DEMO, TICK, COURSES};
   },
   template: `<div class="view grid-bg">
   <NavBar active="home"/>
@@ -44,11 +44,11 @@ export default {
     </div>
   </section>
   <section class="wrap sec">
-    <div class="sechead"><div><span class="eyebrow">{{ tr('Hai lộ trình', 'Two tracks') }}</span><h2>{{ tr('Chọn', 'Choose a') }} <span class="hl">{{ tr('chứng chỉ', 'certification') }}</span></h2></div></div>
+    <div class="sechead"><div><span class="eyebrow">{{ tr('Năm lộ trình', 'Five tracks') }}</span><h2>{{ tr('Chọn', 'Choose a') }} <span class="hl">{{ tr('chứng chỉ', 'certification') }}</span></h2></div></div>
     <div class="courses">
       <a v-for="c in courses" :key="c.k" class="card course" :href="'#levels-' + c.k" @click="go(c.k)">
         <span class="eyebrow">{{ c.code }}</span><h3>{{ c.name }}</h3>
-        <p>{{ c.k === 'clf' ? tr('Nền tảng: EC2, ELB, Auto Scaling, giá EC2, Lambda, S3 + CloudFront, RDS, SQS, Region và AZ.', 'Foundations: EC2, ELB, Auto Scaling, EC2 pricing, Lambda, S3 + CloudFront, RDS, SQS, Regions and AZs.') : tr('Nâng cao: thiết kế bền bỉ, hiệu năng cao, co giãn thông minh, tối ưu chi phí và các đề thực chiến.', 'Advanced: resilient design, high performance, smart scaling, cost optimization and exam-style scenarios.') }}</p>
+        <p>{{ tr(...COURSE_DESC[c.k]) }}</p>
         <div class="meta"><b>{{ c.n }} {{ tr('màn', 'levels') }}</b><span>★ {{ starsOf(c.k) }}/{{ c.n * 3 }}</span></div></a>
     </div>
   </section>

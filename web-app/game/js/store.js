@@ -12,10 +12,21 @@ export const toggleTheme = () => { theme.value = theme.value === 'dark' ? 'light
   try { localStorage.setItem('clf-theme', theme.value); } catch (e) {} };
 export const LEARN = {};
 for (const l of LEVELS) LEARN[l.id] = l.learn;
-// Hai lộ trình: mỗi chứng chỉ một bộ màn. Ngày học liên quan mở trong app AWS Coach (../index.html)
+// Năm lộ trình: mỗi chứng chỉ một bộ màn. Ngày học liên quan mở trong app AWS Coach (../index.html)
 export const COURSES = {
   clf: {code: 'CLF-C02', name: 'Cloud Practitioner', day: d => `../index.html#day-${d}`},
   saa: {code: 'SAA-C03', name: 'Solutions Architect – Associate', day: d => `../index.html#saa-day-${d}`},
+  dva: {code: 'DVA-C02', name: 'Developer – Associate', day: d => `../index.html#dva-day-${d}`},
+  soa: {code: 'SOA-C03', name: 'CloudOps Engineer – Associate', day: d => `../index.html#soa-day-${d}`},
+  sap: {code: 'SAP-C02', name: 'Solutions Architect – Professional', day: d => `../index.html#sap-day-${d}`},
+};
+// Mô tả ngắn của từng lộ trình (trang chủ game)
+export const COURSE_DESC = {
+  clf: ['Nền tảng: EC2, ELB, Auto Scaling, giá EC2, Lambda, S3 + CloudFront, RDS, SQS, Region và AZ, Budgets và Service Quotas.', 'Foundations: EC2, ELB, Auto Scaling, EC2 pricing, Lambda, S3 + CloudFront, RDS, SQS, Regions and AZs, Budgets and Service Quotas.'],
+  saa: ['Thiết kế bền bỉ, hiệu năng cao, co giãn thông minh, tối ưu chi phí và các đề thực chiến.', 'Resilient design, high performance, smart scaling, cost optimization and exam-style scenarios.'],
+  dva: ['Góc nhìn lập trình viên: ALB hay API Gateway, throttling, cache-aside, xử lý bất đồng bộ, DynamoDB, SAM.', 'A developer view: ALB or API Gateway, throttling, cache-aside, asynchronous processing, DynamoDB, SAM.'],
+  soa: ['Góc nhìn vận hành: vá lỗi theo AZ, sự kiện AWS Health, scheduled scaling, Compute Optimizer, CloudFront, game day.', 'An operations view: patching by AZ, AWS Health events, scheduled scaling, Compute Optimizer, CloudFront, game day.'],
+  sap: ['Cải tiến hệ thống có sẵn: bỏ điểm hỏng duy nhất, tìm nút thắt, cắt chi phí, hiện đại hoá, active-active.', 'Improving existing systems: remove single points of failure, find bottlenecks, cut cost, modernize, go active-active.'],
 };
 export const levelsOf = c => LEVELS.filter(l => l.course === c);
 export const numOf = l => levelsOf(l.course).indexOf(l) + 1;

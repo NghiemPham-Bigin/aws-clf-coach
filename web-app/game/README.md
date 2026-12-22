@@ -15,6 +15,9 @@ Blocks use the official **AWS Architecture Icons** (release 01/30/2026, from the
 |---|---|---|
 | CLF-C02 | 26 | EC2 · ELB · Region/AZ → Auto Scaling, EC2 pricing, serverless → S3/CloudFront, RDS, ElastiCache → SQS, Spot, multi-Region, Well-Architected → saving money (S3 website, pay per request, Budgets, Spot vs Savings Plans) → running without interruption (cold cache, Service Quotas, SQS buffering, HA, serverless capstone) |
 | SAA-C03 | 29 | Resilient → High-performing → Auto Scaling deep dive → Cost-optimized → advanced resilience (static stability, cold cache, per-Region quotas, Lambda + SQS) → advanced performance (ASG max, DAX, replicas vs cache, caching layers) → advanced cost (baseline commitments, dev environments, DynamoDB capacity modes) → Scenario mastery (capstones) |
+| DVA-C02 | 6 | Serverless for developers: ALB or API Gateway, throttling (429), cache-aside, asynchronous processing with SQS, heavy DynamoDB writes, SAM capstone |
+| SOA-C03 | 6 | Day-to-day operations: patch windows by AZ, AWS Health events, scheduled scaling, Compute Optimizer right-sizing, CloudFront offload, FIS game day |
+| SAP-C02 | 6 | Improving existing systems: single points of failure, finding the bottleneck, cutting cost, modernizing a monolith, active-active in two Regions, Professional capstone |
 
 Each level (`levels.js`) has a story, the lesson it teaches (`lesson`), an exam tip (`exam`), the related course day (`day`, linked to `../index.html#day-N` or `#saa-day-N`), tiered hints, a reference answer with the reasons, and often a `trap`: the design a learner tends to try first, which must fail or earn fewer stars. Star budgets come from the answer's cost (3★ = the answer, 2★ = up to 25% more).
 
@@ -28,7 +31,7 @@ Each level (`levels.js`) has a story, the lesson it teaches (`lesson`), an exam 
 
 ## Coach
 
-The "Coach AI" button asks Claude through the page's `sample` capability, with the open level as context. It answers only about AWS, CLF-C02 and SAA-C03 (`js/coach-prompt.js`), with no web search, tools or backend, and refuses anything else with a fixed sentence. It works only when the app is opened on claude.ai.
+The "Coach AI" button asks Claude through the page's `sample` capability, with the open level as context. It answers only about AWS and AWS certifications (`js/coach-prompt.js`), with no web search, tools or backend, and refuses anything else with a fixed sentence. It works only when the app is opened on claude.ai.
 
 ## Run and test
 
