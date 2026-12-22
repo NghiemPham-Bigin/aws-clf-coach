@@ -259,23 +259,33 @@ a.ibtn{text-decoration:none}
 .enroll .ask code{flex:1 1 260px;background:var(--bg-alt);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ink)}
 .courses a span{white-space:nowrap}
 @media(max-width:520px){.courses a span{white-space:normal}}
-/* coach chatbot */
-.coachp{padding-block:28px 48px}
-.chead{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
-.chead h1{font-family:Fraunces,serif;font-size:clamp(30px,4vw,44px);margin:10px 0 6px;color:var(--ink)}
-.chead .lead{margin:0;max-width:70ch}
-.chat{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.chat .ctx{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 18px;background:var(--tint);border-bottom:1px solid var(--line);color:var(--ink);font-size:14px}
-.chat .ctx span{display:flex;align-items:center;gap:8px}
-.msgs{display:flex;flex-direction:column;gap:18px;padding:22px;min-height:340px;max-height:min(62vh,640px);overflow-y:auto}
-.starters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.starters .note{width:100%;margin:0 0 2px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--pill);padding:10px 16px;min-height:44px;font:inherit;font-size:15px;text-align:left;cursor:pointer;transition:border-color var(--t),background var(--t)}
+/* coach chatbot: floating, non-modal, so the lesson stays readable */
+.fab{position:fixed;right:22px;bottom:22px;z-index:40;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 18px;border:0;border-radius:var(--pill);
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary);font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 10px 28px rgb(27 67 50/.28);transition:transform var(--t),box-shadow var(--t)}
+.fab:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgb(27 67 50/.32)}
+.fab svg.i{width:22px;height:22px}
+.fab .dot{position:absolute;top:8px;right:10px;width:10px;height:10px;border-radius:50%;background:#f4b400;box-shadow:0 0 0 2px var(--card)}
+.coachpop{position:fixed;right:22px;bottom:22px;z-index:45;width:min(420px,calc(100vw - 44px));height:min(640px,calc(100vh - 110px));display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgb(18 40 30/.25);overflow:hidden}
+.coachpop .chd{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 14px;border-bottom:1px solid var(--line)}
+.coachpop .av{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary)}
+.coachpop .tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.coachpop .tt h2{margin:0;font-family:Fraunces,serif;font-size:19px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coachpop .tt span{font-size:12px;color:var(--mute)}
+.coachpop .ibtn{padding:0;width:44px}
+.coachpop .ctx{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 14px;background:var(--tint);border-bottom:1px solid var(--line);color:var(--ink);font-size:13px}
+.coachpop .ctx span{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coachpop .ctx .ibtn{border:0;background:none}
+.coachpop .msgs{flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;overflow-y:auto;overscroll-behavior:contain}
+.starters{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.starters .note{margin:0 0 4px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 14px;min-height:44px;font:inherit;font-size:14px;text-align:left;cursor:pointer;transition:border-color var(--t),background var(--t)}
 .chip:hover:not(:disabled){border-color:var(--primary);background:var(--tint)}
-.msg{display:flex;flex-direction:column;gap:4px;max-width:86%}
-.msg .who{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-.msg .bubble{border-radius:18px;padding:12px 16px;line-height:1.6;overflow-wrap:anywhere}
+.msg{display:flex;flex-direction:column;gap:4px;max-width:92%}
+.msg .who{font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.msg .bubble{border-radius:16px;padding:10px 14px;line-height:1.55;font-size:15px;overflow-wrap:anywhere}
 .msg .bubble>:first-child{margin-top:0}.msg .bubble>:last-child{margin-bottom:0}
+.msg .bubble h3,.msg .bubble h4{font-size:16px;margin:10px 0 6px}
 .msg.user{align-self:flex-end;align-items:flex-end}
 .msg.user .bubble{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary);border-bottom-right-radius:6px}
 .msg.user .bubble p{margin:0;white-space:pre-wrap}
@@ -283,9 +293,20 @@ a.ibtn{text-decoration:none}
 .msg.assistant .bubble{background:var(--bg-alt);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:6px}
 .msg.refused .bubble{background:var(--card);border-style:dashed}
 .msg.local .bubble{border-color:#c2502a}
-.chat form.ask{display:flex;gap:10px;align-items:flex-end;padding:14px;border-top:1px solid var(--line);background:var(--card)}
-.chat textarea{flex:1;resize:vertical;min-height:52px;max-height:200px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
-.chat textarea:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
-.chat>.note{margin:0;padding:0 16px 14px}
-@media(max-width:560px){.msg{max-width:100%}.msgs{padding:16px;max-height:none}.chat form.ask{flex-direction:column;align-items:stretch}}
+.coachpop form.ask{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line)}
+.coachpop textarea{flex:1;resize:none;min-height:46px;max-height:140px;field-sizing:content;border:1px solid var(--line);border-radius:14px;padding:11px 13px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.coachpop textarea:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.coachpop form .btn{width:46px;min-height:46px;padding:0}
+.coachpop .foot{margin:0;padding:0 14px 10px;font-size:12px}
+.pop-enter-active,.pop-leave-active{transition:opacity .18s ease,transform .18s ease}
+.pop-enter-from,.pop-leave-to{opacity:0;transform:translateY(12px) scale(.98)}
+@media(prefers-reduced-motion:reduce){.pop-enter-active,.pop-leave-active{transition:none}}
+@media(max-width:560px){
+  .fab{right:14px;bottom:14px;padding:0;width:56px;justify-content:center}.fab span{display:none}
+  .coachpop{right:0;left:0;bottom:0;width:100%;height:78vh;height:78dvh;border-radius:22px 22px 0 0;border-bottom:0}
+}
+/* keep the page's last lines clear of the button */
+footer .wrap{padding-bottom:84px}
 @media(max-width:420px){.logo .m{display:none}.logo{min-width:0}}
+/* wide screens: the open chat sits beside the lesson instead of over it */
+@media(min-width:1180px){body.coach-open #app>main{margin-right:456px;margin-left:max(22px,calc((100vw - 456px - 1200px)/2));transition:margin .2s ease}}

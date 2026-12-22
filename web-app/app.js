@@ -1,5 +1,5 @@
 /* AWS Coach: Vue 3 app, two courses (CLF-C02 then SAA-C03), each with a Dashboard and a Study page.
-   Routes: CLF #dashboard #plan #day-N; SAA #saa #saa-plan #saa-day-N; chatbot #coach. */
+   Routes: CLF #dashboard #plan #day-N; SAA #saa #saa-plan #saa-day-N; #coach opens the coach chat. */
 {
 const { createApp, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount, ref } = Vue;
 
@@ -131,7 +131,7 @@ const store = reactive({
   lang: 'vi', theme: window.__clfTheme === 'dark' ? 'dark' : 'light', course: 'clf',
   all: {clf:{syl:[], lessons:{}}, saa:{syl:[], lessons:{}}},
   progAll: {clf:{done:{}, quiz:{}}, saa:{done:{}, quiz:{}}}, enroll: {}, dbState: 'loading',
-  page: 'dashboard', day: 1, tab: 'theory', revealed: {}, drawer: false, query: '', coachCtx: null,
+  page: 'dashboard', day: 1, tab: 'theory', revealed: {}, drawer: false, query: '', coachOpen: false, coachNoCtx: false,
   get syl(){ return this.all[this.course].syl; },
   get lessons(){ return this.all[this.course].lessons; },
   get prog(){ return this.progAll[this.course]; }
@@ -179,7 +179,7 @@ function readHash(){
     if (store.page !== 'study' || store.day !== d || store.course !== c){ store.course = c; store.page = 'study'; store.day = d; store.tab = 'theory'; store.query = ''; }
     store.drawer = false; nextTick(()=>scrollTo(0,0)); return; }
   store.drawer = false;
-  if (h === '#coach'){ store.page = 'coach'; nextTick(()=>scrollTo(0,0)); return; }
+  if (h === '#coach'){ store.coachOpen = true; history.replaceState(null, '', store.page==='study' ? '#'+H()+'day-'+store.day : dashHref()); if (store.page !== 'study') store.page = 'dashboard'; return; }
   store.course = /^#saa/.test(h) ? 'saa' : 'clf';
   store.page = 'dashboard';
   nextTick(()=>{ if (/plan$/.test(h)) document.getElementById('plan')?.scrollIntoView(); else scrollTo(0,0); });
@@ -205,7 +205,7 @@ const AppHeader = {
     <nav class="pnav" aria-label="Pages" style="display:flex">
       <a :href="dashHref()" :aria-current="store.page==='dashboard'?'page':null"><Ic n="grid"/><span>{{ t().dash }}</span></a>
       <a :href="studyHref" :aria-current="store.page==='study'?'page':null"><Ic n="book"/><span>{{ t().study }}</span></a>
-      <a href="#coach" :aria-current="store.page==='coach'?'page':null"><Ic n="chat"/><span>{{ t().coach }}</span></a>
+      <a href="#coach" role="button" :aria-expanded="store.coachOpen" aria-controls="coach" @click.prevent="store.coachOpen=!store.coachOpen"><Ic n="chat"/><span>{{ t().coach }}</span></a>
     </nav>
     <button class="tbtn" type="button" @click="toggleTheme" :aria-label="themeLabel" :title="themeLabel" :aria-pressed="store.theme==='dark'">
       <Ic :n="store.theme==='dark' ? 'sun' : 'moon'"/></button>
@@ -426,7 +426,7 @@ const StudyPage = {
     onMounted(()=>addEventListener('keydown', onKey)); onBeforeUnmount(()=>removeEventListener('keydown', onKey));
     return { store, t, C, H, pick, fmt, dateOf, todayN, daysOf, startOf, dashHref, DOM, TABS, TAB_IC, s, L, has, tab, hidden, html, toggleDone, onBody, goDay,
       setTab: k => { store.tab = k; }, reveal: () => { store.revealed[H()+store.day] = true; },
-      askCoach: () => { store.coachCtx = {course: store.course, day: store.day}; location.hash = '#coach'; } };
+      askCoach: () => { store.coachNoCtx = false; store.coachOpen = true; } };
   },
   template:`<main class="wrap study" v-if="s">
     <div class="sbar">
@@ -471,9 +471,12 @@ const saveChat = () => { try { localStorage.setItem('clf-coach-chat', JSON.strin
 let samplePromise = null;
 const getSample = () => samplePromise || (samplePromise = (window.claude?.use ? claude.use('sample') : Promise.resolve(null)).catch(()=>null));
 
+/* lesson context: the study page the learner has open, unless they removed it */
+const coachCtx = () => store.page === 'study' && !store.coachNoCtx ? {course: store.course, day: store.day} : null;
+watch(()=>[store.page, store.course, store.day], ()=>{ store.coachNoCtx = false; });
 /* lesson context: course + day title + the day's key points (course content only) */
 function coachContext(){
-  const c = store.coachCtx;
+  const c = coachCtx();
   if (!c) return 'The learner is asking a general question; they study CLF-C02 and SAA-C03 in this app.';
   const o = COURSES[c.course], syl = store.all[c.course].syl[c.day-1], L = store.all[c.course].lessons[c.day];
   const title = syl ? syl.title.en : '';
@@ -481,17 +484,17 @@ function coachContext(){
   return `The learner is studying ${o.code}, Day ${c.day}: "${title}". Lab: "${syl ? (syl.lab.en || '') : ''}".` + (key ? `\nThe lesson's key points:\n${key}` : '');
 }
 
-const CoachPage = {
+const CoachPanel = {
   components:{Ic},
   setup(){
     const input = ref(''), box = ref(null), field = ref(null);
     let ctrl = null;
     const avail = ref(null);
     getSample().then(s=>{ avail.value = !!s; });
-    const ctxLabel = computed(()=>{ const c = store.coachCtx; if (!c) return ''; const s = store.all[c.course].syl[c.day-1];
+    const ctxLabel = computed(()=>{ const c = coachCtx(); if (!c) return ''; const s = store.all[c.course].syl[c.day-1];
       return `${COURSES[c.course].code} · ${t().day} ${c.day}${s ? ': '+pick(s.title) : ''}`; });
-    const starters = computed(()=> CP.starters[store.coachCtx?.course || store.course][store.lang]);
-    const scroll = () => nextTick(()=>{ const el = box.value; if (el) el.scrollTop = el.scrollHeight; });
+    const starters = computed(()=> CP.starters[store.course][store.lang]);
+    const scroll = () => nextTick(()=>{ const el = box.value; if (el) el.scrollTop = chat.msgs.length ? el.scrollHeight : 0; });
     const html = m => md(m.text, t().copy);
     const refuse = () => CP.refusal[store.lang];
     const fail = e => { const code = e?.code;
@@ -528,54 +531,62 @@ const CoachPage = {
     const stop = () => ctrl?.abort();
     const clear = () => { stop(); chat.msgs = []; saveChat(); };
     const onKey = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); ask(input.value); } };
-    onMounted(()=>{ scroll(); field.value?.focus(); });
+    const panel = ref(null);
+    let opener = null;
+    const close = () => { store.coachOpen = false; };
+    watch(()=>store.coachOpen, v=>{ if (v){ opener = document.activeElement; nextTick(()=>{ scroll(); field.value?.focus(); }); }
+      else nextTick(()=>{ (opener && document.contains(opener) ? opener : document.getElementById('coachFab'))?.focus?.(); }); });
+    onMounted(()=>{ if (store.coachOpen) nextTick(()=>{ scroll(); field.value?.focus(); }); });
     return { store, t, chat, input, box, field, avail, ctxLabel, starters, html, ask, stop, clear, onKey,
-      dropCtx: () => { store.coachCtx = null; } };
+      dropCtx: () => { store.coachNoCtx = true; }, close, panel };
   },
-  template:`<main class="wrap coachp">
-    <div class="chead">
-      <div><span class="badge"><Ic n="chat"/>AWS Coach · CLF-C02 · SAA-C03</span><h1>{{ t().coachT }}</h1><p class="lead">{{ t().coachL }}</p></div>
-      <button v-if="chat.msgs.length" class="btn ghost sm" type="button" @click="clear"><Ic n="trash"/>{{ t().clear }}</button>
+  template:`<button v-show="!store.coachOpen" id="coachFab" class="fab" type="button" @click="store.coachOpen=true" :aria-label="t().coach" aria-controls="coach" :aria-expanded="store.coachOpen">
+    <Ic n="chat"/><span>{{ t().coach }}</span><i v-if="chat.busy" class="dot" aria-hidden="true"></i></button>
+  <transition name="pop"><section v-show="store.coachOpen" id="coach" ref="panel" class="coachpop" role="dialog" aria-modal="false" aria-labelledby="coachTitle" @keydown.esc.stop="close">
+    <div class="chd">
+      <span class="av"><Ic n="chat"/></span>
+      <div class="tt"><h2 id="coachTitle">{{ t().coachT }}</h2><span>AWS · CLF-C02 · SAA-C03</span></div>
+      <button v-if="chat.msgs.length" class="ibtn" type="button" @click="clear" :aria-label="t().clear" :title="t().clear"><Ic n="trash"/></button>
+      <button class="ibtn" type="button" @click="close" :aria-label="t().close" :title="t().close"><Ic n="x"/></button>
     </div>
-    <div class="card chat">
-      <div class="ctx" v-if="ctxLabel"><span><Ic n="book"/>{{ t().ctxL }}: <b>{{ ctxLabel }}</b></span><button class="ibtn" type="button" @click="dropCtx" :aria-label="t().ctxClear" :title="t().ctxClear"><Ic n="x"/></button></div>
-      <div class="msgs" ref="box" aria-live="polite">
-        <div v-if="!chat.msgs.length" class="starters">
-          <p class="note">{{ t().tryAsk }}</p>
-          <button v-for="q in starters" :key="q" type="button" class="chip" @click="ask(q)" :disabled="chat.busy">{{ q }}</button>
-        </div>
-        <div v-for="(m,i) in chat.msgs" :key="i" class="msg" :class="[m.role, {refused:m.refused, local:m.local}]">
-          <span class="who">{{ m.role==='user' ? t().you : t().bot }}</span>
-          <div v-if="m.role==='user'" class="bubble"><p>{{ m.text }}</p></div>
-          <div v-else class="bubble md" v-html="m.text ? html(m) : '<p class=note>'+t().thinking+'</p>'"></div>
-        </div>
+    <div class="ctx" v-if="ctxLabel"><span><Ic n="book"/>{{ t().ctxL }}: <b>{{ ctxLabel }}</b></span><button class="ibtn" type="button" @click="dropCtx" :aria-label="t().ctxClear" :title="t().ctxClear"><Ic n="x"/></button></div>
+    <div class="msgs" ref="box" aria-live="polite">
+      <div v-if="!chat.msgs.length" class="starters">
+        <p class="note">{{ t().coachL }}</p>
+        <p class="note"><b>{{ t().tryAsk }}</b></p>
+        <button v-for="q in starters" :key="q" type="button" class="chip" @click="ask(q)" :disabled="chat.busy || avail===false">{{ q }}</button>
       </div>
-      <form class="ask" @submit.prevent="ask(input)">
-        <textarea ref="field" v-model="input" rows="2" maxlength="2000" :placeholder="t().coachPh" :aria-label="t().coachPh" @keydown="onKey" :disabled="avail===false"></textarea>
-        <button v-if="chat.busy" class="btn" type="button" @click="stop"><Ic n="x"/>{{ t().stop }}</button>
-        <button v-else class="btn" type="submit" :disabled="!input.trim() || avail===false"><Ic n="send"/>{{ t().send }}</button>
-      </form>
-      <p class="note" v-if="avail===false">{{ t().coachOff }}</p>
-      <p class="note" v-else>{{ t().coachNote }}</p>
+      <div v-for="(m,i) in chat.msgs" :key="i" class="msg" :class="[m.role, {refused:m.refused, local:m.local}]">
+        <span class="who">{{ m.role==='user' ? t().you : t().bot }}</span>
+        <div v-if="m.role==='user'" class="bubble"><p>{{ m.text }}</p></div>
+        <div v-else class="bubble md" v-html="m.text ? html(m) : '<p class=note>'+t().thinking+'</p>'"></div>
+      </div>
     </div>
-  </main>`
+    <form class="ask" @submit.prevent="ask(input)">
+      <textarea ref="field" v-model="input" rows="1" maxlength="2000" :placeholder="t().coachPh" :aria-label="t().coachPh" @keydown="onKey" :disabled="avail===false"></textarea>
+      <button v-if="chat.busy" class="btn sm" type="button" @click="stop" :aria-label="t().stop"><Ic n="x"/></button>
+      <button v-else class="btn sm" type="submit" :disabled="!input.trim() || avail===false" :aria-label="t().send"><Ic n="send"/></button>
+    </form>
+    <p class="note foot">{{ avail===false ? t().coachOff : t().coachNote }}</p>
+  </section></transition>`
 };
 
 const App = {
-  components:{AppHeader, DashboardPage, StudyPage, CoachPage},
+  components:{AppHeader, DashboardPage, StudyPage, CoachPanel},
   setup(){
     watch(()=>store.lang, l=>{ document.documentElement.lang = l; }, {immediate:true});
+    watch(()=>store.coachOpen, v=>{ document.body.classList.toggle('coach-open', v); }, {immediate:true});
     watch(()=>[store.page, store.day, store.lang, store.course], ()=>{
       const s = store.syl[store.day-1];
-      document.title = store.page==='coach' ? `${t().coach} · AWS Coach` : store.page==='study' && s ? `${C().short} ${t().day} ${store.day} · ${pick(s.title)}` : `AWS Coach · ${C().code}`;
+      document.title = store.page==='study' && s ? `${C().short} ${t().day} ${store.day} · ${pick(s.title)}` : `AWS Coach · ${C().code}`;
     }, {immediate:true});
     return { store, t };
   },
   template:`<AppHeader/>
     <DashboardPage v-if="store.page==='dashboard'"/>
-    <CoachPage v-else-if="store.page==='coach'"/>
     <StudyPage v-else/>
-    <footer><div class="wrap"><span>AWS Coach · CLF-C02 → SAA-C03</span><span>{{ t().foot }} <a href="https://www.youtube.com/watch?v=NhDYbskXRgc" target="_blank" rel="noopener">freeCodeCamp CLF-C02</a></span></div></footer>`
+    <footer><div class="wrap"><span>AWS Coach · CLF-C02 → SAA-C03</span><span>{{ t().foot }} <a href="https://www.youtube.com/watch?v=NhDYbskXRgc" target="_blank" rel="noopener">freeCodeCamp CLF-C02</a></span></div></footer>
+    <CoachPanel/>`
 };
 
 /* ---------- data ---------- */
