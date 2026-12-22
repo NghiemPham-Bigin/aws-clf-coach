@@ -13,8 +13,8 @@ Blocks use the official **AWS Architecture Icons** (release 01/30/2026, from the
 
 | Course | Levels | Chapters |
 |---|---|---|
-| CLF-C02 | 16 | EC2 · ELB · Region/AZ → Auto Scaling, EC2 pricing, serverless → S3/CloudFront, RDS, ElastiCache → SQS, Spot, multi-Region, Well-Architected |
-| SAA-C03 | 17 | Resilient → High-performing → Auto Scaling deep dive → Cost-optimized → Scenario mastery (capstones) |
+| CLF-C02 | 26 | EC2 · ELB · Region/AZ → Auto Scaling, EC2 pricing, serverless → S3/CloudFront, RDS, ElastiCache → SQS, Spot, multi-Region, Well-Architected → saving money (S3 website, pay per request, Budgets, Spot vs Savings Plans) → running without interruption (cold cache, Service Quotas, SQS buffering, HA, serverless capstone) |
+| SAA-C03 | 29 | Resilient → High-performing → Auto Scaling deep dive → Cost-optimized → advanced resilience (static stability, cold cache, per-Region quotas, Lambda + SQS) → advanced performance (ASG max, DAX, replicas vs cache, caching layers) → advanced cost (baseline commitments, dev environments, DynamoDB capacity modes) → Scenario mastery (capstones) |
 
 Each level (`levels.js`) has a story, the lesson it teaches (`lesson`), an exam tip (`exam`), the related course day (`day`, linked to `../index.html#day-N` or `#saa-day-N`), tiered hints, a reference answer with the reasons, and often a `trap`: the design a learner tends to try first, which must fail or earn fewer stars. Star budgets come from the answer's cost (3★ = the answer, 2★ = up to 25% more).
 
