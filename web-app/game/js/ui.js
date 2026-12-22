@@ -1,24 +1,13 @@
 // Các component nhỏ dùng ở nhiều trang: biểu tượng khối, sao, thẻ màn, thanh điều hướng, sơ đồ
 import { computed } from 'vue';
+import { AWS_ICONS } from './aws-icons.js';
 import { TYPES, ALLOWED, LEARN, NW, NH, S, LEVELS, ORDER, nextLevel, numOf, sub, sync, portsOf, outPt, inPt, portTip, twists, tr, LANG, setLang, toggleTheme } from './store.js';
 
 const CAT = {client:'--t-user', lb:'--t-comp', app:'--t-comp', lambda:'--t-comp', worker:'--t-comp', cdn:'--t-edge', apigw:'--t-edge', queue:'--t-edge', prov:'--t-edge', cache:'--t-data', db:'--t-data', replica:'--t-data', ddb:'--t-data'};
-const ICON = {
-  client:'<circle cx="0" cy="-6" r="5" fill="currentColor"/><path d="M-9 9a9 8 0 0 1 18 0z" fill="currentColor"/><circle cx="-10" cy="-2" r="3.5" fill="currentColor"/><circle cx="10" cy="-2" r="3.5" fill="currentColor"/>',
-  lb:'<path d="M-10 0h6l6-7h6M-4 0l6 7h6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8 -10l4 3-4 3zM8 4l4 3-4 3z" fill="currentColor"/>',
-  app:'<rect x="-9" y="-11" width="18" height="22" rx="3" fill="currentColor"/><rect x="-6" y="-7" width="12" height="3" class="ico-in"/><rect x="-6" y="-1" width="12" height="3" class="ico-in"/><circle cx="3" cy="7" r="1.8" class="ico-in"/>',
-  worker:'<rect x="-9" y="-7" width="18" height="15" rx="4" fill="currentColor"/><circle cx="-4" cy="0" r="2.2" class="ico-in"/><circle cx="4" cy="0" r="2.2" class="ico-in"/><path d="M0 -7v-4" stroke="currentColor" stroke-width="2"/><circle cx="0" cy="-12" r="2" fill="currentColor"/>',
-  cdn:'<circle r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse rx="4.5" ry="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M-10 0h20M-8 -5h16M-8 5h16" stroke="currentColor" stroke-width="1.5"/>',
-  queue:'<rect x="-12" y="-5" width="7" height="10" rx="1.5" fill="currentColor"/><rect x="-3.5" y="-5" width="7" height="10" rx="1.5" fill="currentColor"/><rect x="5" y="-5" width="7" height="10" rx="1.5" fill="currentColor" opacity=".6"/><path d="M-12 9h24" stroke="currentColor" stroke-width="2"/>',
-  prov:'<path d="M0 -4L-6 11M0 -4L6 11M-4 5h8" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cy="-6" r="2.5" fill="currentColor"/><path d="M-7 -12a9 9 0 0 0 0 11M7 -12a9 9 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" fill="none"/>',
-  apigw:'<path d="M-10 9V-1a10 10 0 0 1 20 0V9" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M-4 9V2h8v7z" fill="currentColor"/>',
-  lambda:'<path d="M-7 -10h4l9 20M-1 0l-6 10" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-  ddb:'<rect x="-10" y="-9" width="20" height="18" rx="3" fill="currentColor"/><path d="M-10 -3h20M-10 3h20M-3 -9v18" class="ico-st" stroke-width="1.6"/>',
-  cache:'<rect x="-10" y="-9" width="20" height="18" rx="4" fill="currentColor"/><path d="M2 -7l-6 8h4l-2 6 6-8h-4z" class="ico-in"/>',
-  db:'<path d="M-9 -7v14a9 4 0 0 0 18 0v-14" fill="currentColor"/><ellipse cy="-7" rx="9" ry="4" fill="currentColor"/><path d="M-9 0a9 4 0 0 0 18 0" class="ico-st" stroke-width="1.5" fill="none"/>',
-  replica:'<path d="M-4 -9v12a7 3 0 0 0 14 0v-12" fill="currentColor"/><path d="M-10 -5v12a7 3 0 0 0 14 0v-12" fill="currentColor"/><ellipse cx="-3" cy="-5" rx="7" ry="3" fill="currentColor"/>',
-};
-const tileHtml = (t, r) => `<rect x="-${r}" y="-${r}" width="${2*r}" height="${2*r}" rx="6" fill="var(${CAT[t]})" fill-opacity=".16" stroke="var(${CAT[t]})" stroke-opacity=".55"/>${ICON[t]}`;
+// Icon AWS chính thức vẽ vừa ô vuông 2r; khối Người dùng (không phải dịch vụ AWS) có nền nhạt và glyph theo màu chữ
+const tileHtml = (t, r) => { const ic = AWS_ICONS[t];
+  if (t === 'client') return `<rect x="-${r}" y="-${r}" width="${2*r}" height="${2*r}" rx="6" fill="var(--t-user)" fill-opacity=".14"/><svg x="-${r*.72}" y="-${r*.72}" width="${r*1.44}" height="${r*1.44}" viewBox="${ic.vb}">${ic.svg}</svg>`;
+  return `<svg x="-${r}" y="-${r}" width="${2*r}" height="${2*r}" viewBox="${ic.vb}">${ic.svg}</svg>`; };
 
 // Ô biểu tượng một loại khối, đặt trong SVG có sẵn
 export const TileG = {

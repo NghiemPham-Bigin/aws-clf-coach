@@ -7,6 +7,8 @@ The game is bilingual (Vietnamese / English) and uses the theme of the AWS Coach
 - UI strings use `tr(vi, en)` (from `js/store.js`, available in every template).
 - Level text in English lives in `levels-en.js`, keyed by level id; `sim.js` applies it when the language is English.
 
+Blocks use the official **AWS Architecture Icons** (release 01/30/2026, from the npm package `aws-icons` 3.3.0): EC2, Elastic Load Balancing, Lambda, API Gateway, RDS, DynamoDB, ElastiCache, CloudFront, SQS, SES, and the General Resource "Users" icon. The original SVGs are in `icons/` (see `icons/NOTICE.md`); `js/aws-icons.js` inlines them for the board.
+
 ## Levels
 
 | Course | Levels | Chapters |
