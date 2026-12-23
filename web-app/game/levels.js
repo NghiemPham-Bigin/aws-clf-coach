@@ -781,5 +781,42 @@
     },
   ]);
 
+  /* Bài cần học trước: ngày học của màn, rồi các ngày dạy từng khối, cài đặt và sự cố mà đáp án và màn dùng.
+     study = [{ day, by: [khoá] }], khoá là loại khối, tên cài đặt hoặc tên sự cố. Kiểm bằng test/check-levels.js. */
+  const STUDY = {
+    clf: { app: 15, tier: 15, lb: 23, asg: [24, 25], zone: 4, buy: 19, cdn: 41, db: 44, standby: 44, replica: 44, cache: 46, ddb: 45,
+      lambda: 50, conc: 62, apigw: 52, queue: 53, worker: 53, sns: 53, prov: 75, dns: 40, waf: 65, ecs: 54, aurora: 44, stream: 71,
+      zoneDown: 22, regionDown: 27, provOut: 4, spotReclaim: 19, dbDown: 44, cacheFlush: 46, bots: 65, cost: 79 },
+    saa: { app: 27, tier: 27, lb: 32, asg: 34, zone: 111, buy: 30, cdn: 25, db: 55, standby: 55, replica: 55, cache: 62, ddb: 60,
+      lambda: 74, conc: 74, pc: 74, apigw: 76, queue: 69, worker: 69, sns: 72, dns: 23, waf: 97, ecs: 83, aurora: 58, stream: 81, proxy: 55,
+      zoneDown: 111, regionDown: 114, provOut: 111, spotReclaim: 30, dbDown: 55, cacheFlush: 62, bots: 97, cost: 125 },
+    dva: { lb: 16, lambda: 16, conc: 67, pc: 18, mem: 67, apigw: 20, cache: 39, ddb: 23, mode: 25, queue: 30, worker: 30, sns: 32, ecs: 44, stream: 37 },
+    soa: { app: 16, tier: 13, lb: 18, asg: 20, db: 23, standby: 23, proxy: 23, cdn: 67, policy: 67, dns: 62, ecs: 39,
+      zoneDown: 20, dbDown: 23, provOut: 25, cost: 13 },
+    sap: { app: 40, tier: 40, asg: 40, buy: 40, db: 40, replica: 40, standby: 43, cache: 40, aurora: 29, ddb: 31, cdn: 33, dns: 36, ecs: 57,
+      queue: 19, worker: 19, sns: 19, zoneDown: 43, regionDown: 36, dbDown: 43, provOut: 26, cost: 40 },
+  };
+  const MAX_STUDY = 8;
+  for (const l of L) {
+    const map = STUDY[l.course], by = new Map([[l.day, ['main']]]);
+    const add = (key, days) => [].concat(days == null ? [] : days).forEach(d => { if (!by.has(d)) by.set(d, []); const k = by.get(d); if (!k.includes(key) && !k.includes('main')) k.push(key); });
+    for (const spec of l.answer[0]) {
+      const [, type, props = ''] = spec.split(':');
+      add(type, map[type]);
+      for (const kv of props.split(',').filter(Boolean)) {
+        const [k, v] = kv.split('=');
+        if (k === 'asg' && v === 'true') add('asg', map.asg);
+        else if (k === 'zone' && v === 'AB') add('zone', map.zone);
+        else if (k === 'buy' && v !== 'od') add('buy', map.buy);
+        else if (k === 'tier' && type === 'app') add('tier', map.tier);
+        else if (['standby', 'conc', 'pc', 'mem', 'mode', 'policy'].includes(k)) add(k, map[k]);
+      }
+    }
+    for (const e of l.events) add(e.e, map[e.e]);
+    if (l.rules.some(r => r.m === 'cost')) add('cost', map.cost);
+    const rest = [...by.keys()].filter(d => d !== l.day).sort((a, b) => a - b);
+    l.study = [l.day, ...rest].slice(0, MAX_STUDY).map(day => ({ day, by: by.get(day) }));
+  }
+
   if (typeof module !== 'undefined' && module.exports) module.exports = L; else root.TV.addLevels(L);
 })(this);

@@ -24,4 +24,11 @@ for (const l of TV.LEVELS) {
   for (const k of ['hints','why']) if ((t[k] || []).length !== l[k].length) { bad++; console.log(`✗ ${l.id}: English ${k} has ${(t[k]||[]).length}, Vietnamese ${l[k].length}`); }
   if (!EN.CH[l.ch]) { bad++; console.log(`✗ chapter "${l.ch}" has no English name`); }
 }
+// Bài cần học: ngày đầu là ngày học của màn, mọi ngày có trong giáo trình của khoá
+const SYL = {clf: 'syllabus.json', saa: 'syllabus-saa.json', dva: 'syllabus-dva.json', soa: 'syllabus-soa.json', sap: 'syllabus-sap.json'};
+for (const l of TV.LEVELS) {
+  const syl = require('../../' + SYL[l.course]);
+  if (!l.study || !l.study.length || l.study[0].day !== l.day) { bad++; console.log(`✗ ${l.id}: study list must start with day ${l.day}`); continue; }
+  for (const x of l.study) if (!syl[x.day - 1]) { bad++; console.log(`✗ ${l.id}: ${l.course} day ${x.day} is not in the syllabus`); }
+}
 console.log(bad ? `\n${bad} problem(s)` : '\nall levels ok'); process.exit(bad ? 1 : 0);

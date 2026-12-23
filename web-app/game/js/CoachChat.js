@@ -1,8 +1,9 @@
-// Ô chat Coach AI: nút nổi góc phải dưới, hỏi đáp về AWS và hai chứng chỉ CLF-C02, SAA-C03
+// Ô chat Coach AI: nút nổi góc phải dưới, hỏi đáp về AWS, các chứng chỉ AWS và màn đang chơi
 import { reactive, computed, nextTick, ref, watch } from 'vue';
-import { TV, TYPES, KNAME, COURSES, route, narrow, tr } from './store.js';
+import { TV, TYPES, KNAME, COURSES, route, narrow, tr, sub } from './store.js';
+import { studyText } from './study.js';
 import { OUT, REFUSAL } from './coach-prompt.js';
-import { G, L, D } from './play/game.js';
+import { G, L, D, hintsOpen } from './play/game.js';
 import { askCoach, renderMd, CoachError } from './coach.js';
 
 const C = reactive({open: false, msgs: [], busy: false, err: '', input: ''});
@@ -20,12 +21,25 @@ function playContext() {
   if ((l.events || []).length) lines.push('Sự cố: ' + l.events.map(e => e.at != null ? `giây ${e.at} ${EVN[e.e]}` : `giây ${e.from}–${e.to} ${EVN[e.e]}${e.x ? ' ×' + e.x : ''}${e.zone ? ' 1' + e.zone.toLowerCase() : ''}${e.flavor ? ' ' + e.flavor : ''}`).join('; '));
   lines.push('Luật qua màn: ' + l.rules.map(TV.ruleText).join('; '));
   lines.push(`Ngân sách: 3 sao ≤ $${l.budget[1]}, 2 sao ≤ $${l.budget[0]}`);
-  const by = Object.fromEntries(d.nodes.map(n => [n.id, n]));
-  const desc = n => TYPES[n.type].name + Object.entries(n.s || {}).map(([k, v]) => ` ${k}=${v}`).join('');
-  lines.push('Thiết kế hiện tại: ' + (d.nodes.length > 1 ? d.nodes.map(desc).join(', ') : 'mới có Người dùng'));
-  if (d.edges.length) lines.push('Đường nối: ' + d.edges.map(e => `${TYPES[by[e.a]?.type]?.name} → ${TYPES[by[e.b]?.type]?.name}${e.fb ? ' (dự phòng)' : ''}`).join(', '));
+  lines.push(`Khối được dùng: ${l.palette.map(t => TYPES[t].name).join(', ')}; tối đa ${l.maxNodes} khối (không tính Người dùng)`);
+  const describe = (x, label) => {
+    const by = Object.fromEntries(x.nodes.map(n => [n.id, n])), name = n => n ? TYPES[n.type].name + (n.type !== 'client' && sub(n) ? ` [${sub(n)}]` : '') : '?';
+    lines.push(label + ': ' + (x.nodes.length > 1 ? x.nodes.filter(n => n.type !== 'client').map(name).join(', ') : 'mới có Người dùng'));
+    if (x.edges.length) lines.push('  Đường nối: ' + x.edges.map(e => `${TYPES[by[e.a]?.type]?.name} → ${TYPES[by[e.b]?.type]?.name}${e.fb ? ' (dự phòng)' : ''}`).join(', '));
+  };
+  describe(d, 'Thiết kế hiện tại của người chơi');
   const r = G.play && G.play.done && G.play.res;
-  if (r) lines.push(`Lần chạy gần nhất: ${r.pass ? 'qua màn ' + r.stars + ' sao' : 'chưa qua'}, chi phí $${r.cost}; ` + r.rules.map(x => `${TV.ruleText(x)}: ${x.actual.toFixed(1)} ${x.met ? '(đạt)' : '(chưa đạt)'}`).join('; '));
+  if (r) {
+    lines.push(`Lần chạy gần nhất: ${r.pass ? 'qua màn ' + r.stars + ' sao' : 'chưa qua'}, chi phí $${r.cost}; ` + r.rules.map(x => `${TV.ruleText(x)}: ${x.actual.toFixed(1)} ${x.met ? '(đạt)' : '(chưa đạt)'}`).join('; '));
+    const byId = Object.fromEntries(d.nodes.map(n => [n.id, n]));
+    if (r.lost && r.lost.length) lines.push('Yêu cầu bị mất: ' + r.lost.slice(0, 6).map(x => `${byId[x.id] ? TYPES[byId[x.id].type].name : x.id} (${x.why}): ${Math.round(x.v)}`).join('; '));
+  }
+  const opened = hintsOpen();
+  lines.push(`Gợi ý của màn (người chơi đã mở ${opened}/${l.hints.length}):\n` + l.hints.map((h, i) => `${i + 1}. ${h}`).join('\n'));
+  const st = studyText(l);
+  if (st) lines.push('Bài cần học để qua màn:\n' + st);
+  try { describe(TV.answerDesign(l), 'Đáp án mẫu (chỉ nêu đầy đủ khi người chơi xin đáp án)'); } catch (e) {}
+  if (l.why.length) lines.push('Lý do của đáp án mẫu: ' + l.why.join(' '));
   return lines.join('\n');
 }
 
@@ -36,7 +50,12 @@ export default {
     const tips = computed(() => [
       tr('Khác nhau giữa RDS Multi-AZ và Read Replica?', 'What is the difference between RDS Multi-AZ and a Read Replica?'),
       tr('Khi nào nên dùng Lambda thay vì EC2?', 'When should I use Lambda instead of EC2?'),
-      inPlay.value ? tr('Gợi ý hướng đi cho màn mình đang chơi', 'Give me a direction for the level I am playing') : tr('Spot, Savings Plans hay On-Demand: chọn thế nào trong đề thi?', 'Spot, Savings Plans or On-Demand: how do I choose on the exam?'),
+      tr('Spot, Savings Plans hay On-Demand: chọn thế nào trong đề thi?', 'Spot, Savings Plans or On-Demand: how do I choose on the exam?'),
+    ]);
+    const levelTips = computed(() => !inPlay.value ? [] : [
+      tr('Gợi ý hướng đi cho màn mình đang chơi', 'Give me a direction for the level I am playing'),
+      G.play && G.play.done && !G.play.res.pass ? tr('Vì sao thiết kế của mình chưa qua màn?', 'Why did my design not pass?') : tr('Màn này kiểm tra kiến thức gì trong đề thi?', 'Which exam knowledge does this level test?'),
+      tr('Mình cần học bài nào để qua màn này?', 'Which lessons should I study to pass this level?'),
     ]);
     const down = () => nextTick(() => { const el = box.value; if (el) el.scrollTop = el.scrollHeight; });
     const toggle = v => { C.open = v; if (v) nextTick(() => { field.value && field.value.focus(); down(); }); };
@@ -68,7 +87,7 @@ export default {
     const clear = () => { stop(); C.msgs.splice(0); C.err = ''; };
     const key = ev => { if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); send(); } };
     watch(() => C.open, v => { if (v) down(); });
-    return {C, box, field, inPlay, tips, narrow, toggle, send, stop, clear, key, renderMd};
+    return {C, box, field, inPlay, tips, levelTips, narrow, toggle, send, stop, clear, key, renderMd};
   },
   template: `<div :class="['coachai', {inplay: inPlay}]">
     <button v-if="!C.open" class="cfab" @click="toggle(true)" :aria-label="tr('Mở Coach AI', 'Open Coach AI')">
@@ -80,9 +99,10 @@ export default {
         <button class="x" @click="toggle(false)" :aria-label="tr('Đóng Coach AI', 'Close Coach AI')">✕</button></header>
       <div ref="box" class="cmsgs" aria-live="polite">
         <div v-if="!C.msgs.length" class="chello">
-          <p v-if="LANG === 'en'">Ask me about <b>AWS</b> and the <b>CLF-C02</b> and <b>SAA-C03</b> certifications: services, architecture, exam tips, how to solve a level… <span v-if="inPlay">I can also see the level you are playing.</span></p>
-          <p v-else>Hỏi mình về <b>AWS</b> và hai chứng chỉ <b>CLF-C02</b>, <b>SAA-C03</b>: dịch vụ, kiến trúc, mẹo thi, cách giải màn… <span v-if="inPlay">Mình cũng thấy màn bạn đang chơi.</span></p>
-          <button v-for="t in tips" :key="t" class="ctip" @click="send(t)">{{ t }}</button>
+          <p v-if="LANG === 'en'">Ask me about <b>AWS</b> and the AWS certifications (CLF, SAA, DVA, SOA, SAP): services, architecture, exam tips… <span v-if="inPlay">I can see the level you are playing: your design, your last run, the hints and the lessons it needs, so ask me anything about it.</span></p>
+          <p v-else>Hỏi mình về <b>AWS</b> và các chứng chỉ AWS (CLF, SAA, DVA, SOA, SAP): dịch vụ, kiến trúc, mẹo thi… <span v-if="inPlay">Mình thấy màn bạn đang chơi: thiết kế, lần chạy gần nhất, gợi ý và các bài cần học, nên cứ hỏi mọi điều về màn này.</span></p>
+          <button v-for="t in levelTips" :key="t" class="ctip lv" @click="send(t)">{{ t }}</button>
+          <button v-for="t in (inPlay ? tips.slice(0, 1) : tips)" :key="t" class="ctip" @click="send(t)">{{ t }}</button>
         </div>
         <div v-for="(m, i) in C.msgs" :key="i" :class="['cm', m.role]">
           <div v-if="m.role === 'user'" class="bub">{{ m.content }}</div>
@@ -95,7 +115,7 @@ export default {
         <button v-if="C.busy" type="button" class="btn sm" @click="stop">{{ tr('Dừng', 'Stop') }}</button>
         <button v-else type="submit" class="btn go sm" :disabled="!C.input.trim()">{{ tr('Gửi', 'Send') }}</button>
       </form>
-      <small class="cnote">{{ tr('Chỉ trả lời về AWS, CLF-C02 và SAA-C03, không tìm web. AI có thể sai: giá và hạn mức hãy kiểm tra trang AWS chính thức.', 'Answers only about AWS, CLF-C02 and SAA-C03, no web search. AI can be wrong: check prices and quotas on the official AWS pages.') }}</small>
+      <small class="cnote">{{ tr('Chỉ trả lời về AWS, các chứng chỉ AWS và màn đang chơi, không tìm web. AI có thể sai: giá và hạn mức hãy kiểm tra trang AWS chính thức.', 'Answers only about AWS, AWS certifications and the level you are playing, no web search. AI can be wrong: check prices and quotas on the official AWS pages.') }}</small>
     </section>
   </div>`,
 };

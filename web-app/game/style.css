@@ -496,6 +496,7 @@ details.hint p{margin:4px 0 0;font-size:15px;color:var(--mute)}
 .chello p b{color:var(--ink)}
 .ctip{display:block;width:100%;text-align:left;margin-top:6px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--ink);font-size:12.5px;cursor:pointer}
 .ctip:hover{border-color:var(--cyan)}
+.ctip.lv{border-color:var(--green);background:var(--tint)}
 .cm{display:flex}
 .cm.user{justify-content:flex-end}
 .cm .bub{max-width:88%;padding:9px 12px;border-radius:18px;word-wrap:break-word}
@@ -558,7 +559,27 @@ details.hint p{margin:4px 0 0;font-size:15px;color:var(--mute)}
 .course .meta{display:flex;justify-content:space-between;margin-top:auto;padding-top:8px}.course .meta span{color:var(--warm);font-weight:600}
 .lesson .exam{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--ink)}
 .lesson .exam b{display:inline;font-size:inherit;text-transform:none;letter-spacing:0;color:var(--warm)}
-.lesson .daylink{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font-size:13px;font-weight:600;color:var(--cyan)}
+/* bài cần học để qua màn */
+.study{margin-top:14px}
+.study .hh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;cursor:pointer;list-style:none}
+.study .hh::-webkit-details-marker{display:none}
+.study .hh b::before{content:'▾ ';color:var(--mute)}.study:not([open]) .hh b::before{content:'▸ '}
+.study .hh b{color:var(--green);font-size:13px}.study .hh span{color:var(--mute);font-size:13px}
+.study ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.study li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.study li i{width:20px;height:20px;margin-top:2px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:var(--on-primary)}
+.study li.done i{background:var(--ok);border-color:var(--ok)}
+.study li a{display:flex;flex-direction:column;gap:2px;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .2s}
+.study li a:hover{border-color:var(--cyan)}
+.study li.main a{border-color:var(--green)}
+.study .d{font-size:11.5px;font-weight:700;color:var(--cyan);letter-spacing:.02em}
+.study .t{font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}
+.study .tags{display:flex;flex-wrap:wrap;gap:4px}.study .tags:empty{display:none}
+.study .tags em{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--line);color:var(--mute)}
+.study .tags em.m{background:var(--green);color:var(--on-primary)}
+.study .note{margin:8px 0 0}
+.review{margin-top:12px;display:grid;gap:4px;font-size:13px}.review b{color:var(--green)}
+.review a{color:var(--cyan);font-weight:600;text-decoration:none;overflow-wrap:anywhere}.review a:hover{text-decoration:underline}
 details.bill{margin:10px 0 0;font-size:13px}
 details.bill summary{cursor:pointer;color:var(--cyan);font-weight:600;min-height:32px;display:flex;align-items:center}
 details.bill ul{list-style:none;margin:6px 0 0;padding:0}

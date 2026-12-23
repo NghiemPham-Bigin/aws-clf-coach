@@ -4,6 +4,7 @@ import { LANG, TV, S, LEVELS, TYPES, TIERS, BUY, ZONES, CONC, ASG, FLAVORS, KNAM
 import { Tile, Stars, Diagram, PortCard } from '../ui.js';
 import { G, L, D, byId, hasRole, addNode, setProp, removeNode, removeEdge, duplicate, setOpen, hintsOpen, answerReady, wiringTodo, moreHint, answerLaidOut, useAnswer, TRIES_FOR_ANSWER } from './game.js';
 import { NW, NH, PORTS } from '../store.js';
+import { studyOf } from '../study.js';
 
 export const evText = e => ({
   spike: () => tr(`Giây ${e.from}–${e.to}: lưu lượng ×${e.x}`, `Seconds ${e.from}–${e.to}: traffic ×${e.x}`),
@@ -36,7 +37,8 @@ export const BriefBody = {
     const tw = computed(() => twists(L.value));
     const course = computed(() => COURSES[L.value.course]);
     const usage = computed(() => D().nodes.some(TV.usageBased));
-    return {tw, LEARN, stars, nextLv, L, G, head, course, usage, numOf, goals, traffic, events, cost, count, opened, ready, left, moreHint, openAns: () => setOpen('ans', true)};
+    const study = computed(() => studyOf(L.value)), studied = computed(() => study.value.filter(x => x.done).length);
+    return {study, studied, tw, LEARN, stars, nextLv, L, G, head, course, usage, numOf, goals, traffic, events, cost, count, opened, ready, left, moreHint, openAns: () => setOpen('ans', true)};
   },
   template: `<div class="pb brief">
     <div v-if="stars" class="donebar"><span><b>{{ tr('Đã qua màn', 'Level cleared') }}</b> <span class="stars"><span v-for="i in 3" :key="i" :class="{off: i > stars}">★</span></span></span>
@@ -46,8 +48,16 @@ export const BriefBody = {
     <div class="lesson"><b>{{ tr('Kiến thức của màn', 'What this level teaches') }} · {{ LEARN[L.id] }}</b><p>{{ L.lesson }}</p>
       <div v-if="tw.length" class="twists"><span v-for="t in tw" :key="t">{{ t }}</span></div>
       <p class="exam"><b>{{ tr('Mẹo thi', 'Exam tip') }} {{ course.code }}:</b> {{ L.exam }}</p>
-      <a class="daylink" :href="course.day(L.day)">{{ tr('Học lý thuyết: Ngày ' + L.day + ' của khoá ' + course.code, 'Study the theory: ' + course.code + ' day ' + L.day) }} →</a></div>
+    </div>
+
     <ul class="goals"><li v-for="g in goals" :key="g.t" :class="g.cls"><i>{{ g.mark }}</i><span>{{ g.t }}<em v-if="g.val">{{ g.val }}</em></span></li></ul>
+    <details class="study" open>
+      <summary class="hh"><b>{{ tr('Bài cần học để qua màn', 'Lessons to study for this level') }}</b><span>{{ studied }}/{{ study.length }} {{ tr('đã học', 'studied') }}</span></summary>
+      <ol><li v-for="x in study" :key="x.day" :class="{done: x.done, main: x.main}">
+        <i :title="x.done ? tr('Đã học', 'Studied') : tr('Chưa học', 'Not studied yet')">{{ x.done ? '✓' : '' }}</i>
+        <a :href="x.href"><span class="d">{{ course.code }} · {{ tr('Ngày', 'Day') }} {{ x.day }}</span><span class="t">{{ x.title }}</span>
+          <span class="tags"><em v-if="x.main" class="m">{{ tr('Bài chính của màn', 'Main lesson') }}</em><em v-for="g in x.tags" :key="g">{{ g }}</em></span></a></li></ol>
+      <p class="note">{{ tr('Đánh dấu "Đã học" trong app AWS Coach để thấy dấu ✓ ở đây. Bài dùng chung giữa các khoá chỉ cần học một lần.', 'Mark lessons as done in the AWS Coach app to see a ✓ here. Lessons shared between courses only need to be studied once.') }}</p></details>
     <p v-if="usage" class="note">{{ tr('Dấu + : Lambda, API Gateway, DynamoDB và Auto Scaling tính theo lượng dùng, hoá đơn thật có sau khi chạy.', 'The + sign: Lambda, API Gateway, DynamoDB and Auto Scaling are billed by use; the real bill comes after a run.') }}</p>
     <div class="events"><b>{{ tr('Lưu lượng', 'Traffic') }}</b><br>{{ traffic }}<template v-if="events.length"><br><b>{{ tr('Sự cố', 'Incidents') }}</b><template v-for="e in events" :key="e"><br>{{ e }}</template></template><br><b>{{ tr('Thời gian chạy', 'Run time') }}</b> {{ L.t }} {{ tr('giây', 'seconds') }}</div>
     <div class="money"><span>{{ usage ? tr('Cố định/giờ', 'Fixed/hour') : tr('Chi phí/giờ', 'Cost/hour') }}<strong>\${{ cost }}{{ usage ? '+' : '' }}</strong></span><span>★★ / ★★★<strong>\${{ L.budget[0] }}/{{ L.budget[1] }}</strong></span><span>{{ tr('Khối', 'Blocks') }}<strong>{{ count }}/{{ L.maxNodes }}</strong></span></div>
@@ -197,7 +207,9 @@ export const ResBody = {
         : tr('Hệ thống chưa trụ nổi. Xem mục tiêu nào trượt trong ô Đề bài và chỗ mất yêu cầu bên dưới.', 'The system did not hold. Check which goal failed in the Brief panel and where requests were lost below.'); });
     const next = computed(() => r.value && r.value.pass ? nextOf(L.value) : null);
     const hintLeft = computed(() => hintsOpen() < L.value.hints.length);
-    return {L, LEARN, r, name, msg, next, bill, hintLeft, ready: computed(answerReady), moreHint, openAns: () => setOpen('ans', true),
+    const review = computed(() => { const a = studyOf(L.value), todo = a.filter(x => !x.done); return (todo.length ? todo : a).slice(0, 3); });
+    const code = computed(() => COURSES[L.value.course].code);
+    return {review, code, L, LEARN, r, name, msg, next, bill, hintLeft, ready: computed(answerReady), moreHint, openAns: () => setOpen('ans', true),
       fmt: v => Math.round(v).toLocaleString('vi-VN'), close: () => setOpen('res', false)};
   },
   template: `<div class="pb" v-if="r">
@@ -207,6 +219,8 @@ export const ResBody = {
     <div v-if="r.pass" class="lesson learned"><b>{{ tr('Bạn vừa học', 'You just learned') }} · {{ LEARN[L.id] }}</b><p>{{ L.lesson }}</p></div>
     <template v-if="r.lost.length"><p style="margin:12px 0 0;font-weight:600">{{ tr('Yêu cầu bị mất nhiều nhất ở:', 'Most requests were lost at:') }}</p>
       <ul class="lost"><li v-for="x in r.lost" :key="x.id + x.why">{{ name(x.id) }}: {{ x.why }} ({{ fmt(x.v) }})</li></ul></template>
+    <div v-if="!r.pass && review.length" class="review"><b>{{ tr('Nên học trước khi thử lại', 'Study these before trying again') }}</b>
+      <a v-for="x in review" :key="x.day" :href="x.href">{{ code }} · {{ tr('Ngày', 'Day') }} {{ x.day }}: {{ x.title }} →</a></div>
     <div class="acts"><a v-if="next" class="btn go sm" :href="'#play-' + next.id">{{ tr('Màn kế tiếp', 'Next level') }}</a><button class="btn sm" @click="close">{{ tr('Sửa thiết kế', 'Edit design') }}</button>
       <button v-if="!r.pass && hintLeft" class="btn sm" @click="moreHint">{{ tr('Mở gợi ý', 'Open a hint') }}</button>
       <button v-if="!r.pass && ready" class="btn pink sm" @click="openAns">{{ tr('Xem đáp án', 'Show answer') }}</button></div>

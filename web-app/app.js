@@ -672,13 +672,27 @@ const getSample = () => samplePromise || (samplePromise = (window.claude?.use ? 
 const coachCtx = () => store.page === 'study' && !store.coachNoCtx ? {course: store.course, day: store.day} : null;
 watch(()=>[store.page, store.course, store.day], ()=>{ store.coachNoCtx = false; });
 /* lesson context: course + day title + the day's key points (course content only) */
+/* game levels for the coach: a short catalogue, plus the full text of the levels that use the open lesson */
+function gameContext(c){
+  const G = window.GAME_LEVELS || [], EN = window.GAME_EN || {}, en = store.lang === 'en';
+  if (!G.length) return '';
+  const T = g => (en && EN[g.id]) || g;
+  const syl = (co, d) => { const s = store.all[co] && store.all[co].syl[d-1]; return s ? (s.title[store.lang] || s.title.en) : ''; };
+  const study = g => (g.study || []).map(x => `${COURSES[g.course].code} Day ${x.day} "${syl(g.course, x.day)}"`).join('; ');
+  const cat = G.map(g => `- ${g.id}: ${COURSES[g.course].code}, "${T(g).name}", teaches ${T(g).learn || g.learn}; lessons: ${study(g)}`).join('\n');
+  const rel = c ? G.filter(g => g.course === c.course && (g.study || []).some(x => x.day === c.day)) : [];
+  const full = rel.slice(0, 4).map(g => { const t = T(g);
+    return `Level ${g.id} "${t.name}": ${t.story}\nWhat it teaches: ${t.lesson}\nExam tip: ${t.exam}\nHints: ${(t.hints || []).map((h, i) => (i+1) + '. ' + h).join(' ')}`; }).join('\n\n');
+  return `\n\nThe app's game "Trụ Vững AWS" has these levels (id, course, name, concept, lessons to study for it):\n${cat}` +
+    (full ? `\n\nGame levels that use the open lesson, in detail:\n${full}` : '');
+}
 function coachContext(){
   const c = coachCtx();
-  if (!c) return 'The learner is asking a general question; this app has courses for ' + ORDER.map(k=>COURSES[k].code).join(', ') + '.';
+  if (!c) return 'The learner is asking a general question; this app has courses for ' + ORDER.map(k=>COURSES[k].code).join(', ') + '.' + gameContext(null);
   const o = COURSES[c.course], syl = store.all[c.course].syl[c.day-1], L = store.all[c.course].lessons[c.day];
   const title = syl ? syl.title.en : '';
   const key = L ? String((L.summary && (L.summary.en || L.summary.vi)) || '').slice(0, 1500) : '';
-  return `The learner is studying ${o.code}, Day ${c.day}: "${title}". Lab: "${syl ? (syl.lab.en || '') : ''}".` + (key ? `\nThe lesson's key points:\n${key}` : '');
+  return `The learner is studying ${o.code}, Day ${c.day}: "${title}". Lab: "${syl ? (syl.lab.en || '') : ''}".` + (key ? `\nThe lesson's key points:\n${key}` : '') + gameContext(c);
 }
 
 const CoachPanel = {

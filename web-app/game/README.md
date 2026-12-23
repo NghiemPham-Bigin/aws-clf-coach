@@ -21,6 +21,8 @@ Blocks use the official **AWS Architecture Icons** (release 01/30/2026, from the
 
 Each level (`levels.js`) has a story, the lesson it teaches (`lesson`), an exam tip (`exam`), the related course day (`day`, linked to `../index.html#day-N` or `#saa-day-N`), tiered hints, a reference answer with the reasons, and often a `trap`: the design a learner tends to try first, which must fail or earn fewer stars. Star budgets come from the answer's cost (3★ = the answer, 2★ = up to 25% more).
 
+Each level also gets a `study` list (built at the end of `levels.js`): the level's own day first, then the course days that teach each block, setting, incident and budget rule the level uses (at most 8). The Brief panel shows it as "Lessons to study for this level", with titles from the course syllabus and a ✓ for days marked done in the AWS Coach app (`<course>-prog` in localStorage; a lesson shared between courses counts once). A failed run lists up to three lessons not studied yet.
+
 No two levels share an answer (counted per service, size, Auto Scaling range and setting), and no two teach the same concept; `AUDIT.md` records how the duplicates were removed.
 
 ## AWS mechanics in the simulator (`sim.js`)
@@ -33,7 +35,7 @@ No two levels share an answer (counted per service, size, Auto Scaling range and
 
 ## Coach
 
-The "Coach AI" button asks Claude through the page's `sample` capability, with the open level as context. It answers only about AWS and AWS certifications (`js/coach-prompt.js`), with no web search, tools or backend, and refuses anything else with a fixed sentence. It works only when the app is opened on claude.ai.
+The "Coach AI" button asks Claude through the page's `sample` capability, with the open level as context: the story, rules, the player's design and last run (failed goals, where requests were lost), the hints and how many are open, the study list with what is done, and the reference answer with its reasons. The coach guides step by step, points to lessons from the study list, and gives the full answer only when asked. The study app's coach also knows the level catalogue and the levels that use the open lesson. It answers only about AWS and AWS certifications (`js/coach-prompt.js`), with no web search, tools or backend, and refuses anything else with a fixed sentence. It works only when the app is opened on claude.ai.
 
 ## Run and test
 
