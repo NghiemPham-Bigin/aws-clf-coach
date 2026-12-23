@@ -133,7 +133,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px
 .panel>header span i{font-style:normal;color:var(--pink);margin-right:6px}
 .panel .x{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mute)}
 .panel .x:hover{color:var(--ink);background:var(--card2)}
-.panel .pb{padding:16px;overflow:auto}
+.panel .pb{padding:16px;overflow:auto;min-height:0;overscroll-behavior:contain}
 .hud{left:50%;bottom:12px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));padding:10px 14px}
 .hud .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .hud small{display:block;color:var(--mute);font-size:11px;}
@@ -641,3 +641,5 @@ details.bill em{color:var(--mute);font-style:normal}
 .lseg.compact .lfull{display:none}.lseg.compact .lshort{display:inline}
 .lseg.compact button{min-height:34px;padding:0 10px}
 @media(max-width:1100px){.nav .lseg .lfull{display:none}.nav .lseg .lshort{display:inline}}
+/* điện thoại và máy tính bảng: nút Coach AI nổi trên ô, chừa khoảng trống ở đáy để cuộn qua được */
+@media(max-width:860px){.panel .pb{padding-bottom:64px}}
