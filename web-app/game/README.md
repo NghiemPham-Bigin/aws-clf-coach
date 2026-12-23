@@ -7,19 +7,21 @@ The game is bilingual (Vietnamese / English) and uses the theme of the AWS Coach
 - UI strings use `tr(vi, en)` (from `js/store.js`, available in every template).
 - Level text in English lives in `levels-en.js`, keyed by level id; `sim.js` applies it when the language is English.
 
-Blocks use the official **AWS Architecture Icons** (release 01/30/2026, from the npm package `aws-icons` 3.3.0): EC2, Elastic Load Balancing, Lambda, API Gateway, RDS, DynamoDB, ElastiCache, CloudFront, SQS, SES, and the General Resource "Users" icon. The original SVGs are in `icons/` (see `icons/NOTICE.md`); `js/aws-icons.js` inlines them for the board.
+Blocks use the official **AWS Architecture Icons** (release 01/30/2026, from the npm package `aws-icons` 3.3.0): EC2, Elastic Load Balancing, Lambda, API Gateway, RDS, DynamoDB, ElastiCache, CloudFront, SQS, SES, Route 53, AWS WAF, Fargate, Aurora, SNS, Kinesis Data Streams, the RDS Proxy resource icon, and the General Resource "Users" icon. The original SVGs are in `icons/` (see `icons/NOTICE.md`); `js/aws-icons.js` inlines them for the board.
 
 ## Levels
 
 | Course | Levels | Chapters |
 |---|---|---|
-| CLF-C02 | 26 | EC2 · ELB · Region/AZ → Auto Scaling, EC2 pricing, serverless → S3/CloudFront, RDS, ElastiCache → SQS, Spot, multi-Region, Well-Architected → saving money (S3 website, pay per request, Budgets, Spot vs Savings Plans) → running without interruption (cold cache, Service Quotas, SQS buffering, HA, serverless capstone) |
-| SAA-C03 | 29 | Resilient → High-performing → Auto Scaling deep dive → Cost-optimized → advanced resilience (static stability, cold cache, per-Region quotas, Lambda + SQS) → advanced performance (ASG max, DAX, replicas vs cache, caching layers) → advanced cost (baseline commitments, dev environments, DynamoDB capacity modes) → Scenario mastery (capstones) |
-| DVA-C02 | 6 | Serverless for developers: ALB or API Gateway, throttling (429), cache-aside, asynchronous processing with SQS, heavy DynamoDB writes, SAM capstone |
-| SOA-C03 | 6 | Day-to-day operations: patch windows by AZ, AWS Health events, scheduled scaling, Compute Optimizer right-sizing, CloudFront offload, FIS game day |
-| SAP-C02 | 6 | Improving existing systems: single points of failure, finding the bottleneck, cutting cost, modernizing a monolith, active-active in two Regions, Professional capstone |
+| CLF-C02 | 25 | EC2 · ELB · Region/AZ → Auto Scaling, EC2 pricing, serverless → S3/CloudFront, RDS, ElastiCache → SQS, Spot, multi-Region, Well-Architected → saving money (S3 website, Budgets, Aurora) → running without interruption (cold cache, Service Quotas, Route 53 failover) → containers, messaging and security (Fargate, SNS fan-out, WAF & Shield) |
+| SAA-C03 | 23 | Resilient (+ warm standby in a second Region) → High-performing (+ provisioned concurrency, Kinesis) → Auto Scaling deep dive (+ Fargate vs EC2 scaling speed) → Cost-optimized → advanced resilience → advanced performance → advanced cost (baseline commitments, Aurora Serverless v2) → Scenario mastery (capstones) |
+| DVA-C02 | 6 | Serverless for developers: ALB or API Gateway, API Gateway caching, Lambda memory and CPU, SQS event source mapping, DynamoDB provisioned capacity, SAM capstone |
+| SOA-C03 | 3 | Day-to-day operations: RDS Proxy for Lambda connections, CloudFront cache policy, FIS game day |
+| SAP-C02 | 5 | Improving existing systems: finding the bottleneck, cutting cost, replatforming onto Fargate and Aurora, multi-site active-active, Professional capstone |
 
 Each level (`levels.js`) has a story, the lesson it teaches (`lesson`), an exam tip (`exam`), the related course day (`day`, linked to `../index.html#day-N` or `#saa-day-N`), tiered hints, a reference answer with the reasons, and often a `trap`: the design a learner tends to try first, which must fail or earn fewer stars. Star budgets come from the answer's cost (3★ = the answer, 2★ = up to 25% more).
+
+No two levels share an answer (counted per service, size, Auto Scaling range and setting), and no two teach the same concept; `AUDIT.md` records how the duplicates were removed.
 
 ## AWS mechanics in the simulator (`sim.js`)
 

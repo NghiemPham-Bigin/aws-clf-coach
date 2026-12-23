@@ -158,15 +158,19 @@ function whyNot(a, b, d = D()){
     if (q.p === 'mail') return t_('Tối đa hai SES: một chính, một dự phòng ở Region khác.', 'At most two SES: one primary, one fallback in another Region.');
     return t_(`Cổng ${q.p} của ${TYPES[A.type].name} chỉ nối ${q.max} khối.`, `The ${q.p} port of ${TYPES[A.type].name} connects to ${q.max} block${q.max > 1 ? 's' : ''} only.`);
   }
-  if (COMPUTE.includes(A.type) && STORE.includes(B.type) && d.edges.some(e => e.a === a && STORE.includes(byId(e.b)?.type))) return t_(`${TYPES[A.type].name} chỉ nối một CSDL chính (RDS hoặc DynamoDB).`, `${TYPES[A.type].name} connects to one primary database only (RDS or DynamoDB).`);
+  const PRIM = [...STORE, 'proxy'];
+  if (COMPUTE.includes(A.type) && PRIM.includes(B.type) && d.edges.some(e => e.a === a && PRIM.includes(byId(e.b)?.type))) return t_(`${TYPES[A.type].name} chỉ nối một CSDL chính (RDS, Aurora, DynamoDB hoặc RDS Proxy).`, `${TYPES[A.type].name} connects to one primary database only (RDS, Aurora, DynamoDB or RDS Proxy).`);
   return null;
 }
 const provFb = (a, d = D()) => { const p = d.edges.filter(e => e.a === a && byId(e.b)?.type === 'prov'); return p.length === 1 && !p[0].fb; };
+// đường thứ hai từ Route 53 mặc định là dự phòng (failover); đổi thành Chính để chạy active-active
+const dnsFb = (a, d = D()) => { const p = d.edges.filter(e => e.a === a); return byId(a)?.type === 'dns' && p.length === 1 && !p[0].fb; };
+export const hasRole = (e) => byId(e.b)?.type === 'prov' || byId(e.a)?.type === 'dns';
 export function link(a, b){
   const err = whyNot(a, b); if (err) return toast(err);
   pushHist();
   const d = D();
-  d.edges.push({a, b, fb: byId(b).type === 'prov' && provFb(a)});
+  d.edges.push({a, b, fb: (byId(b).type === 'prov' && provFb(a)) || dnsFb(a)});
   G.sel = {edge: d.edges.length - 1}; edited();
 }
 export function setProp(k, v){
@@ -174,11 +178,12 @@ export function setProp(k, v){
   pushHist();
   if (sel.edge != null) {
     const e = D().edges[sel.edge], fb = v === 'fb';
-    D().edges.forEach(x => { if (x.a === e.a && byId(x.b)?.type === 'prov') x.fb = x === e ? fb : !fb; });
+    if (byId(e.a)?.type === 'dns') { e.fb = fb; if (fb) D().edges.forEach(x => { if (x !== e && x.a === e.a) x.fb = false; }); }
+    else D().edges.forEach(x => { if (x.a === e.a && byId(x.b)?.type === 'prov') x.fb = x === e ? fb : !fb; });
   } else {
     const n = byId(sel.node);
-    if (['count', 'min', 'max', 'conc'].includes(k)) v = +v;
-    if (k === 'standby' || k === 'asg') v = v === 'on';
+    if (['count', 'min', 'max', 'conc', 'pc', 'mem', 'units'].includes(k)) v = +v;
+    if (k === 'standby' || k === 'asg' || k === 'cache') v = v === 'on';
     n.s[k] = v;
     if (k === 'asg' && !v && n.s.zone === 'AB') n.s.zone = 'A';
     if (k === 'asg' && v) { n.s.min ||= n.s.count || 1; n.s.max ||= Math.max(4, n.s.min); }
@@ -208,7 +213,7 @@ export function clearAll(){
 
 // ---------- sắp xếp theo tầng ----------
 // Tầng của khối = đường dài nhất từ Người dùng; tầng xếp từ trên xuống dưới. Khối chưa nối được xếp theo tầng thường gặp của loại đó.
-const TYPICAL = {client: 0, cdn: 1, lb: 2, apigw: 2, app: 3, lambda: 3, cache: 4, queue: 4, worker: 5, replica: 5, db: 5, ddb: 5, prov: 6};
+const TYPICAL = {client: 0, dns: 1, cdn: 1, waf: 1.5, lb: 2, apigw: 2, app: 3, ecs: 3, lambda: 3, cache: 4, proxy: 4, sns: 4, queue: 4, worker: 5, stream: 5, replica: 5, db: 5, aurora: 5, ddb: 5, prov: 6};
 export function layout(d){
   const depth = {};
   const root = d.nodes.find(n => n.type === 'client');
@@ -334,7 +339,7 @@ export function wiringTodo(){
   };
   const cl = d.nodes.find(n => n.type === 'client');
   const co = outs(cl);
-  const FRONT = ['lb', 'apigw', 'app'];
+  const FRONT = ['lb', 'apigw', 'app', 'dns', 'waf'];
   if (!co.length) need(cl, onBoard(['cdn']).length && !onBoard(FRONT).length ? 'file' : 'http', onBoard(['cdn']).length && !onBoard(FRONT).length ? ['cdn'] : FRONT, t_('mọi yêu cầu bắt đầu từ Người dùng', 'every request starts from Users'));
   else if (tr.static && onBoard(['cdn']).length && !co.some(n => n.type === 'cdn')) step(TYPES.client.name, 'file', 'CloudFront', t_('để CloudFront trả ảnh thay cho EC2', 'so CloudFront serves images instead of EC2'));
   for (const n of d.nodes) {
@@ -358,7 +363,11 @@ export function wiringTodo(){
       need(n, 'data', stores, t_('lượt ghi phải tới được CSDL chính', 'writes must reach the primary database'));
     if (isC && tr.job && !has(['queue', 'prov'])) need(n, onBoard(['queue']).length ? 'job' : 'mail', onBoard(['queue']).length ? ['queue'] : ['queue', 'prov'], t_('email cần đường gửi đi', 'emails need a way out'));
     if (n.type === 'cache' && !has([...STORE, 'replica'])) need(n, 'miss', [...stores, 'replica'], t_('lượt đọc trượt và lượt ghi cần đi tiếp', 'read misses and writes must go further'));
-    if (n.type === 'queue' && !has(['worker'])) need(n, 'job', ['worker'], t_('cần EC2 Worker lấy việc ra làm', 'an EC2 Worker must take the jobs'));
+    if (n.type === 'queue' && !has(['worker', 'lambda'])) need(n, 'job', ['worker', 'lambda'], t_('cần EC2 Worker hoặc Lambda lấy việc ra làm', 'an EC2 Worker or Lambda must take the jobs'));
+    if ((n.type === 'waf' || n.type === 'dns') && !o.length) need(n, 'http', n.type === 'waf' ? ['lb', 'apigw'] : ['lb', 'apigw', 'waf'], t_('yêu cầu cần đi tiếp tới ứng dụng', 'requests must go on to the application'));
+    if (n.type === 'sns' && !has(['queue'])) need(n, 'job', ['queue'], t_('SNS cần hàng đợi SQS đăng ký nhận tin', 'SNS needs SQS queues subscribed to it'));
+    if (n.type === 'proxy' && !has(['db', 'aurora'])) need(n, 'data', ['db', 'aurora'], t_('RDS Proxy cần CSDL phía sau', 'RDS Proxy needs a database behind it'));
+    if (n.type === 'lambda' && ins(n).some(e => byId(e.a)?.type === 'queue') && !has(['prov'])) need(n, 'mail', ['prov'], t_('Lambda đọc SQS cần SES để gửi email', 'a Lambda reading SQS needs SES to send email'));
     if (n.type === 'worker' && !has(['prov'])) need(n, 'mail', ['prov'], t_('worker cần SES để gửi email', 'workers need SES to send email'));
   }
   const seen = new Set();

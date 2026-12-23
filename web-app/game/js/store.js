@@ -75,7 +75,8 @@ export const starsOf = c => levelsOf(c).reduce((a, l) => a + (S.stars[l.id] || 0
 export const designOf = id => S.designs[id] ||= blank();
 // Các loại thử thách riêng của một màn
 export const twists = l => [l.start && tr('Sửa hệ thống có sẵn', 'Fix an existing system'), l.rules.some(r => r.m === 'cost') && tr('Hạn mức hoá đơn', 'Bill limit'), l.tiers && tr('Giới hạn instance type', 'Limited instance types'),
-  l.events.some(e => e.e === 'spotReclaim') && tr('Spot bị thu hồi', 'Spot reclaimed'), l.events.some(e => e.e === 'zoneDown') && tr('Mất một AZ', 'AZ outage')].filter(Boolean);
+  l.events.some(e => e.e === 'spotReclaim') && tr('Spot bị thu hồi', 'Spot reclaimed'), l.events.some(e => e.e === 'zoneDown') && tr('Mất một AZ', 'AZ outage'),
+  l.events.some(e => e.e === 'regionDown') && tr('Mất cả Region', 'Region outage'), l.events.some(e => e.e === 'bots') && tr('Bot tấn công', 'Bot attack')].filter(Boolean);
 
 // Thông báo nhanh ở đáy màn hình
 export const toastMsg = ref('');
@@ -107,14 +108,21 @@ export function sub(n){
   const z = (ZONES[s.zone || 'A'] || '').replace('AZ ', '').replace(' + ', '+');
   if (n.type === 'client') return tr('lưu lượng vào', 'incoming traffic');
   if (n.type === 'app') return s.asg ? `ASG ${s.min || 1}–${s.max || 4} · ${z}${spot}` : `${s.count || 1}× ${tierName(n)} · ${z}${spot}`;
-  if (n.type === 'lambda') return `concurrency ${s.conc || 1000}`;
+  if (n.type === 'lambda') return [`concurrency ${s.conc || 1000}`, s.mem && +s.mem !== 1024 ? `${s.mem} MB` : '', s.pc ? `PC ${s.pc}` : ''].filter(Boolean).join(' · ');
+  if (n.type === 'ecs') return `${s.min || 1}–${s.max || 4} task${spot}`;
+  if (n.type === 'stream') return `${s.count || 1} shard`;
+  if (n.type === 'aurora') return 'Serverless v2';
+  if (n.type === 'proxy') return 'connection pool';
+  if (n.type === 'waf') return 'rate-based rule';
+  if (n.type === 'sns') return 'fan-out';
+  if (n.type === 'dns') return 'health check';
   if (n.type === 'worker') return `${s.count || 1} instance${spot}`;
   if (n.type === 'replica') return `${s.count || 1}× ${tierName(n).replace('db.', '')}`;
   if (n.type === 'db') return `${tierName(n).replace('db.', '')}${s.standby ? ' · Multi-AZ' : ''}`;
   if (n.type === 'cache') return tierName(n).replace('cache.', '');
-  if (n.type === 'ddb') return 'on-demand';
-  if (n.type === 'apigw') return 'REST API';
-  if (n.type === 'cdn') return 'S3 + edge';
+  if (n.type === 'ddb') return s.mode === 'prov' ? `provisioned ${s.units || 1000}` : 'on-demand';
+  if (n.type === 'apigw') return s.cache ? tr('REST API · cache', 'REST API · cache') : 'REST API';
+  if (n.type === 'cdn') return s.policy === 'off' ? 'CachingDisabled' : 'S3 + edge';
   if (n.type === 'prov') return s.flavor || FLAVORS[0];
   return '';
 }

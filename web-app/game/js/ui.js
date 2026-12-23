@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { AWS_ICONS } from './aws-icons.js';
 import { TYPES, ALLOWED, LEARN, NW, NH, S, LEVELS, ORDER, nextLevel, numOf, sub, sync, portsOf, outPt, inPt, portTip, twists, tr, LANG, setLang, toggleTheme, save } from './store.js';
 
-const CAT = {client:'--t-user', lb:'--t-comp', app:'--t-comp', lambda:'--t-comp', worker:'--t-comp', cdn:'--t-edge', apigw:'--t-edge', queue:'--t-edge', prov:'--t-edge', cache:'--t-data', db:'--t-data', replica:'--t-data', ddb:'--t-data'};
+const CAT = {client:'--t-user', lb:'--t-comp', app:'--t-comp', lambda:'--t-comp', worker:'--t-comp', cdn:'--t-edge', apigw:'--t-edge', queue:'--t-edge', prov:'--t-edge', cache:'--t-data', db:'--t-data', replica:'--t-data', ddb:'--t-data', dns:'--t-edge', waf:'--t-edge', ecs:'--t-comp', aurora:'--t-data', proxy:'--t-data', sns:'--t-edge', stream:'--t-edge'};
 // Icon AWS chính thức vẽ vừa ô vuông 2r; khối Người dùng (không phải dịch vụ AWS) có nền nhạt và glyph theo màu chữ
 const tileHtml = (t, r) => { const ic = AWS_ICONS[t];
   if (t === 'client') return `<rect x="-${r}" y="-${r}" width="${2*r}" height="${2*r}" rx="6" fill="var(--t-user)" fill-opacity=".14"/><svg x="-${r*.72}" y="-${r*.72}" width="${r*1.44}" height="${r*1.44}" viewBox="${ic.vb}">${ic.svg}</svg>`;

@@ -2,7 +2,7 @@
 import { computed, reactive } from 'vue';
 import { LANG, TV, S, LEVELS, TYPES, TIERS, BUY, ZONES, CONC, ASG, FLAVORS, KNAME, LEARN, COURSES, narrow, costFrom, costLabel, capText, tierName, twists, levelsOf, numOf, nextOf, tr } from '../store.js';
 import { Tile, Stars, Diagram, PortCard } from '../ui.js';
-import { G, L, D, byId, addNode, setProp, removeNode, removeEdge, duplicate, setOpen, hintsOpen, answerReady, wiringTodo, moreHint, answerLaidOut, useAnswer, TRIES_FOR_ANSWER } from './game.js';
+import { G, L, D, byId, hasRole, addNode, setProp, removeNode, removeEdge, duplicate, setOpen, hintsOpen, answerReady, wiringTodo, moreHint, answerLaidOut, useAnswer, TRIES_FOR_ANSWER } from './game.js';
 import { NW, NH, PORTS } from '../store.js';
 
 export const evText = e => ({
@@ -13,6 +13,8 @@ export const evText = e => ({
   dbDown: () => tr(`Giây ${e.from}–${e.to}: RDS primary hỏng`, `Seconds ${e.from}–${e.to}: the RDS primary fails`),
   cacheFlush: () => tr(`Giây ${e.at}: ElastiCache khởi động lại, mất sạch cache`, `Second ${e.at}: ElastiCache restarts and loses the whole cache`),
   spotReclaim: () => tr(`Giây ${e.from}–${e.to}: AWS thu hồi mọi instance Spot`, `Seconds ${e.from}–${e.to}: AWS reclaims every Spot instance`),
+  regionDown: () => tr(`Giây ${e.from}–${e.to}: Region chính gián đoạn`, `Seconds ${e.from}–${e.to}: the primary Region is down`),
+  bots: () => tr(`Giây ${e.from}–${e.to}: bot gửi thêm ${e.x - 1} lần số lượt đọc`, `Seconds ${e.from}–${e.to}: bots add ${e.x - 1}× the normal reads`),
 }[e.e]());
 
 export const BriefBody = {
@@ -135,28 +137,36 @@ export const SetBody = {
         if (TIERS[n.type]) segs.push({k: 'tier', l: n.type === 'app' ? 'Instance type' : tr('Cỡ instance', 'Instance size'), cur: v.tier || 'S',
           opts: Object.keys(TIERS[n.type]).filter(t => !allow || allow.includes(t)).map(t => [t, `${TIERS[n.type][t].n} · ${TIERS[n.type][t].cap}${tr('/giây', '/s')} · $${TIERS[n.type][t].cost}`])});
         if (n.type === 'app') segs.push({k: 'asg', l: 'Auto Scaling group', cur: v.asg ? 'on' : 'off', opts: [['off', tr('Tắt: số instance cố định', 'Off: fixed instance count')], ['on', tr('Bật: tự co giãn', 'On: scales by itself')]]});
-        if (n.type === 'app' && v.asg) {
+        if ((n.type === 'app' && v.asg) || n.type === 'ecs') {
           segs.push({k: 'min', l: tr('Min (luôn chạy)', 'Min (always running)'), cur: v.min || 1, opts: nums(1, 8)});
           segs.push({k: 'max', l: 'Max', cur: v.max || 4, opts: nums(1, ASG.maxCap)});
         } else {
-          const cnt = {app: 3, worker: 10, replica: 4}[n.type];
-          if (cnt) segs.push({k: 'count', l: n.type === 'replica' ? tr('Số replica', 'Replicas') : tr('Số instance', 'Instances'), cur: v.count || 1, opts: nums(1, cnt)});
+          const cnt = {app: 3, worker: 10, replica: 4, stream: 10}[n.type];
+          if (cnt) segs.push({k: 'count', l: n.type === 'replica' ? tr('Số replica', 'Replicas') : n.type === 'stream' ? tr('Số shard (1.000 bản ghi/giây mỗi shard)', 'Shards (1,000 records/s each)') : tr('Số instance', 'Instances'), cur: v.count || 1, opts: nums(1, cnt)});
         }
         if (n.type === 'app') segs.push({k: 'zone', l: 'Availability Zone', cur: v.zone || 'A', opts: [['A', ZONES.A], ['B', ZONES.B], ...(v.asg ? [['AB', ZONES.AB]] : [])]});
-        if (n.type === 'app' || n.type === 'worker') segs.push({k: 'buy', l: tr('Cách mua', 'Purchase option'), cur: v.buy || 'od', opts: Object.entries(BUY).map(([k, b]) => [k, `${b.n}${b.f < 1 ? ' −' + Math.round((1 - b.f) * 100) + '%' : ''}`])});
+        if (['app', 'worker', 'ecs'].includes(n.type)) segs.push({k: 'buy', l: tr('Cách mua', 'Purchase option'), cur: v.buy || 'od', opts: Object.entries(BUY).map(([k, b]) => [k, `${b.n}${b.f < 1 ? ' −' + Math.round((1 - b.f) * 100) + '%' : ''}`])});
         if (n.type === 'lambda') segs.push({k: 'conc', l: tr('Giới hạn concurrency', 'Concurrency limit'), cur: v.conc || 1000, opts: CONC.map(c => [c, c === 5000 ? tr('5.000 (đã xin tăng)', '5,000 (quota raised)') : c.toLocaleString(LANG === 'en' ? 'en-US' : 'vi-VN')])});
+        if (n.type === 'lambda') segs.push({k: 'mem', l: tr('Bộ nhớ (thêm bộ nhớ là thêm CPU)', 'Memory (more memory means more CPU)'), cur: v.mem || 1024, opts: Object.entries(TV.MEM).map(([m, x]) => [+m, `${m} MB · ${x.base} ms`])});
+        if (n.type === 'lambda') segs.push({k: 'pc', l: tr('Provisioned concurrency (môi trường luôn ấm)', 'Provisioned concurrency (always-warm environments)'), cur: v.pc || 0, opts: TV.PC.map(c => [c, c ? `${c.toLocaleString(LANG === 'en' ? 'en-US' : 'vi-VN')} · $${Math.round(c * TV.PC_COST)}` : tr('Tắt', 'Off')])});
+        if (n.type === 'apigw') segs.push({k: 'cache', l: tr('Cache của stage', 'Stage cache'), cur: v.cache ? 'on' : 'off', opts: [['off', tr('Tắt', 'Off')], ['on', tr(`Bật · $${TV.APIGW_CACHE}`, `On · $${TV.APIGW_CACHE}`)]]});
+        if (n.type === 'ddb') segs.push({k: 'mode', l: tr('Chế độ capacity', 'Capacity mode'), cur: v.mode || 'od', opts: [['od', tr('On-demand: theo lượt dùng', 'On-demand: pay per request')], ['prov', tr('Provisioned: capacity cố định', 'Provisioned: fixed capacity')]]});
+        if (n.type === 'ddb' && v.mode === 'prov') segs.push({k: 'units', l: tr('Capacity (đơn vị đọc/ghi mỗi giây)', 'Capacity (read/write units per second)'), cur: v.units || 1000, opts: TV.DDB_PROV.map(u => [u, `${u.toLocaleString(LANG === 'en' ? 'en-US' : 'vi-VN')} · $${Math.round(u * TV.DDB_UNIT)}`])});
+        if (n.type === 'cdn') segs.push({k: 'policy', l: 'Cache policy', cur: v.policy || 'opt', opts: [['opt', tr('CachingOptimized: giữ ảnh ở edge', 'CachingOptimized: keep images at the edge')], ['off', tr('CachingDisabled: mọi thứ về origin', 'CachingDisabled: everything goes to the origin')]]});
         if (n.type === 'db') segs.push({k: 'standby', l: tr('Multi-AZ (standby ở AZ khác, gấp đôi giá)', 'Multi-AZ (standby in another AZ, double the price)'), cur: v.standby ? 'on' : 'off', opts: [['off', tr('Tắt', 'Off')], ['on', tr('Bật', 'On')]]});
         if (n.type === 'prov') segs.push({k: 'flavor', l: 'Region', cur: v.flavor || FLAVORS[0], opts: FLAVORS.map(f => [f, f])});
         const ports = (PORTS[n.type] || []).map(q => ({p: q.p, to: q.to.map(t => TYPES[t].name).join(', '),
           on: D().edges.filter(e => e.a === n.id && q.to.includes(byId(e.b)?.type)).map(e => TYPES[byId(e.b).type].name)}));
-        const asgNote = n.type === 'app' && v.asg ? tr(`Target tracking giữ CPU quanh ${ASG.target * 100}%. Instance mới cần ${ASG.warm} giây mới phục vụ. Tiền tính theo số instance chạy trung bình.`, `Target tracking keeps CPU around ${ASG.target * 100}%. A new instance needs ${ASG.warm} seconds before it serves. You pay for the average number of running instances.`) : '';
+        const asgNote = n.type === 'ecs' ? tr(`ECS service auto scaling giữ CPU quanh ${ASG.target * 100}%. Task mới phục vụ sau ${TV.ECS_WARM} giây, trải trên hai AZ. Tiền tính theo số task chạy trung bình.`, `ECS service auto scaling keeps CPU around ${ASG.target * 100}%. A new task serves after ${TV.ECS_WARM} seconds and tasks spread over two AZs. You pay for the average number of running tasks.`)
+          : n.type === 'lambda' && D().edges.some(e => e.b === n.id && byId(e.a)?.type === 'queue') ? tr(`Lambda này đọc SQS (event source mapping): gửi tối đa ${TV.ESM} email/giây cho mỗi đơn vị concurrency, tính tiền theo email thực gửi.`, `This Lambda reads SQS (event source mapping): it sends up to ${TV.ESM} emails/second per unit of concurrency, billed per email actually sent.`)
+          : n.type === 'app' && v.asg ? tr(`Target tracking giữ CPU quanh ${ASG.target * 100}%. Instance mới cần ${ASG.warm} giây mới phục vụ. Tiền tính theo số instance chạy trung bình.`, `Target tracking keeps CPU around ${ASG.target * 100}%. A new instance needs ${ASG.warm} seconds before it serves. You pay for the average number of running instances.`) : '';
         return {node: n, ports, h: T.full || T.name, desc: n.type === 'client' ? tr('Nơi lưu lượng bắt đầu. Nối tới đúng một khối.', 'Where traffic starts. Connect it to exactly one block.') : T.desc, note: asgNote, segs,
           cost: n.type === 'client' ? null : T.usage ? tr('theo dùng', 'pay per use') : (v.asg ? tr('từ ', 'from ') : '') + '$' + TV.costOf(n)};
       }
       const e = D().edges[s.edge]; if (!e) return null;
       const a = byId(e.a), b = byId(e.b);
       return {edge: s.edge, h: tr('Đường nối', 'Connection'), desc: `${TYPES[a.type].name} → ${TYPES[b.type].name}`, cost: null,
-        segs: b.type === 'prov' ? [{k: 'fb', l: tr('Vai trò', 'Role'), cur: e.fb ? 'fb' : 'main', opts: [['main', tr('Chính', 'Primary')], ['fb', tr('Dự phòng', 'Fallback')]]}] : []};
+        segs: hasRole(e) ? [{k: 'fb', l: tr('Vai trò', 'Role'), cur: e.fb ? 'fb' : 'main', opts: a.type === 'dns' ? [['main', tr('Chính (active)', 'Primary (active)')], ['fb', tr('Dự phòng (failover)', 'Fallback (failover)')]] : [['main', tr('Chính', 'Primary')], ['fb', tr('Dự phòng', 'Fallback')]]}] : []};
     });
     return {view, setProp, removeNode, removeEdge, duplicate};
   },
@@ -181,7 +191,7 @@ export const ResBody = {
     const name = id => { const n = byId(id); return n ? `${TYPES[n.type].name}${n.type === 'app' ? ' (' + ZONES[n.s.zone || 'A'] + ')' : n.type === 'prov' ? ' ' + (n.s.flavor || FLAVORS[0]) : ''}` : id; };
     const bill = computed(() => { const x = r.value; if (!x) return [];
       return D().nodes.filter(n => n.type !== 'client' && x.bill[n.id] != null).map(n => ({n: name(n.id), v: x.bill[n.id],
-        k: TV.isAsg(n) ? tr(`ASG trung bình ${x.inst[n.id]} instance`, `ASG average ${x.inst[n.id]} instances`) : TYPES[n.type].usage ? tr('theo dùng', 'pay per use') : ''})).sort((a, b) => b.v - a.v); });
+        k: n.type === 'ecs' ? tr(`trung bình ${x.inst[n.id]} task`, `average ${x.inst[n.id]} tasks`) : TV.isAsg(n) ? tr(`ASG trung bình ${x.inst[n.id]} instance`, `ASG average ${x.inst[n.id]} instances`) : TYPES[n.type].usage ? tr('theo dùng', 'pay per use') : ''})).sort((a, b) => b.v - a.v); });
     const msg = computed(() => { const x = r.value; if (!x) return '';
       return x.pass ? (x.stars === 3 ? tr('Vững như kiềng ba chân, lại tiết kiệm.', 'Rock solid, and thrifty too.') : x.stars === 2 ? tr('Qua màn, trong ngân sách. Cắt bớt chi phí để lấy 3 sao.', 'Cleared within budget. Trim the cost to earn 3 stars.') : tr('Qua màn, nhưng tốn kém. Bớt khối thừa để thêm sao.', 'Cleared, but expensive. Remove extra blocks for more stars.'))
         : tr('Hệ thống chưa trụ nổi. Xem mục tiêu nào trượt trong ô Đề bài và chỗ mất yêu cầu bên dưới.', 'The system did not hold. Check which goal failed in the Brief panel and where requests were lost below.'); });

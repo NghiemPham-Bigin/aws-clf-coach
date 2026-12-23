@@ -7,4 +7,5 @@ Services, the AWS logo and the service names are trademarks of Amazon.com, Inc. 
 study aid and is not affiliated with or endorsed by AWS.
 
 `js/aws-icons.js` inlines the same drawings so they can be placed inside the board's SVG. The only change there is
-that the "Users" glyph uses the current text colour, so it stays visible in dark mode.
+that the "Users" glyph uses the current text colour, so it stays visible in dark mode, and that RDS Proxy (which has
+only a resource icon) is drawn in white on the Database category background, like the service icons.

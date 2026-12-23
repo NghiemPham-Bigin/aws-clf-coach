@@ -8,7 +8,7 @@ import { askCoach, renderMd, CoachError } from './coach.js';
 const C = reactive({open: false, msgs: [], busy: false, err: '', input: ''});
 let ctrl = null;
 
-const EVN = {spike: 'lưu lượng tăng', ramp: 'lưu lượng tăng dần', zoneDown: 'AZ gián đoạn', provOut: 'SES gián đoạn ở Region', dbDown: 'RDS primary hỏng', cacheFlush: 'ElastiCache mất cache', spotReclaim: 'AWS thu hồi Spot'};
+const EVN = {spike: 'lưu lượng tăng', ramp: 'lưu lượng tăng dần', zoneDown: 'AZ gián đoạn', provOut: 'SES gián đoạn ở Region', dbDown: 'RDS primary hỏng', cacheFlush: 'ElastiCache mất cache', spotReclaim: 'AWS thu hồi Spot', regionDown: 'Region chính gián đoạn', bots: 'bot gửi dồn lượt đọc'};
 // Tóm tắt màn đang chơi để Coach góp ý đúng chỗ
 function playContext() {
   if (!route.value.startsWith('play-')) return '';

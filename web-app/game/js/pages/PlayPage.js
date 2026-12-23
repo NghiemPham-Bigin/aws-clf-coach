@@ -14,8 +14,8 @@ const DOCK = [
   ['lvls', tr('Màn chơi', 'Levels'), '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>'],
   ['help', tr('Hướng dẫn', 'Guide'), '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17.5v.01"/>'],
 ];
-const EVN = LANG === 'en' ? {spike: 'traffic spike', ramp: 'load ramps up', zoneDown: 'AZ outage', provOut: 'SES outage', dbDown: 'RDS failure', cacheFlush: 'cache wiped', spotReclaim: 'Spot reclaimed'}
-  : {spike: 'tăng tải', ramp: 'tải tăng dần', zoneDown: 'mất một AZ', provOut: 'SES gián đoạn', dbDown: 'RDS hỏng', cacheFlush: 'mất cache', spotReclaim: 'thu hồi Spot'};
+const EVN = LANG === 'en' ? {spike: 'traffic spike', ramp: 'load ramps up', zoneDown: 'AZ outage', provOut: 'SES outage', dbDown: 'RDS failure', cacheFlush: 'cache wiped', spotReclaim: 'Spot reclaimed', regionDown: 'Region outage', bots: 'bot attack'}
+  : {spike: 'tăng tải', ramp: 'tải tăng dần', zoneDown: 'mất một AZ', provOut: 'SES gián đoạn', dbDown: 'RDS hỏng', cacheFlush: 'mất cache', spotReclaim: 'thu hồi Spot', regionDown: 'mất Region', bots: 'bot tấn công'};
 const okColor = v => v >= .99 ? 'var(--ok)' : v >= .95 ? 'var(--warm)' : 'var(--bad)';
 
 export default {
@@ -41,7 +41,7 @@ export default {
         [tr('Thời gian', 'Time'), `${t ? t.t + 1 : 0}/${L.value.t}s`, null],
         [tr('Đang trả lời', 'Answered'), t ? (t.ok * 100).toFixed(1) + '%' : '—', t ? okColor(t.ok) : null],
         [tr('Độ trễ', 'Latency'), t ? Math.round(t.lat) + ' ms' : '—', null],
-        hasQ ? [tr('Email chờ gửi', 'Emails waiting'), t ? Math.round(t.backlog) : 0, null] : asg.length ? [tr('EC2 trong ASG', 'EC2 in ASG'), t ? inst : '—', null] : [tr('Chi phí/giờ', 'Cost/hour'), '$' + TV.totalCost(D()) + (D().nodes.some(TV.usageBased) ? '+' : ''), null],
+        hasQ ? [tr('Email chờ gửi', 'Emails waiting'), t ? Math.round(t.backlog) : 0, null] : asg.length ? (asg.every(n => n.type === 'ecs') ? [tr('Task ECS', 'ECS tasks'), t ? inst : '—', null] : [tr('EC2 trong ASG', 'EC2 in ASG'), t ? inst : '—', null]) : [tr('Chi phí/giờ', 'Cost/hour'), '$' + TV.totalCost(D()) + (D().nodes.some(TV.usageBased) ? '+' : ''), null],
       ];
     });
     const cells = computed(() => {

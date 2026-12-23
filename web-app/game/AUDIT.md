@@ -1,4 +1,4 @@
-# Kiểm tra trùng lặp màn chơi (73 màn)
+# Kiểm tra trùng lặp màn chơi (73 màn → 62 màn)
 
 Hai tiêu chí:
 1. **Đáp án khác nhau về số lượng mỗi instance.** Mỗi đáp án được quy về số lượng của từng loại:
@@ -49,7 +49,7 @@ saa-graviton, saa-lambda-vs-ec2, saa-cache-saves, saa-asg-max, saa-baseline-ri, 
 saa-3tier-capstone, saa-black-friday, dva-alb-lambda, dva-capstone, soa-game-day, sap-bottleneck,
 sap-cost-cut, sap-capstone.
 
-## 3. Nếu bỏ hết các màn trùng
+## 3. Đề xuất ban đầu (trước khi sửa)
 
 Bỏ 26 màn thì còn 47 màn:
 
@@ -68,3 +68,35 @@ clf-lambda, clf-spot với saa-sqs-buffer.
 nhất vì kiến thức riêng của chúng (SNS fan-out, Kinesis, RDS Proxy, Aurora, Route 53 failover, NAT Gateway
 và VPC endpoint, Step Functions...) chưa có khối tương ứng. Muốn có màn mới thật sự cho các khoá này thì
 phải thêm khối vào bộ mô phỏng.
+
+## 4. Kết quả sau khi sửa
+
+**Bỏ 29 màn**: các màn trùng ở mục 2, cộng saa-dynamodb-scale (đáp án trùng clf-lambda). Mục 3 đếm thiếu
+3 màn. Danh sách đầy đủ: saa-lambda-throttle, dva-throttle, clf-quiet-app,
+sap-modernize, saa-ddb-spiky, dva-ddb-writes, clf-pay-per-request, saa-dynamodb-scale, saa-multi-az-vs-replica,
+saa-replica-not-cache, saa-cold-cache, dva-cache-aside, dva-async, clf-sqs-burst, soa-health-event,
+sap-event-driven, soa-rightsize, saa-dev-env, soa-origin-offload, saa-cache-layers, soa-scheduled, saa-asg-cost,
+saa-spot-batch, clf-spot-web, soa-patch-window, clf-ha-full, clf-festival, saa-global-launch, sap-spof.
+
+**Thêm 7 khối vào bộ mô phỏng**: Route 53 (health check, đường Chính/Dự phòng), AWS WAF (chỉ gắn trước ALB
+hoặc API Gateway), ECS Fargate (task khởi động 8 giây), Aurora Serverless v2 (failover 1 giây, tính theo dùng),
+RDS Proxy, SNS (fan-out), Kinesis Data Streams (1.000 bản ghi/giây mỗi shard). Thêm cài đặt: bộ nhớ và
+provisioned concurrency của Lambda, cache của API Gateway, chế độ provisioned của DynamoDB, cache policy của
+CloudFront. Thêm 2 sự cố: mất cả Region, bot tấn công.
+
+**Thêm 18 màn mới**, mỗi màn một kiến thức chưa có:
+
+| Khoá | Màn mới |
+|---|---|
+| CLF-C02 | clf-aurora (Aurora), clf-route53 (Route 53 failover), clf-fargate (ECS trên Fargate), clf-sns (SNS fan-out), clf-waf (WAF & Shield) |
+| SAA-C03 | saa-warm-standby (DR nhiều Region, Aurora Global Database), saa-provisioned-conc (cold start), saa-kinesis (Kinesis Data Streams), saa-ecs-fast (Fargate co giãn nhanh hơn EC2), saa-aurora-serverless (Aurora Serverless v2) |
+| DVA-C02 | dva-apigw-cache (cache của API Gateway), dva-lambda-memory (bộ nhớ = CPU), dva-sqs-lambda (event source mapping), dva-ddb-provisioned (RCU/WCU) |
+| SOA-C03 | soa-rds-proxy (RDS Proxy), soa-cache-policy (cache policy của CloudFront) |
+| SAP-C02 | sap-replatform (7 R, replatform), sap-active-active (multi-site active-active) |
+
+**Sửa đáp án 3 màn còn trùng**: clf-lambda-quota thêm ElastiCache; saa-sqs-buffer còn 60 email/giây với 4 worker
+(khác clf-spot); saa-serverless-capstone thêm email qua SQS + Lambda đọc hàng đợi.
+
+**Kết quả: 62 màn** (CLF 25, SAA 23, DVA 6, SOA 3, SAP 5). Script so chữ ký đáp án (số lượng từng loại khối,
+kèm cỡ, khoảng min–max và cài đặt) cho 62 chữ ký khác nhau, không có hai màn cùng chủ đề `learn`.
+`test/check-levels.js` (tiếng Việt và tiếng Anh) xác nhận mọi đáp án đạt 3★, mọi bẫy và thiết kế ban đầu đều thua.
