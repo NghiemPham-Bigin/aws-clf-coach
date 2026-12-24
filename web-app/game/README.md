@@ -44,7 +44,12 @@ cd web-app && python3 -m http.server 8765   # then open http://localhost:8765/ga
 ```
 
 ```bash
-node web-app/game/test/check-levels.js       # every answer passes with 3 stars, traps fail, start designs fail, English text complete
+node web-app/game/test/check-levels.js       # every answer passes with 3 stars, traps fail, start designs fail, English text complete, study days exist
+node web-app/game/test/check-duplicates.js   # no two levels share an answer signature or a concept (--list prints them)
+node web-app/game/test/probe.js <id> [trap|start|'<json design>']   # simulate any design on a level (--file draft.js for a draft level)
+node web-app/game/test/play-browser.js       # play every level in Chromium through the UI (--lang, --only, --shots, --design)
 ```
 
 Progress is kept in this browser (`truvung-aws.v1`) and, on claude.ai, in the artifact store at `data/users/<id>/game`.
+
+The `aws-solution-engineer` subagent (`.claude/agents/aws-solution-engineer.md`) uses these tools to review the levels, remove duplicates and create new levels.

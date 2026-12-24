@@ -25,6 +25,7 @@ Mười một khoá chứng chỉ AWS: Cloud Practitioner (CLF-C02, 90 ngày), A
 | `web-app/coach.js` | The "Hỏi Coach" chat popup (on every page, beside the lesson): scope rules and prompts. It answers only about AWS and AWS certifications, from Claude's own knowledge plus the course's lesson text: no web search, no tools, no connectors. A quick scope check refuses off-topic questions before the main call, and the coach's instructions refuse them again. |
 | `web-app/seed/d01.json` | The full Day 1 lesson, the reference example for every later day. |
 | `.claude/agents/student.md`, `.claude/agents/examiner.md` | Two evaluation subagents. **student** studies only what the course delivered and takes an exam, marking what was not taught; **examiner** writes the exam with a sealed key, grades it (the *taught score* is the headline) and audits the content. |
+| `.claude/agents/aws-solution-engineer.md` | Game reviewer. An **AWS Cloud Solution Engineer** who plays the game levels blind, reports AWS errors, exploits and weak levels, removes duplicate levels and creates new ones that each teach a new concept. Modes: `review`, `dedupe`, `create`, `full`. Uses the tools in `web-app/game/test/`. |
 | `evaluation/` | Week 1 evaluation: exam, answers, grading, both reports, and `improvement-spec.md` (what was changed because of them). |
 | `scheduled-tasks/templates.md`, `scheduled-tasks/active.md` | The per-course prompt templates (06:47 and 20:47 Vietnam time) used when a course starts, and the list of scheduled tasks that exist now. |
 
