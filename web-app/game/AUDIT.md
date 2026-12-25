@@ -208,3 +208,15 @@ Theo yêu cầu: mỗi khoá có ít nhất 50 màn, và **trong một chứng c
 - Đã chạy: `check-levels.js` (vi, en) cho mọi màn, `check-duplicates.js`, `find-cheaper.js --depth2` cho từng khoá (không còn thiết kế rẻ hơn đáp án), `play-browser.js` cả 250 màn bằng tiếng Anh (sáng) và tiếng Việt (tối): đều 3★, không lỗi.
 - Còn giới hạn: engine chỉ có 20 loại khối, nên một số kiến thức (VPC/NAT, Direct Connect, CloudFormation, SQS DLQ, định tuyến ALB theo đường dẫn, mixed instances) chưa có màn; các agent đã ghi đề xuất thêm khối. 5 màn thi thử của SOA chỉ có thiết kế ban đầu bị hỏng, chưa có bẫy riêng.
 
+
+## 2026-12-25: review nội dung AWS của 250 màn
+
+Năm agent `aws-solution-engineer` review từng màn (báo cáo trong `evaluation/game/review-new-<khoá>.md`), rồi áp dụng các bản sửa vào `levels/<khoá>.js` và `-en.js`.
+
+- Sửa kiến thức AWS sai hoặc đã cũ, ví dụ: SQS tối đa 1 MiB, OAC chỉ dùng REST endpoint của S3, RDS Proxy chỉ vào được từ trong VPC, Shield Response Team (SRT), Timestream for InfluxDB, SnapStart cho Java/Python/.NET, Database Insights, Amazon Data Firehose. Các con số của game (Multi-AZ chuyển ~1 giây, instance khởi động 20 giây, health check 3 giây…) giờ ghi rõ là số của game.
+- Màn qua được mà không cần kiến thức chính đã được chỉnh: clf-ecs-scaling (ngân sách $195), clf-capstone-web và clf-final (thêm sự cố database, cần Multi-AZ), saa-waf-alb (chỉ m7g.large), dva-review-w4 (DynamoDB provisioned, $715), soa-mock-serverless (ngân sách $312), soa-serverless-dr (bẫy RDS Proxy + RDS), sap-drill-imp2 (thêm sự cố database, cần Multi-AZ).
+- Thêm bẫy cho 5 màn tổng kết của SOA; soa-game-day chuyển sang chương "Bộ luyện domain" (day 73).
+- Đổi `learn` cho đúng thứ game kiểm tra ở các màn nhắc tính năng engine chưa có (X-Ray, Beanstalk, Firewall Manager, chia sẻ Savings Plans, Performance Insights…) và ở các màn drill của SAP.
+- Xoá sap-api-stream (trùng kiến thức với sap-kinesis), thay bằng sap-steady-fargate: tải đều 24/7 chuyển từ Lambda sang ECS Fargate sau ALB ($309).
+- Đã chạy lại: `check-levels.js` (vi, en), `check-duplicates.js`, `find-cheaper.js --depth2` cho cả 5 khoá, `play-browser.js` 250 màn (en sáng, vi tối): đều 3★, không lỗi.
+- Còn cần sửa engine (chưa làm): sự cố AZ chưa làm hỏng RDS một AZ, ElastiCache, Read Replica và worker; Aurora quá rẻ so với RDS khi tải đều; chưa có khối DAX; cache miss chưa đi qua RDS Proxy; ECS chưa cho min=0 (pilot light thật); chưa có capacity provider cho Fargate Spot.
