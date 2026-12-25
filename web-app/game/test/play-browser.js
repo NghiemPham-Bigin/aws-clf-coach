@@ -10,7 +10,7 @@ const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.arg
 const lang = arg('--lang') || 'en', theme = arg('--theme') || 'light', only = arg('--only'), shots = arg('--shots');
 const dIdx = process.argv.indexOf('--design'), design = dIdx > 0 ? {id: process.argv[dIdx + 1], spec: JSON.parse(process.argv[dIdx + 2])} : null;
 const VI = /[ạảãầấậẩẫăằắặẳẵẹẻẽềếệểễịỉĩọỏõồốộổỗơờớợởỡụủũưừứựửữỳỵỷỹđĐ]/;
-const KEEP_VI = /Trụ Vững|Tiếng Việt|Hà Thành/;           // tên riêng, không phải chữ chưa dịch
+const KEEP_VI = /Trụ Vững|Tiếng Việt|Hà Thành|phở/;           // tên riêng, không phải chữ chưa dịch
 
 const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png'};
 const server = http.createServer((q, s) => {

@@ -100,3 +100,16 @@ CloudFront. Thêm 2 sự cố: mất cả Region, bot tấn công.
 **Kết quả: 62 màn** (CLF 25, SAA 23, DVA 6, SOA 3, SAP 5). Script so chữ ký đáp án (số lượng từng loại khối,
 kèm cỡ, khoảng min–max và cài đặt) cho 62 chữ ký khác nhau, không có hai màn cùng chủ đề `learn`.
 `test/check-levels.js` (tiếng Việt và tiếng Anh) xác nhận mọi đáp án đạt 3★, mọi bẫy và thiết kế ban đầu đều thua.
+
+## 2026-12-25: sửa engine theo báo cáo của aws-solution-engineer
+
+Báo cáo `evaluation/game/review-2026-12-25.md` tìm ra 4 lỗ hổng chung của engine. Đã sửa trong `sim.js`:
+
+1. **Spot và Savings Plans dùng được ở mọi màn** → mỗi màn chỉ mở cách mua mà đáp án, bẫy hoặc thiết kế ban đầu của nó dùng (`allowOf()`); Spot chỉ có ở màn có sự cố `spotReclaim`. Ô cài đặt chỉ hiện các cách mua được mở.
+2. **Sự cố luôn rơi vào AZ 1a, Region nối trước và SES us-east-1** → `variants()` chạy mọi trường hợp (AZ 1a/1b, hai Region, SES ở từng Region) và chấm theo trường hợp xấu nhất. Ngân sách sao tính theo trường hợp đắt nhất của đáp án. Đề bài ghi "một AZ", "SES ở một Region".
+3. **Cache của API Gateway bật được ở mọi màn** → chỉ có ở màn dạy nó (dva-apigw-cache).
+4. **Khối EC2 nhiều instance không cần ALB** → bắt buộc ALB phía trước khi một khối EC2 cố định có từ 2 instance.
+
+Màn đổi đáp án theo luật mới: clf-savings (một c7g.xlarge Savings Plans, $178), clf-instance-type (bẫy là một c7g.xlarge), clf-elasticache, clf-cache-flush, sap-bottleneck, sap-cost-cut (thêm ALB).
+Chạy lại 31 thiết kế lách luật trong báo cáo: mọi thiết kế dựa vào 4 lỗ hổng trên đều thua hoặc không hợp lệ. Còn lại các màn có đáp án chưa rẻ nhất vì lý do riêng của màn (saa-warm-standby, saa-spot-mix, sap-replatform...): xử lý ở bước sửa từng màn.
+

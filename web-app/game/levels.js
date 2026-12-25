@@ -37,11 +37,11 @@
       hints: ['EC2 cần 120 + 10 × 1,5 = 135 việc/giây.', 'Hai t3.medium tốn $80. Bấm vào khối EC2 và thử instance type khác.', 'm7g.large chịu 220 việc/giây mà chỉ $70.'],
       answer: [['a:app:tier=M', 'd:db'], ['c>a', 'a>d']],
       why: ['Một m7g.large (220) gánh 135 việc/giây, rẻ hơn hai t3.medium ($70 so với $80).', 'RDS nhận 120 + 10 × 2 = 140 việc/giây, vẫn trong sức cỡ nhỏ.'],
-      trap: { d: [['a:app:count=2', 'd:db'], ['c>a', 'a>d']], expect: 'fewer' },
+      trap: { d: [['a:app:tier=L', 'd:db'], ['c>a', 'a>d']], expect: 'fewer' },
     },
     {
       id: 'clf-multi-az', name: 'Một AZ gián đoạn', learn: 'Region & AZ', day: 4,
-      story: 'Giây 50, AZ ap-southeast-1a mất điện 30 giây. Mọi instance đặt ở AZ đó ngừng chạy. Khách vẫn phải đặt được bàn.',
+      story: 'Giây 50, một AZ của ap-southeast-1 (1a hoặc 1b) mất điện 30 giây. Mọi instance đặt ở AZ đó ngừng chạy. Khách vẫn phải đặt được bàn.',
       traffic: { read: 120, write: 10 }, events: [{ e: 'zoneDown', zone: 'A', from: 50, to: 80 }],
       rules: [R99], palette: ['app', 'db', 'lb'], maxNodes: 5,
       lesson: 'Mỗi Region (như ap-southeast-1, Singapore) có ít nhất 3 Availability Zone. Mỗi AZ là một hoặc nhiều trung tâm dữ liệu riêng điện, riêng mạng. Đặt instance ở hai AZ sau một ALB thì một AZ sập, AZ kia vẫn phục vụ.',
@@ -73,9 +73,9 @@
       lesson: 'EC2 có nhiều cách mua: On-Demand (trả theo giây, không cam kết), Savings Plans hoặc Reserved Instances (cam kết 1–3 năm, rẻ tới ~72%), Spot (dùng máy thừa của AWS, rẻ tới 90% nhưng có thể bị thu hồi). Tải đều quanh năm nên cam kết.',
       exam: 'Tải ổn định, dài hạn → Reserved/Savings Plans. Ngắn hạn, không được gián đoạn → On-Demand. Chịu được gián đoạn → Spot. Cần máy vật lý riêng vì giấy phép → Dedicated Hosts.',
       hints: ['EC2 cần 300 + 45 = 345 việc/giây, RDS cần 300 + 60 = 360.', 'Thiết kế On-Demand rẻ nhất vẫn vượt $185.', 'Bấm vào khối EC2, đổi Cách mua sang Savings Plans (rẻ hơn 40% trong game).'],
-      answer: [['a:app:tier=M,count=2,buy=ri', 'd:db:tier=M'], ['c>a', 'a>d']],
-      why: ['Hai m7g.large với Savings Plans: $140 × 0,6 = $84.', 'Cộng RDS $100 là $184, dưới hạn mức $185. Bản On-Demand tốn $240.'],
-      trap: { d: [['a:app:tier=M,count=2', 'd:db:tier=M'], ['c>a', 'a>d']], expect: 'fail' },
+      answer: [['a:app:tier=L,buy=ri', 'd:db:tier=M'], ['c>a', 'a>d']],
+      why: ['Một c7g.xlarge (450 việc/giây) với Savings Plans: $130 × 0,6 = $78.', 'Cộng RDS $100 là $178, dưới hạn mức $185. Bản On-Demand tốn $230.'],
+      trap: { d: [['a:app:tier=L', 'd:db:tier=M'], ['c>a', 'a>d']], expect: 'fail' },
     },
     {
       id: 'clf-lambda', name: 'Serverless: không cần máy chủ', learn: 'Lambda + API Gateway', day: 52, t: 150,
@@ -123,7 +123,7 @@
       lesson: 'Amazon ElastiCache (Redis OSS, Valkey, Memcached) giữ dữ liệu trong RAM, trả lời trong vài mili giây. Đặt trước RDS thì lượt đọc lặp lại không chạm tới CSDL, RDS nhẹ và rẻ hơn.',
       exam: 'Giảm tải đọc lặp lại, độ trễ dưới mili giây, lưu session → ElastiCache. Cache cho DynamoDB → DAX.',
       hints: ['Đọc lặp lại 90%: cache sẽ trả lời phần lớn.', 'EC2 → ElastiCache (cổng kv) → RDS (cổng miss). Lượt ghi cũng đi qua ElastiCache xuống RDS.', 'EC2 cần 300 + 30 = 330 việc/giây.'],
-      answer: [['a:app:tier=M,count=2', 'h:cache', 'd:db'], ['c>a', 'a>h', 'h>d']],
+      answer: [['l:lb', 'a:app:tier=M,count=2', 'h:cache', 'd:db'], ['c>l', 'l>a', 'a>h', 'h>d']],
       why: ['Cache trúng 90%: trong 300 lượt đọc chỉ 30 xuống RDS. Cộng 20 lượt ghi × 2 là 70, cỡ nhỏ thừa sức.', 'Cache trả lời trong 2 ms nên độ trễ đọc dưới 65 ms.'],
     },
     {
@@ -178,7 +178,7 @@
     },
     {
       id: 'clf-region', name: 'SES một Region gián đoạn', learn: 'Nhiều Region', day: 75,
-      story: 'Đúng giờ cao điểm, Amazon SES ở Region us-east-1 gặp sự cố trong 35 giây. Email xác nhận vẫn phải tới tay khách.',
+      story: 'Đúng giờ cao điểm, Amazon SES ở một Region (us-east-1 hoặc ap-southeast-1) gặp sự cố trong 35 giây. Email xác nhận vẫn phải tới tay khách.',
       traffic: { read: 80, write: 20, job: 80 }, hit: 0.9, events: [{ e: 'provOut', flavor: 'us-east-1', from: 40, to: 75 }],
       rules: [R99, { m: 'delivered', within: 15, min: 99 }], palette: ['app', 'db', 'cache', 'queue', 'worker', 'prov'], maxNodes: 7,
       lesson: 'Phần lớn dịch vụ AWS chạy theo Region và các Region độc lập với nhau. Sự cố ở một Region không lan sang Region khác. Dùng thêm SES ở Region thứ hai làm đường dự phòng thì email vẫn đi.',
@@ -189,7 +189,7 @@
     },
     {
       id: 'clf-final', name: 'Ngày khai trương', learn: 'Well-Architected', day: 82, t: 150,
-      story: 'Khai trương chuỗi 20 chi nhánh. Lượng khách tăng gấp rưỡi, AZ 1a mất điện, SES us-east-1 gián đoạn, ElastiCache bị khởi động lại mất sạch cache. Hệ thống phải trụ vững.',
+      story: 'Khai trương chuỗi 20 chi nhánh. Lượng khách tăng gấp rưỡi, một AZ mất điện, SES ở một Region gián đoạn, ElastiCache bị khởi động lại mất sạch cache. Hệ thống phải trụ vững.',
       traffic: { static: 1000, read: 240, write: 40, job: 60 }, hit: 0.85,
       events: [{ e: 'spike', from: 60, to: 100, x: 1.5 }, { e: 'cacheFlush', at: 60 }, { e: 'zoneDown', zone: 'A', from: 70, to: 95 }, { e: 'provOut', flavor: 'us-east-1', from: 65, to: 100 }],
       rules: [R99, { m: 'latency', k: 'all', max: 150 }, { m: 'delivered', within: 30, min: 99 }],
@@ -250,9 +250,9 @@
       lesson: 'ElastiCache giữ dữ liệu trong RAM: khởi động lại là mất. Với cách lazy loading, cache chỉ đầy dần theo lượt đọc, nên trong vài chục giây đầu CSDL phải gánh gần hết. Cache giúp nhanh và rẻ, nhưng CSDL vẫn là nơi lưu dữ liệu thật.',
       exam: 'Lazy loading: chỉ đưa vào cache khi đọc trượt (dữ liệu có thể cũ). Write-through: ghi vào cache mỗi khi ghi CSDL (luôn mới, tốn bộ nhớ). TTL giúp dữ liệu cũ tự hết hạn.',
       hints: ['Bình thường RDS chỉ nhận 40 đọc + 20 ghi × 2 = 80 việc/giây.', 'Ngay sau khi cache trống, RDS nhận cả 400 đọc + 40 = 440 việc/giây.', 'Cache đầy lại sau khoảng 20 giây. Chọn RDS cỡ m7g để qua được lúc đó.'],
-      answer: [['a:app:tier=M,count=2', 'h:cache', 'd:db:tier=M'], ['c>a', 'a>h', 'h>d']],
+      answer: [['l:lb', 'a:app:tier=M,count=2', 'h:cache', 'd:db:tier=M'], ['c>l', 'l>a', 'a>h', 'h>d']],
       why: ['RDS m7g (400) chỉ quá tải vài giây đầu, mất chưa tới 0,1% yêu cầu.', 'Hai m7g.large (440) gánh 400 + 30 = 430 việc/giây.', 'RDS cỡ nhỏ (150) sẽ mất gần 5% yêu cầu khi cache trống.'],
-      trap: { d: [['a:app:tier=M,count=2', 'h:cache', 'd:db'], ['c>a', 'a>h', 'h>d']], expect: 'fail' },
+      trap: { d: [['l:lb', 'a:app:tier=M,count=2', 'h:cache', 'd:db'], ['c>l', 'l>a', 'a>h', 'h>d']], expect: 'fail' },
     },
     {
       id: 'clf-lambda-quota', name: 'Chạm hạn mức tài khoản', learn: 'Service Quotas', day: 62,
@@ -341,7 +341,7 @@
     },
     {
       id: 'saa-dr', name: 'Kế hoạch khôi phục thảm hoạ', learn: 'DR, RTO, RPO', day: 111, t: 150,
-      story: 'Diễn tập thảm hoạ: AZ 1a mất, RDS primary hỏng, SES us-east-1 gián đoạn, gần như cùng lúc. Sếp hỏi: RTO và RPO của mình là bao nhiêu?',
+      story: 'Diễn tập thảm hoạ: mất một AZ, RDS primary hỏng, SES ở một Region gián đoạn, gần như cùng lúc. Sếp hỏi: RTO và RPO của mình là bao nhiêu?',
       traffic: { read: 200, write: 40, job: 50 }, hit: 0.85,
       events: [{ e: 'zoneDown', zone: 'A', from: 50, to: 100 }, { e: 'dbDown', from: 55, to: 110 }, { e: 'provOut', flavor: 'us-east-1', from: 60, to: 120 }],
       rules: [R99, { m: 'delivered', within: 20, min: 99 }], palette: ['app', 'lb', 'cache', 'db', 'replica', 'queue', 'worker', 'prov'], maxNodes: 10,
@@ -478,7 +478,7 @@
   ch('saa', 'Bền bỉ nâng cao', 'Resilience: static stability · quotas · decoupling', [
     {
       id: 'saa-static-stability', name: 'Ổn định tĩnh', learn: 'Static stability', day: 113,
-      story: 'Hệ thống thanh toán chỉ được mất tối đa 0,5% yêu cầu. Giây 40, AZ 1a gián đoạn hơn một phút. ASG cần 20 giây để khởi động instance thay thế, và chừng đó là quá lâu.',
+      story: 'Hệ thống thanh toán chỉ được mất tối đa 0,5% yêu cầu. Giây 40, một AZ gián đoạn hơn một phút. ASG cần 20 giây để khởi động instance thay thế, và chừng đó là quá lâu.',
       traffic: { read: 450, write: 30 }, hit: 0.9, events: [{ e: 'zoneDown', zone: 'A', from: 40, to: 110 }],
       rules: [{ m: 'answered', k: 'all', min: 99.5 }], palette: ['app', 'lb', 'cache', 'db'], tiers: { app: ['M'] }, maxNodes: 5,
       lesson: 'Static stability (ổn định tĩnh): mỗi AZ có sẵn đủ năng lực để gánh toàn bộ tải khi AZ kia mất, nên không phải chờ khởi động thêm máy lúc sự cố. Đắt hơn, nhưng không bị hụt trong lúc chờ.',
@@ -581,7 +581,7 @@
     },
     {
       id: 'saa-3tier-capstone', name: 'Capstone 3 tầng', learn: 'Kiến trúc 3 tầng HA', day: 118, t: 150,
-      story: 'Hệ thống thương mại điện tử 3 tầng. Diễn tập: AZ 1a mất, ElastiCache khởi động lại, RDS primary hỏng. Không được mất quá 1% request.',
+      story: 'Hệ thống thương mại điện tử 3 tầng. Diễn tập: mất một AZ, ElastiCache khởi động lại, RDS primary hỏng. Không được mất quá 1% request.',
       traffic: { static: 600, read: 300, write: 50 }, hit: 0.85,
       events: [{ e: 'zoneDown', zone: 'A', from: 40, to: 70 }, { e: 'cacheFlush', at: 80 }, { e: 'dbDown', from: 100, to: 130 }],
       rules: [R99, { m: 'latency', k: 'all', max: 80 }], palette: ['cdn', 'lb', 'app', 'cache', 'db', 'replica'], maxNodes: 7,
@@ -593,7 +593,7 @@
     },
     {
       id: 'saa-black-friday', name: 'Black Friday', learn: 'Tổng hợp', day: 141, t: 180,
-      story: 'Black Friday: tải tăng dần gấp 3, AWS thu hồi Spot, SES us-east-1 gián đoạn, cache bị xoá. Ngân sách vẫn phải giữ: $700/giờ.',
+      story: 'Black Friday: tải tăng dần gấp 3, AWS thu hồi Spot, SES ở một Region gián đoạn, cache bị xoá. Ngân sách vẫn phải giữ: $700/giờ.',
       traffic: { static: 1500, read: 200, write: 30, job: 30 }, hit: 0.85,
       events: [{ e: 'ramp', from: 30, to: 80, x: 3, hold: 140 }, { e: 'spotReclaim', from: 90, to: 110 }, { e: 'provOut', flavor: 'us-east-1', from: 70, to: 110 }, { e: 'cacheFlush', at: 120 }],
       rules: [R99, { m: 'delivered', within: 40, min: 99 }, { m: 'cost', max: 700 }],
@@ -666,7 +666,7 @@
     },
     {
       id: 'dva-capstone', name: 'Capstone: app serverless hoàn chỉnh', learn: 'Kiến trúc serverless của DVA', day: 46, t: 150,
-      story: 'Một SPA trên S3 + CloudFront, API bằng Lambda, dữ liệu trong DynamoDB, email qua SQS. Lúc mở bán tải tăng gấp 4, sau đó SES us-east-1 gián đoạn. Chỉ được mất 0,5% yêu cầu.',
+      story: 'Một SPA trên S3 + CloudFront, API bằng Lambda, dữ liệu trong DynamoDB, email qua SQS. Lúc mở bán tải tăng gấp 4, sau đó SES ở một Region gián đoạn. Chỉ được mất 0,5% yêu cầu.',
       traffic: { static: 1200, read: 200, write: 40, job: 30 }, hit: 0.9, events: [{ e: 'spike', from: 40, to: 70, x: 4 }, { e: 'provOut', flavor: 'us-east-1', from: 85, to: 110 }],
       rules: [{ m: 'answered', k: 'all', min: 99.5 }, { m: 'latency', k: 'all', max: 40 }, { m: 'delivered', within: 30, min: 99 }], palette: ['cdn', 'apigw', 'lambda', 'cache', 'ddb', 'queue', 'worker', 'prov'], maxNodes: 10,
       lesson: 'Toàn bộ app có thể mô tả trong một template AWS SAM (hoặc CDK): function, API, bảng, hàng đợi và quyền IAM tối thiểu cho từng function. Dựng thử bằng sam local, deploy bằng sam deploy, và đổi phiên bản an toàn bằng alias cùng traffic shifting.',
@@ -703,7 +703,7 @@
       why: ['CloudFront trả hết 2.500 ảnh mỗi giây ở edge.', 'EC2 chỉ còn 172,5 việc/giây: một m7g.large (220) là đủ.', 'Hoá đơn giảm từ $620 xuống $155.'],
     },    {
       id: 'soa-game-day', name: 'Game day', learn: 'Chaos engineering', day: 25, t: 150,
-      story: 'Đội vận hành tổ chức game day với AWS Fault Injection Service: mất AZ 1a, RDS primary hỏng, cache bị xoá, rồi SES us-east-1 gián đoạn. Mục tiêu: không mất quá 1% yêu cầu.',
+      story: 'Đội vận hành tổ chức game day với AWS Fault Injection Service: mất một AZ, RDS primary hỏng, cache bị xoá, rồi SES ở một Region gián đoạn. Mục tiêu: không mất quá 1% yêu cầu.',
       traffic: { read: 300, write: 40, job: 40 }, hit: 0.9,
       events: [{ e: 'zoneDown', zone: 'A', from: 40, to: 80 }, { e: 'dbDown', from: 60, to: 100 }, { e: 'cacheFlush', at: 90 }, { e: 'provOut', flavor: 'us-east-1', from: 100, to: 130 }],
       rules: [R99, { m: 'delivered', within: 30, min: 99 }], palette: ['app', 'lb', 'cache', 'db', 'replica', 'queue', 'worker', 'prov'], maxNodes: 11,
@@ -728,7 +728,7 @@
       lesson: 'Trước khi cải tiến, đo xem nút thắt ở đâu (CloudWatch, RDS Performance Insights, X-Ray). Thêm năng lực ở tầng không phải nút thắt chỉ tốn tiền. Ở đây nút thắt là lượt đọc vào CSDL: cache và replica giải quyết, rồi bớt EC2 thừa.',
       exam: 'Performance Insights cho thấy truy vấn và wait event tốn tải nhất. RDS Proxy gom kết nối (nhiều Lambda). Aurora tự mở rộng đọc bằng replica và reader endpoint.',
       hints: ['RDS nhận 500 đọc + 60 ghi × 2 = 620 việc/giây, nhiều hơn sức 400.', 'Cache trúng 50%: một nửa lượt đọc không còn xuống CSDL. Lượt trượt có thể đi sang Read Replica.', 'EC2 chỉ cần 500 + 90 = 590 việc/giây: hai c7g.xlarge, không cần ALB.'],
-      answer: [['a:app:tier=L,count=2', 'h:cache', 'r:replica:tier=M', 'd:db'], ['c>a', 'a>h', 'h>r', 'a>d']],
+      answer: [['l:lb', 'a:app:tier=L,count=2', 'h:cache', 'r:replica:tier=M', 'd:db'], ['c>l', 'l>a', 'a>h', 'h>r', 'a>d']],
       why: ['Cache nhận nửa lượt đọc, replica m7g nhận 250 lượt trượt, primary nhỏ chỉ lo 120 việc ghi.', 'Bỏ bốn c7g.xlarge thừa: hoá đơn từ $895 còn $395, độ trễ khoảng 50 ms.'],
     },
     {
@@ -740,7 +740,7 @@
       lesson: 'Cắt chi phí theo từng tầng: cache để bỏ CSDL lớn, cam kết (Savings Plans) cho tầng chạy đều, Spot cho việc chạy nền chịu được gián đoạn, bỏ máy thừa. Mỗi thay đổi phải giữ đúng yêu cầu chất lượng.',
       exam: 'SAP hay hỏi "most cost-effective while meeting requirements": cam kết cho baseline, Spot cho batch/worker có hàng đợi, serverless cho tải thất thường, cache/CDN để thu nhỏ tầng sau, lifecycle cho lưu trữ.',
       hints: ['EC2 cần 400 + 45 + 40 = 485 việc/giây: ba m7g.large là đủ, không cần ALB.', 'ElastiCache trúng 90%: RDS cỡ nhỏ là đủ.', 'EC2 cố định chuyển sang Savings Plans; worker chuyển sang Spot và thêm vài worker để gửi bù sau khi bị thu hồi.'],
-      answer: [['a:app:tier=M,count=3,buy=ri', 'h:cache', 'd:db', 'q:queue', 'w:worker:count=6,buy=spot', 'p:prov'], ['c>a', 'a>h', 'h>d', 'a>q', 'q>w', 'w>p']],
+      answer: [['l:lb', 'a:app:tier=M,count=3,buy=ri', 'h:cache', 'd:db', 'q:queue', 'w:worker:count=6,buy=spot', 'p:prov'], ['c>l', 'l>a', 'a>h', 'h>d', 'a>q', 'q>w', 'w>p']],
       why: ['Ba m7g.large Savings Plans $126, cache $20, RDS nhỏ $40, sáu worker Spot $27: tổng $233.', 'Sau 20 giây thu hồi, worker gửi bù với tốc độ tối đa của SES (120/giây) và kịp hạn một phút.'],
     },
     {
@@ -767,7 +767,7 @@
     },
     {
       id: 'sap-capstone', name: 'Capstone Professional', learn: 'Tổng hợp SAP', day: 65, t: 180,
-      story: 'Nền tảng thương mại điện tử của một tập đoàn: tải tăng gấp đôi, Spot bị thu hồi, AZ 1a mất, RDS primary hỏng, SES us-east-1 gián đoạn, cache bị xoá. Được mất tối đa 1,5% yêu cầu, hạn mức $1.000/giờ.',
+      story: 'Nền tảng thương mại điện tử của một tập đoàn: tải tăng gấp đôi, Spot bị thu hồi, mất một AZ, RDS primary hỏng, SES ở một Region gián đoạn, cache bị xoá. Được mất tối đa 1,5% yêu cầu, hạn mức $1.000/giờ.',
       traffic: { static: 3000, read: 400, write: 60, job: 60 }, hit: 0.9,
       events: [{ e: 'ramp', from: 30, to: 70, x: 2, hold: 150 }, { e: 'zoneDown', zone: 'A', from: 80, to: 120 }, { e: 'dbDown', from: 100, to: 140 }, { e: 'cacheFlush', at: 125 }, { e: 'spotReclaim', from: 60, to: 85 }, { e: 'provOut', flavor: 'us-east-1', from: 110, to: 140 }],
       rules: [{ m: 'answered', k: 'all', min: 98.5 }, { m: 'delivered', within: 45, min: 99 }, { m: 'cost', max: 1000 }],

@@ -21,6 +21,10 @@ Never commit or push; the caller does that. Do not touch files outside `web-app/
 
 - `web-app/game/sim.js`: the engine. `TYPES` (blocks, their capacity, cost, ports), `TIERS`, `PORTS` (which block may connect to which), the constants at the top (Auto Scaling warm-up, cold start, ECS, Route 53 health check...), `validate()` and `simulate()`. Numbers in the game are the engine's, not real AWS numbers.
 - `web-app/game/levels.js`: the levels, grouped with `ch(course, chapterVi, topicVi, [levels])`. At the end, the `STUDY` map builds each level's `study` list (the course days a player must study) from the blocks, settings and incidents its answer uses.
+- Engine rules that close common exploits (keep them in mind when you judge or design a level):
+  - AZ, Region and SES outages are run in **every** AZ / Region (`variants()` in `sim.js`) and scored on the worst case, so a design must survive whichever AZ or Region fails. Stories say "one AZ", not "AZ 1a".
+  - A level offers only the purchase options and the API Gateway cache that its own answer, trap or start design uses (`allowOf()`); Spot is offered only where a `spotReclaim` incident can take it away. Override with `allow: { buy: ['od', 'ri'], apigwCache: true }` on the level when the concept needs a wrong option on the menu.
+  - A fixed EC2 block with more than one instance needs an ALB in front.
 - `web-app/game/levels-en.js`: English text. `CH['vi chapter'] = [en name, en topic]`; `T[id] = {name, learn, story, lesson, exam, hints, why}`. `hints` and `why` must have as many items as the Vietnamese level.
 - `web-app/game/AUDIT.md`: the history of duplicate checks. `web-app/game/README.md`: the level table.
 - Course days: `web-app/syllabus.json` (CLF), `web-app/syllabus-<course>.json` (others). A level's `day` must be the day whose title teaches its concept.

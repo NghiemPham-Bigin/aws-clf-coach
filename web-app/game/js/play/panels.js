@@ -9,12 +9,12 @@ import { studyOf } from '../study.js';
 export const evText = e => ({
   spike: () => tr(`Giây ${e.from}–${e.to}: lưu lượng ×${e.x}`, `Seconds ${e.from}–${e.to}: traffic ×${e.x}`),
   ramp: () => tr(`Giây ${e.from}–${e.to}: lưu lượng tăng dần tới ×${e.x}, giữ tới giây ${e.hold}`, `Seconds ${e.from}–${e.to}: traffic ramps up to ×${e.x}, held until second ${e.hold}`),
-  zoneDown: () => tr(`Giây ${e.from}–${e.to}: ${ZONES[e.zone]} gián đoạn`, `Seconds ${e.from}–${e.to}: ${ZONES[e.zone]} is down`),
-  provOut: () => tr(`Giây ${e.from}–${e.to}: SES ${e.flavor} gián đoạn`, `Seconds ${e.from}–${e.to}: SES ${e.flavor} is down`),
+  zoneDown: () => tr(`Giây ${e.from}–${e.to}: một AZ gián đoạn (game thử cả AZ 1a và 1b, chấm theo trường hợp xấu hơn)`, `Seconds ${e.from}–${e.to}: one AZ is down (the game tries both AZ 1a and 1b and scores the worse case)`),
+  provOut: () => tr(`Giây ${e.from}–${e.to}: SES ở một Region gián đoạn (thử cả ${FLAVORS.join(' và ')}, chấm theo trường hợp xấu hơn)`, `Seconds ${e.from}–${e.to}: SES in one Region is down (the game tries both ${FLAVORS.join(' and ')} and scores the worse case)`),
   dbDown: () => tr(`Giây ${e.from}–${e.to}: RDS primary hỏng`, `Seconds ${e.from}–${e.to}: the RDS primary fails`),
   cacheFlush: () => tr(`Giây ${e.at}: ElastiCache khởi động lại, mất sạch cache`, `Second ${e.at}: ElastiCache restarts and loses the whole cache`),
   spotReclaim: () => tr(`Giây ${e.from}–${e.to}: AWS thu hồi mọi instance Spot`, `Seconds ${e.from}–${e.to}: AWS reclaims every Spot instance`),
-  regionDown: () => tr(`Giây ${e.from}–${e.to}: Region chính gián đoạn`, `Seconds ${e.from}–${e.to}: the primary Region is down`),
+  regionDown: () => tr(`Giây ${e.from}–${e.to}: Region chính gián đoạn (game cũng thử khi Region kia gián đoạn, chấm theo trường hợp xấu hơn)`, `Seconds ${e.from}–${e.to}: the primary Region is down (the game also tries the other Region and scores the worse case)`),
   bots: () => tr(`Giây ${e.from}–${e.to}: bot gửi thêm ${e.x - 1} lần số lượt đọc`, `Seconds ${e.from}–${e.to}: bots add ${e.x - 1}× the normal reads`),
 }[e.e]());
 
@@ -155,11 +155,12 @@ export const SetBody = {
           if (cnt) segs.push({k: 'count', l: n.type === 'replica' ? tr('Số replica', 'Replicas') : n.type === 'stream' ? tr('Số shard (1.000 bản ghi/giây mỗi shard)', 'Shards (1,000 records/s each)') : tr('Số instance', 'Instances'), cur: v.count || 1, opts: nums(1, cnt)});
         }
         if (n.type === 'app') segs.push({k: 'zone', l: 'Availability Zone', cur: v.zone || 'A', opts: [['A', ZONES.A], ['B', ZONES.B], ...(v.asg ? [['AB', ZONES.AB]] : [])]});
-        if (['app', 'worker', 'ecs'].includes(n.type)) segs.push({k: 'buy', l: tr('Cách mua', 'Purchase option'), cur: v.buy || 'od', opts: Object.entries(BUY).map(([k, b]) => [k, `${b.n}${b.f < 1 ? ' −' + Math.round((1 - b.f) * 100) + '%' : ''}`])});
+        const offer = TV.allowOf(L.value);
+        if (['app', 'worker', 'ecs'].includes(n.type) && (offer.buy.length > 1 || (v.buy || 'od') !== 'od')) segs.push({k: 'buy', l: tr('Cách mua', 'Purchase option'), cur: v.buy || 'od', opts: Object.entries(BUY).filter(([k]) => offer.buy.includes(k) || k === (v.buy || 'od')).map(([k, b]) => [k, `${b.n}${b.f < 1 ? ' −' + Math.round((1 - b.f) * 100) + '%' : ''}`])});
         if (n.type === 'lambda') segs.push({k: 'conc', l: tr('Giới hạn concurrency', 'Concurrency limit'), cur: v.conc || 1000, opts: CONC.map(c => [c, c === 5000 ? tr('5.000 (đã xin tăng)', '5,000 (quota raised)') : c.toLocaleString(LANG === 'en' ? 'en-US' : 'vi-VN')])});
         if (n.type === 'lambda') segs.push({k: 'mem', l: tr('Bộ nhớ (thêm bộ nhớ là thêm CPU)', 'Memory (more memory means more CPU)'), cur: v.mem || 1024, opts: Object.entries(TV.MEM).map(([m, x]) => [+m, `${m} MB · ${x.base} ms`])});
         if (n.type === 'lambda') segs.push({k: 'pc', l: tr('Provisioned concurrency (môi trường luôn ấm)', 'Provisioned concurrency (always-warm environments)'), cur: v.pc || 0, opts: TV.PC.map(c => [c, c ? `${c.toLocaleString(LANG === 'en' ? 'en-US' : 'vi-VN')} · $${Math.round(c * TV.PC_COST)}` : tr('Tắt', 'Off')])});
-        if (n.type === 'apigw') segs.push({k: 'cache', l: tr('Cache của stage', 'Stage cache'), cur: v.cache ? 'on' : 'off', opts: [['off', tr('Tắt', 'Off')], ['on', tr(`Bật · $${TV.APIGW_CACHE}`, `On · $${TV.APIGW_CACHE}`)]]});
+        if (n.type === 'apigw' && (offer.apigwCache || v.cache)) segs.push({k: 'cache', l: tr('Cache của stage', 'Stage cache'), cur: v.cache ? 'on' : 'off', opts: [['off', tr('Tắt', 'Off')], ['on', tr(`Bật · $${TV.APIGW_CACHE}`, `On · $${TV.APIGW_CACHE}`)]]});
         if (n.type === 'ddb') segs.push({k: 'mode', l: tr('Chế độ capacity', 'Capacity mode'), cur: v.mode || 'od', opts: [['od', tr('On-demand: theo lượt dùng', 'On-demand: pay per request')], ['prov', tr('Provisioned: capacity cố định', 'Provisioned: fixed capacity')]]});
         if (n.type === 'ddb' && v.mode === 'prov') segs.push({k: 'units', l: tr('Capacity (đơn vị đọc/ghi mỗi giây)', 'Capacity (read/write units per second)'), cur: v.units || 1000, opts: TV.DDB_PROV.map(u => [u, `${u.toLocaleString(LANG === 'en' ? 'en-US' : 'vi-VN')} · $${Math.round(u * TV.DDB_UNIT)}`])});
         if (n.type === 'cdn') segs.push({k: 'policy', l: 'Cache policy', cur: v.policy || 'opt', opts: [['opt', tr('CachingOptimized: giữ ảnh ở edge', 'CachingOptimized: keep images at the edge')], ['off', tr('CachingDisabled: mọi thứ về origin', 'CachingDisabled: everything goes to the origin')]]});

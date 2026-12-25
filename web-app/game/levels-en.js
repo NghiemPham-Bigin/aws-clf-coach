@@ -48,7 +48,7 @@
     },
     'clf-multi-az': {
       name: 'One AZ goes down', learn: 'Region & AZ',
-      story: 'At second 50, AZ ap-southeast-1a loses power for 30 seconds. Every instance in that AZ stops. Customers must still be able to book.',
+      story: 'At second 50, one AZ of ap-southeast-1 (1a or 1b) loses power for 30 seconds. Every instance in that AZ stops. Customers must still be able to book.',
       lesson: 'Every Region (such as ap-southeast-1, Singapore) has at least 3 Availability Zones. Each AZ is one or more data centers with separate power and networking. With instances in two AZs behind an ALB, when one AZ fails the other keeps serving.',
       exam: 'Region = a geographic area; AZ = an isolated data center within a Region; edge location = a CloudFront point near users. "High availability" → multiple AZs.',
       hints: ['When AZ 1a fails, every request moves to the instances in the remaining AZ.', 'Use two EC2 blocks, click each one to set AZ 1a and AZ 1b, then connect both through an ALB.', 'Each AZ must handle 135 units/second on its own.'],
@@ -68,7 +68,7 @@
       lesson: 'EC2 has several purchase options: On-Demand (per second, no commitment), Savings Plans or Reserved Instances (1–3 year commitment, up to ~72% cheaper), Spot (spare AWS capacity, up to 90% cheaper but can be reclaimed). Steady load all year means you should commit.',
       exam: 'Steady, long-term load → Reserved/Savings Plans. Short-term, must not be interrupted → On-Demand. Can tolerate interruption → Spot. Need dedicated physical servers for licensing → Dedicated Hosts.',
       hints: ['EC2 needs 300 + 45 = 345 units/second, RDS needs 300 + 60 = 360.', 'Even the cheapest On-Demand design is over $185.', 'Click the EC2 block and change Purchase option to Savings Plans (40% cheaper in the game).'],
-      why: ['Two m7g.large with Savings Plans: $140 × 0.6 = $84.', 'Add RDS at $100 and you get $184, under the $185 limit. The On-Demand version costs $240.'],
+      why: ['One c7g.xlarge (450 units/second) with Savings Plans: $130 × 0.6 = $78.', 'Add RDS at $100 and you get $178, under the $185 limit. The On-Demand version costs $230.'],
     },
     'clf-lambda': {
       name: 'Serverless: no servers to run', learn: 'Lambda + API Gateway',
@@ -136,7 +136,7 @@
     },
     'clf-region': {
       name: 'SES down in one Region', learn: 'Multiple Regions',
-      story: 'Right at rush hour, Amazon SES in us-east-1 has a 35-second outage. Confirmation emails must still reach customers.',
+      story: 'Right at rush hour, Amazon SES in one Region (us-east-1 or ap-southeast-1) has a 35-second outage. Confirmation emails must still reach customers.',
       lesson: 'Most AWS services run per Region, and Regions are independent of each other. An incident in one Region does not spread to another. Adding SES in a second Region as a fallback keeps the emails flowing.',
       exam: 'Choose a Region by: data compliance, latency to customers, service availability, price. Surviving the loss of a whole Region → a multi-Region architecture.',
       hints: ['A single SES is a single point of failure.', 'Add a second SES, click it and change its Region to ap-southeast-1.', 'Connect the workers to both through the mail port. Click the second wire and set its role to Fallback.'],
@@ -144,7 +144,7 @@
     },
     'clf-final': {
       name: 'Grand opening', learn: 'Well-Architected',
-      story: 'A chain of 20 branches opens. Traffic grows by half, AZ 1a loses power, SES us-east-1 goes down and ElastiCache restarts with an empty cache. The system has to stay standing.',
+      story: 'A chain of 20 branches opens. Traffic grows by half, one AZ loses power, SES in one Region goes down and ElastiCache restarts with an empty cache. The system has to stay standing.',
       lesson: 'The AWS Well-Architected Framework has 6 pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability. This level reviews Reliability (multiple AZs, Multi-AZ, a fallback Region), Performance (CloudFront, ElastiCache) and Cost.',
       exam: 'Learn the 6 pillar names with examples: "recover from failure automatically" → Reliability; "use the right resource types" → Performance Efficiency; "reduce environmental impact" → Sustainability.',
       hints: ['Handle one incident at a time: CloudFront for images, two AZs for EC2, a fallback SES for email.', 'When the cache is wiped, every read falls on RDS: RDS must be big enough for that moment.', 'At the peak, EC2 needs 360 + 90 + 45 = 495 units/second, and one AZ must be able to carry it all.'],
@@ -168,7 +168,7 @@
     },
     'saa-dr': {
       name: 'A disaster recovery plan', learn: 'DR, RTO, RPO',
-      story: 'Disaster drill: AZ 1a is lost, the RDS primary fails and SES us-east-1 goes down, almost at the same time. The boss asks: what are our RTO and RPO?',
+      story: 'Disaster drill: one AZ is lost, the RDS primary fails and SES in one Region goes down, almost at the same time. The boss asks: what are our RTO and RPO?',
       lesson: 'RTO = how long you may be down; RPO = how much data you may lose. Four DR strategies from cheap to expensive: Backup & Restore (hours), Pilot Light (tens of minutes), Warm Standby (minutes), Multi-site active-active (near 0).',
       exam: 'RTO/RPO in minutes at moderate cost → Warm Standby. Cheapest, hours are acceptable → Backup & Restore. Only the core (a replicated database) running in the other Region → Pilot Light.',
       hints: ['Each incident needs its own defense: two AZs, Multi-AZ, a fallback SES.', 'One AZ must carry 200 + 60 + 25 = 285 units/second on its own.'],
@@ -232,7 +232,7 @@
     },
     'saa-3tier-capstone': {
       name: 'Three-tier capstone', learn: 'Highly available 3-tier architecture',
-      story: 'A three-tier e-commerce system. Drill: AZ 1a is lost, ElastiCache restarts, the RDS primary fails. No more than 1% of requests may be lost.',
+      story: 'A three-tier e-commerce system. Drill: one AZ is lost, ElastiCache restarts, the RDS primary fails. No more than 1% of requests may be lost.',
       lesson: 'The standard three-tier architecture: a web tier (CloudFront + ALB), an app tier (an ASG across AZs, no state kept on instances), a data tier (RDS Multi-AZ + ElastiCache). Sessions live in ElastiCache or DynamoDB so any instance can serve any user.',
       exam: 'The app must be "stateless" so the ASG can add and remove instances freely. ALB sticky sessions are a workaround; storing sessions outside the instances is the right way.',
       hints: ['Three incidents, three defenses: two AZs (or an ASG in 1a + 1b), Multi-AZ, and an RDS large enough when the cache is empty.', 'When the cache is empty, RDS gets 300 reads + 100 writes.'],
@@ -240,7 +240,7 @@
     },
     'saa-black-friday': {
       name: 'Black Friday', learn: 'Everything together',
-      story: 'Black Friday: load rises to 3 times, AWS reclaims Spot, SES us-east-1 goes down, the cache is wiped. The budget still holds: $700/hour.',
+      story: 'Black Friday: load rises to 3 times, AWS reclaims Spot, SES in one Region goes down, the cache is wiped. The budget still holds: $700/hour.',
       lesson: 'SAA questions often combine several requirements: fault tolerant, scalable and cheap at once. Read the keywords carefully: "cost-effective", "least operational overhead", "highly available". Each keyword removes half of the answers.',
       exam: '"Least operational overhead" → choose managed/serverless services. "Most cost-effective" → Spot/Savings Plans/serverless in the right place. "Highly available" → multiple AZs.',
       hints: ['Images: CloudFront. Web: ALB + an On-Demand ASG as the base, optionally with Spot.', 'Email: SQS + workers + a fallback SES in another Region.', 'When the cache is wiped at the peak, RDS gets up to 600 reads + 180 writes.'],
@@ -280,7 +280,7 @@
     },
     'saa-static-stability': {
       name: 'Static stability', learn: 'Static stability',
-      story: 'The payment system may lose at most 0.5% of requests. At second 40, AZ 1a goes down for over a minute. The ASG needs 20 seconds to start replacements, and that is too long.',
+      story: 'The payment system may lose at most 0.5% of requests. At second 40, one AZ goes down for over a minute. The ASG needs 20 seconds to start replacements, and that is too long.',
       lesson: 'Static stability: each AZ already has enough capacity to carry the whole load when the other AZ is lost, so nothing has to start during the incident. It costs more, but there is no gap while waiting.',
       exam: '"No loss of capacity when one AZ fails" → pre-provision in each AZ (N+1), do not rely on scaling. A multi-AZ ASG heals itself, but there is a gap while new instances start.',
       hints: ['EC2 needs 450 + 45 = 495 units/second.', 'An ASG loses half its instances when AZ 1a fails and waits 20 seconds for replacements.', 'Use two fixed EC2 blocks in AZ 1a and 1b, each able to handle 495 units/second on its own.'],
@@ -336,7 +336,7 @@
     },
     'dva-capstone': {
       name: 'Capstone: a complete serverless app', learn: 'DVA serverless architecture',
-      story: 'A SPA on S3 + CloudFront, a Lambda API, data in DynamoDB, email through SQS. Load grows fourfold when sales open, then SES us-east-1 goes down. Only 0.5% of requests may be lost.',
+      story: 'A SPA on S3 + CloudFront, a Lambda API, data in DynamoDB, email through SQS. Load grows fourfold when sales open, then SES in one Region goes down. Only 0.5% of requests may be lost.',
       lesson: 'The whole app can be described in one AWS SAM (or CDK) template: functions, API, tables, queues and least-privilege IAM for each function. Test with sam local, deploy with sam deploy, and release new versions safely with aliases and traffic shifting.',
       exam: 'SAM: Transform AWS::Serverless-2016-10-31, AWS::Serverless::Function/Api/SimpleTable, policy templates such as DynamoDBCrudPolicy. sam build → sam deploy --guided. DeploymentPreference: Canary10Percent5Minutes, Linear, AllAtOnce.',
       hints: ['Images through CloudFront (file), the API through the miss port to API Gateway.', 'At the peak, Lambda must do (200 + 60 + 15) × 4 = 1,100 units/second: a 1,000 quota is not enough.', 'Email: Lambda → SQS → 5 workers → SES, plus SES ap-southeast-1 as the fallback.'],
@@ -344,7 +344,7 @@
     },
     'soa-game-day': {
       name: 'Game day', learn: 'Chaos engineering',
-      story: 'The operations team runs a game day with AWS Fault Injection Service: AZ 1a is lost, the RDS primary fails, the cache is wiped, then SES us-east-1 goes down. Goal: lose no more than 1% of requests.',
+      story: 'The operations team runs a game day with AWS Fault Injection Service: one AZ is lost, the RDS primary fails, the cache is wiped, then SES in one Region goes down. Goal: lose no more than 1% of requests.',
       lesson: 'AWS Fault Injection Service (FIS) runs controlled experiments: stop instances, disrupt an AZ, fail over RDS, with a CloudWatch alarm as the stop condition. A game day shows weak spots before a real incident does.',
       exam: 'FIS: experiment templates (actions, targets, stop conditions). Use it with CloudWatch alarms and SSM runbooks. Resilience Hub assesses an application against its RTO/RPO and suggests improvements.',
       hints: ['Each AZ must handle 300 + 60 + 20 = 380 units/second when the other AZ is down.', 'RDS needs Multi-AZ, and enough size when the cache is wiped: 300 reads + 80.', 'Email: two workers cover 40 emails/second, plus a fallback SES.'],
@@ -368,7 +368,7 @@
     },
     'sap-capstone': {
       name: 'Professional capstone', learn: 'SAP review',
-      story: 'A group\'s e-commerce platform: load doubles, Spot is reclaimed, AZ 1a is lost, the RDS primary fails, SES us-east-1 goes down and the cache is wiped. At most 1.5% of requests may be lost, limit $1,000/hour.',
+      story: 'A group\'s e-commerce platform: load doubles, Spot is reclaimed, one AZ is lost, the RDS primary fails, SES in one Region goes down and the cache is wiped. At most 1.5% of requests may be lost, limit $1,000/hour.',
       lesson: 'A Professional question asks you to balance several goals at once: fault tolerance at every tier, enough performance at the peak and a reasonable cost. Every choice has trade-offs; pick the option that meets every requirement with the least complexity.',
       exam: 'For long questions: find the hard requirements (RTO/RPO, compliance, budget), drop the options that break them, then compare operational complexity. "Least operational overhead" usually wins when the other options also meet the requirements.',
       hints: ['CloudFront for the 3,000 image requests. Two c7g.xlarge per AZ on Savings Plans for the web tier.', 'An m7g Multi-AZ RDS, with cache misses going to two m7g replicas.', 'Email: 2 On-Demand workers + 4 Spot workers, both groups with a fallback SES in ap-southeast-1.'],

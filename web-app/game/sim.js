@@ -13,7 +13,7 @@
     client: { name: tr('Người dùng', 'Users'), base: 0 },
     cdn: { name: 'CloudFront', full: 'Amazon CloudFront', base: 15, cap: 30000, cost: 25, desc: tr('CDN của AWS. Trả ảnh và trang tĩnh (lưu trong S3) từ edge location gần người dùng. Yêu cầu khác đi về origin qua cổng miss.', 'The AWS CDN. Serves images and static pages (stored in S3) from edge locations near users. Other requests go to the origin through the miss port.') },
     lb: { name: 'ALB', full: 'Application Load Balancer', base: 2, cap: 6000, cost: 15, desc: tr('Elastic Load Balancing. Chia yêu cầu cho các EC2 hoặc Lambda còn khoẻ (health check) và bỏ qua AZ đang gián đoạn.', 'Elastic Load Balancing. Spreads requests over healthy EC2 instances or Lambda (health checks) and skips an AZ that is down.') },
-    apigw: { name: 'API Gateway', full: 'Amazon API Gateway', base: 10, cap: 10000, cost: 0, usage: 0.05, desc: tr('Cửa vào REST/HTTP API được quản lý, thường đặt trước Lambda. Không có máy để quản lý, trả tiền theo số request. Bật cache trên stage để trả lượt đọc lặp lại ngay tại API Gateway.', 'A managed front door for REST/HTTP APIs, usually placed before Lambda. No servers to manage, billed per request. Turn on stage caching to answer repeated reads at API Gateway itself.') },
+    apigw: { name: 'API Gateway', full: 'Amazon API Gateway', base: 10, cap: 10000, cost: 0, usage: 0.05, desc: tr('Cửa vào REST/HTTP API được quản lý, thường đặt trước Lambda. Không có máy để quản lý, trả tiền theo số request. Ở màn có dạy, bật cache trên stage để trả lượt đọc lặp lại ngay tại API Gateway.', 'A managed front door for REST/HTTP APIs, usually placed before Lambda. No servers to manage, billed per request. In the level that teaches it, turn on stage caching to answer repeated reads at API Gateway itself.') },
     app: { name: 'EC2', full: 'Amazon EC2', base: 40, max: 3, desc: tr('Máy chủ ảo. Chọn instance type, AZ và cách mua. Bật Auto Scaling để số instance tự tăng giảm theo tải.', 'Virtual servers. Choose the instance type, AZ and purchase option. Turn on Auto Scaling so the instance count follows the load.') },
     lambda: { name: 'Lambda', full: 'AWS Lambda', base: 25, cost: 0, usage: 0.5, desc: tr('Chạy code không cần quản lý máy chủ. Tự co giãn tới giới hạn concurrency, chạy sẵn trên nhiều AZ, trả tiền theo lượng việc thực làm. Chỉnh được bộ nhớ và provisioned concurrency. Nối từ SQS thì Lambda đọc hàng đợi thay cho worker.', 'Runs code without managing servers. Scales up to its concurrency limit, already runs across several AZs, billed by the work actually done. Memory and provisioned concurrency can be set. Wired from SQS, it reads the queue instead of workers.') },
     cache: { name: 'ElastiCache', full: 'Amazon ElastiCache', base: 2, desc: tr('Bộ nhớ đệm trong RAM (Redis OSS / Valkey). Trả lời lượt đọc lặp lại trong 2 ms; lượt trượt và lượt ghi đi xuống CSDL.', 'In-memory cache (Redis OSS / Valkey). Answers repeated reads in 2 ms; misses and writes go on to the database.') },
@@ -94,6 +94,19 @@
     return { nodes, edges: edges.map(e => { const [a, b] = e.replace('!', '').split('>'); return { a, b, fb: e.endsWith('!') }; }) };
   }
 
+  // Cách mua và cache API Gateway mà màn cho dùng: lấy từ đáp án, bẫy, thiết kế ban đầu (hoặc l.allow).
+  // Spot chỉ có ở màn có sự cố thu hồi Spot, để Spot luôn đi kèm rủi ro như trên AWS thật.
+  function allowOf(level) {
+    if (level._allow) return level._allow;
+    const specs = [level.answer, level.trap && level.trap.d, level.start].filter(Boolean).flatMap(x => x[0]);
+    const buy = new Set(['od']); let apigwCache = false;
+    for (const sp of specs) { const m = /buy=(\w+)/.exec(sp); if (m) buy.add(m[1]); if (/:apigw:.*cache=true/.test(sp)) apigwCache = true; }
+    if ((level.events || []).some(e => e.e === 'spotReclaim')) buy.add('spot');
+    const a = { buy: Object.keys(BUY).filter(k => buy.has(k)), apigwCache, ...(level.allow || {}) };
+    Object.defineProperty(level, '_allow', { value: a, enumerable: false, configurable: true });
+    return a;
+  }
+
   const isAsg = n => (n.type === 'app' && !!(n.s && n.s.asg)) || n.type === 'ecs';
   const zoneOf = n => n.type === 'ecs' ? 'AB' : (n.s && n.s.zone) || 'A';
   const count = n => { const s = n.s || {}; if (isAsg(n)) return n._act != null ? n._act : (s.min || 1); return s.count || 1; };
@@ -140,6 +153,12 @@
     if (d.nodes.length - 1 > level.maxNodes) errs.push(tr(`Màn này cho tối đa ${level.maxNodes} khối.`, `This level allows at most ${level.maxNodes} blocks.`));
     if (level.palette) for (const n of d.nodes) if (n.type !== 'client' && !level.palette.includes(n.type)) errs.push(tr(`Màn này không có ${TYPES[n.type].name}.`, `${TYPES[n.type].name} is not available in this level.`));
     if (level.tiers) for (const n of d.nodes) { const ok = level.tiers[n.type]; if (ok && !ok.includes((n.s && n.s.tier) || 'S')) errs.push(tr(`Màn này chỉ có ${TYPES[n.type].name} ${ok.map(k => TIERS[n.type][k].n).join(', ')}.`, `This level only offers ${TYPES[n.type].name} ${ok.map(k => TIERS[n.type][k].n).join(', ')}.`)); }
+    const ok = allowOf(level);
+    for (const n of d.nodes) {
+      const s = n.s || {};
+      if (['app', 'worker', 'ecs'].includes(n.type) && !ok.buy.includes(s.buy || 'od')) errs.push(tr(`Màn này chỉ cho mua EC2 theo ${ok.buy.map(k => BUY[k].n).join(', ')}.`, `This level only offers ${ok.buy.map(k => BUY[k].n).join(', ')} for compute.`));
+      if (n.type === 'apigw' && s.cache && !ok.apigwCache) errs.push(tr('Màn này không bật được cache của API Gateway: phản hồi là dữ liệu riêng của từng người dùng.', 'API Gateway caching is not available in this level: every response is specific to one user.'));
+    }
     for (const e of d.edges) {
       const a = by[e.a], b = by[e.b];
       if (!a || !b) continue;
@@ -164,6 +183,7 @@
       } else {
         const mx = TYPES[n.type].max;
         if (mx && (s.count || 1) > mx) errs.push(tr(`${TYPES[n.type].name}: tối đa ${mx} instance mỗi khối${n.type === 'app' ? ' (bật Auto Scaling để có nhiều hơn)' : ''}.`, `${TYPES[n.type].name}: at most ${mx} instances per block${n.type === 'app' ? ' (turn on Auto Scaling for more)' : ''}.`));
+        if (n.type === 'app' && (s.count || 1) > 1 && ins(n.id).some(x => x.type !== 'lb')) errs.push(tr('Nhiều EC2 cần ALB phía trước để chia tải và health check. Không có ALB, người dùng chỉ vào được một instance.', 'Several EC2 instances need an ALB in front to spread load and run health checks. Without one, users reach only one instance.'));
         if (n.type === 'app' && s.zone === 'AB') errs.push(tr('Một nhóm EC2 cố định chỉ nằm ở một AZ. Muốn trải trên hai AZ, bật Auto Scaling hoặc dùng hai khối EC2.', 'A fixed EC2 group lives in one AZ. To span two AZs, turn on Auto Scaling or use two EC2 blocks.'));
       }
     }
@@ -171,7 +191,30 @@
   }
 
   // Mô phỏng. Trả về chuỗi thời gian và kết quả chấm.
+  // Sự cố AZ, Region và SES có thể rơi vào bất kỳ AZ / Region nào: chạy mọi trường hợp, chấm theo trường hợp xấu nhất.
+  function variants(level) {
+    const ev = level.events || [];
+    let out = [{ ev, flip: false, tag: '' }];
+    const fork = (has, alts) => { if (!has) return; out = out.flatMap(v => alts.map(f => f(v))); };
+    fork(ev.some(e => e.e === 'zoneDown'), ['A', 'B'].map(z => v => ({ ...v, ev: v.ev.map(e => e.e === 'zoneDown' ? { ...e, zone: z } : e), tag: v.tag + ' ' + ZONES[z] })));
+    fork(ev.some(e => e.e === 'provOut'), FLAVORS.map(f => v => ({ ...v, ev: v.ev.map(e => e.e === 'provOut' ? { ...e, flavor: f } : e), tag: v.tag + ' SES ' + f })));
+    fork(ev.some(e => e.e === 'regionDown'), [false, true].map(x => v => ({ ...v, flip: x, tag: v.tag + (x ? ' R2' : ' R1') })));
+    return out;
+  }
   function simulate(level, d) {
+    const vs = variants(level);
+    if (vs.length === 1) return simulate1(level, d);
+    let worst = null;
+    for (const v of vs) {
+      const o = simulate1({ ...level, events: v.ev, _flipRegion: v.flip }, JSON.parse(JSON.stringify(d)));
+      o.res.events = v.ev; o.res.variant = v.tag.trim();
+      const lost = o.res.lost.reduce((a, x) => a + x.v, 0);
+      const key = [o.res.pass ? 1 : 0, o.res.stars, -lost];
+      if (!worst || key[0] < worst.key[0] || (key[0] === worst.key[0] && (key[1] < worst.key[1] || (key[1] === worst.key[1] && key[2] < worst.key[2])))) worst = { o, key };
+    }
+    return worst.o;
+  }
+  function simulate1(level, d) {
     const T = level.t;
     const by = Object.fromEntries(d.nodes.map(n => [n.id, n]));
     const kids = {}, par = {}; d.nodes.forEach(n => { kids[n.id] = []; par[n.id] = []; });
@@ -198,7 +241,8 @@
     const dnsNode = d.nodes.find(n => n.type === 'dns');
     if (dnsNode && kids[dnsNode.id].length) {
       const ch = kids[dnsNode.id];
-      const first = ch.find(c => !c.fb) || ch[0], other = ch.find(c => c !== first);
+      let first = ch.find(c => !c.fb) || ch[0], other = ch.find(c => c !== first);
+      if (level._flipRegion && other) [first, other] = [other, first];
       const reach = start => { const seen = new Set(), st = [start.id]; while (st.length) { const id = st.pop(); if (seen.has(id)) continue; seen.add(id); kids[id].forEach(c => st.push(c.n.id)); } return seen; };
       const r1 = reach(first.n), r2 = other ? reach(other.n) : new Set();
       for (const id of r1) if (!r2.has(id) || !['ddb', 'aurora', 'prov', 'cdn'].includes(by[id].type)) region1.add(id);
@@ -557,7 +601,8 @@
   function addLevels(list) {
     for (const l of list) {
       if (!l.budget) {
-        const c = simulate({ ...l, budget: null }, answerDesign(l)).res.cost;
+        // chi phí đáp án trong trường hợp đắt nhất (ASG có thể chạy nhiều instance hơn khi sự cố rơi vào AZ / Region khác)
+        const c = Math.max(...variants(l).map(v => simulate1({ ...l, budget: null, events: v.ev, _flipRegion: v.flip }, answerDesign(l)).res.cost));
         l.budget = [Math.ceil(c * 1.25 / 5) * 5, c];
       }
       LEVELS.push(l);
@@ -574,6 +619,6 @@
   }
 
   const api = { LANG, tr, addText, KINDS, KNAME, TYPES, TIERS, BUY, ZONES, FLAVORS, CONC, ASG, ECS_WARM, PC, PC_COST, MEM, DDB_PROV, DDB_UNIT, CONN, ESM, APIGW_CACHE, DETECT, ALLOWED, PORTS, portFor, ORDER, LEVELS, COMPUTE, STORE, RDBMS,
-    capOf, costOf, usageOf, zoneOf, totalCost, usageBased, isAsg, validate, simulate, ruleText, answerDesign, addLevels };
+    capOf, costOf, usageOf, zoneOf, totalCost, usageBased, isAsg, validate, simulate, ruleText, answerDesign, addLevels, allowOf, variants };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TV = api;
 })(this);
