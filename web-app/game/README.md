@@ -13,11 +13,11 @@ Blocks use the official **AWS Architecture Icons** (release 01/30/2026, from the
 
 | Course | Levels | Chapters |
 |---|---|---|
-| CLF-C02 | 24 | EC2 · ELB · Region/AZ → Auto Scaling, EC2 pricing, serverless → S3/CloudFront, RDS, ElastiCache → SQS, Spot, multi-Region, Well-Architected → saving money (S3 website, Aurora) → running without interruption (cold cache, Service Quotas, Route 53 failover) → containers, messaging and security (Fargate, SNS fan-out, WAF & Shield) |
-| SAA-C03 | 21 | Resilient (+ warm standby in a second Region, multi-Region serverless active/active) → High-performing (+ provisioned concurrency, Kinesis, caching for DynamoDB) → Auto Scaling deep dive (+ Fargate vs EC2 scaling speed) → Cost-optimized (+ WAF against denial of wallet) → advanced resilience → advanced cost (baseline commitments, Aurora Serverless v2) → Scenario mastery (capstones) |
-| DVA-C02 | 7 | Serverless for developers: ALB or API Gateway, API Gateway caching, Lambda memory and CPU, SQS event source mapping, DynamoDB provisioned capacity, troubleshooting throttling (429), SAM capstone |
-| SOA-C03 | 4 | Day-to-day operations: RDS Proxy for Lambda connections, CloudFront cache policy, FIS game day, fixing a Route 53 failover configuration |
-| SAP-C02 | 6 | Improving existing systems: finding the bottleneck, cutting cost, replatforming onto Fargate and Aurora, refactoring to event-driven serverless, multi-site active-active, Professional capstone |
+| CLF-C02 | 50 | Your first servers in the cloud → Scale and pay for what you use → Storage, databases and delivery → Decoupling, Spot and multiple Regions → Saving money in the cloud → Running without interruption → Containers, messaging and security → Scaling and long-term commitments → Serverless and real-time data → Designing for failure → Optimizing cost and performance → Capstones and mock exams |
+| SAA-C03 | 50 | Resilient design → High performance → Smart scaling → Edge and protection → Resilient, fast databases → Decoupling the tiers → Serverless deep dive → Cost optimization → Advanced resilience → Advanced cost optimization → Exam-style scenarios → Domain practice |
+| DVA-C02 | 50 | Lambda: invocation and performance → API Gateway: the front door → DynamoDB for developers → S3 and CloudFront for developers → Queues and events → Streaming with Kinesis → Caching for applications → Containers on ECS and Fargate → SAM and a complete serverless app → Elastic Beanstalk → Weekly reviews → Relational databases for developers → Troubleshooting and optimization → Domain reviews and mock exams |
+| SOA-C03 | 50 | Day-to-day operations → Monitoring & performance → EC2, ELB & Auto Scaling → Databases, backup & DR → Containers, serverless & cost → Security, networking & CDN → Domain practice → Mock exams |
+| SAP-C02 | 50 | Organizations with many accounts → Event-driven new solutions → Data for new solutions → Multi-Region disaster recovery → Improving existing systems → Migration & modernization → Professional long scenarios → Mock exams & weak areas |
 
 Each level (`levels.js`) has a story, the lesson it teaches (`lesson`), an exam tip (`exam`), the related course day (`day`, linked to `../index.html#day-N` or `#saa-day-N`), tiered hints, a reference answer with the reasons, and often a `trap`: the design a learner tends to try first, which must fail or earn fewer stars. Star budgets come from the answer's cost (3★ = the answer, 2★ = up to 25% more).
 
@@ -46,7 +46,7 @@ cd web-app && python3 -m http.server 8765   # then open http://localhost:8765/ga
 
 ```bash
 node web-app/game/test/check-levels.js       # every answer passes with 3 stars, traps fail, start designs fail, English text complete, study days exist
-node web-app/game/test/check-duplicates.js   # no two levels share an answer signature or a concept (--list prints them)
+node web-app/game/test/check-duplicates.js   # within each certification, no two answers use the same block types and counts, no repeated concept (--course, --list)
 node web-app/game/test/probe.js <id> [trap|start|'<json design>']   # simulate any design on a level (--file draft.js for a draft level)
 node web-app/game/test/play-browser.js       # play every level in Chromium through the UI (--lang, --only, --shots, --design)
 node web-app/game/test/find-cheaper.js       # search for a design cheaper than each reference (--depth2 for two changes in a row)

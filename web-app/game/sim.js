@@ -293,7 +293,7 @@
       for (const n of asgs) {
         n._pend = n._pend.filter(r => { if (r <= t) { n._act++; return false; } return true; });
         if (zoneOf(n) === 'AB') for (const e of ev) if (e.e === 'zoneDown' && e.from === t) {
-          const lost = Math.floor(n._act / 2); n._act -= lost;
+          const lost = n._act === 1 ? 1 : Math.floor(n._act / 2); n._act -= lost;   // ASG chỉ một instance thì instance đó nằm ở AZ bị sự cố
           for (let i = 0; i < lost; i++) n._pend.push(t + (n.type === 'ecs' ? ECS_WARM : ASG.warm));
         }
       }

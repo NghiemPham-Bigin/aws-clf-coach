@@ -197,3 +197,14 @@ Agent còn tìm ra 3 lỗ hổng engine mà dữ liệu màn không chặn đư�
 Chỉnh thêm màn: saa-baseline-ri (viết lại: tải đông gấp 3,5, chỉ m7g.large, đáp án là một ASG min 3, max 6 mua Savings Plans, $358), saa-provisioned-conc (độ trễ ≤ 45 ms để cần 1.000 provisioned concurrency), saa-waf-api (bỏ ElastiCache khỏi bảng khối), sap-active-active (chỉ m7g.large, trả lời ≥ 96,5%), sap-capstone (worker nền Savings Plans + 3 Spot, $709).
 Bộ tìm thiết kế rẻ hơn (đổi cỡ, số lượng, min/max, cách mua, bỏ từng khối, thêm khối, hai bước liền) không còn tìm được thiết kế nào rẻ hơn đáp án ở cả 62 màn.
 
+## 2026-12-25: mỗi chứng chỉ 50 màn
+
+Theo yêu cầu: mỗi khoá có ít nhất 50 màn, và **trong một chứng chỉ, không hai màn nào có đáp án cùng loại khối và cùng số khối** (cỡ, số instance và cài đặt không tính). `test/check-duplicates.js` kiểm luật này theo từng khoá.
+
+- Màn của mỗi khoá được tách ra `levels/<khoá>.js` và `levels/<khoá>-en.js` (kèm bản đồ STUDY của khoá); `levels.js` và `levels-en.js` chỉ gom lại. Năm subagent `aws-solution-engineer` làm song song, mỗi agent một khoá.
+- Trước khi thêm màn, đã thiết kế lại 7 nhóm màn trùng theo luật mới (CLF 3, SAA 3, DVA 1).
+- Kết quả: **250 màn** (CLF 50, SAA 50, DVA 50, SOA 50, SAP 50), mỗi khoá 50 bộ khối khác nhau, không trùng chủ đề `learn`.
+- Engine: Auto Scaling group / ECS chỉ một instance trải hai AZ giờ mất instance đó khi một AZ gián đoạn (trước đây `floor(1/2) = 0` nên không mất gì).
+- Đã chạy: `check-levels.js` (vi, en) cho mọi màn, `check-duplicates.js`, `find-cheaper.js --depth2` cho từng khoá (không còn thiết kế rẻ hơn đáp án), `play-browser.js` cả 250 màn bằng tiếng Anh (sáng) và tiếng Việt (tối): đều 3★, không lỗi.
+- Còn giới hạn: engine chỉ có 20 loại khối, nên một số kiến thức (VPC/NAT, Direct Connect, CloudFormation, SQS DLQ, định tuyến ALB theo đường dẫn, mixed instances) chưa có màn; các agent đã ghi đề xuất thêm khối. 5 màn thi thử của SOA chỉ có thiết kế ban đầu bị hỏng, chưa có bẫy riêng.
+
