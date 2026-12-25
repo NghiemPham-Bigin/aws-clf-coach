@@ -187,3 +187,13 @@ và `play-browser.js` đều qua.
   sap-capstone có thiết kế ASG Savings Plans $667. Đề xuất chỉ giảm giá cho phần `min`.
 - Khối Aurora nói có reader nhưng không tính tiền reader. Đề xuất tính thêm reader.
 - Mô tả khối ElastiCache trong `sim.js` ("lượt trượt và lượt ghi đi xuống CSDL") nên nói: ứng dụng hỏi CSDL khi trượt và khi ghi.
+
+### Bổ sung sau khi sửa từng màn
+
+Agent còn tìm ra 3 lỗ hổng engine mà dữ liệu màn không chặn được; đã sửa trong `sim.js`:
+- **DynamoDB provisioned và bộ nhớ Lambda** chỉ có ở màn mà đáp án, bẫy hoặc thiết kế ban đầu dùng (`allowOf()`), giống cách mua EC2.
+- **Savings Plans trên Auto Scaling group / ECS** chỉ giảm giá phần `min` (phần cam kết); instance thêm lúc đông tính giá On-Demand, như Savings Plans thật (cam kết số tiền mỗi giờ).
+
+Chỉnh thêm màn: saa-baseline-ri (viết lại: tải đông gấp 3,5, chỉ m7g.large, đáp án là một ASG min 3, max 6 mua Savings Plans, $358), saa-provisioned-conc (độ trễ ≤ 45 ms để cần 1.000 provisioned concurrency), saa-waf-api (bỏ ElastiCache khỏi bảng khối), sap-active-active (chỉ m7g.large, trả lời ≥ 96,5%), sap-capstone (worker nền Savings Plans + 3 Spot, $709).
+Bộ tìm thiết kế rẻ hơn (đổi cỡ, số lượng, min/max, cách mua, bỏ từng khối, thêm khối, hai bước liền) không còn tìm được thiết kế nào rẻ hơn đáp án ở cả 62 màn.
+

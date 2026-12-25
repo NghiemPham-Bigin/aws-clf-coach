@@ -99,10 +99,15 @@
   function allowOf(level) {
     if (level._allow) return level._allow;
     const specs = [level.answer, level.trap && level.trap.d, level.start].filter(Boolean).flatMap(x => x[0]);
-    const buy = new Set(['od']); let apigwCache = false;
-    for (const sp of specs) { const m = /buy=(\w+)/.exec(sp); if (m) buy.add(m[1]); if (/:apigw:.*cache=true/.test(sp)) apigwCache = true; }
+    const buy = new Set(['od']), mem = new Set([1024]); let apigwCache = false, ddbProv = false;
+    for (const sp of specs) {
+      const m = /buy=(\w+)/.exec(sp); if (m) buy.add(m[1]);
+      const k = /:lambda:.*mem=(\d+)/.exec(sp); if (k) mem.add(+k[1]);
+      if (/:apigw:.*cache=true/.test(sp)) apigwCache = true;
+      if (/:ddb:.*mode=prov/.test(sp)) ddbProv = true;
+    }
     if ((level.events || []).some(e => e.e === 'spotReclaim')) buy.add('spot');
-    const a = { buy: Object.keys(BUY).filter(k => buy.has(k)), apigwCache, ...(level.allow || {}) };
+    const a = { buy: Object.keys(BUY).filter(k => buy.has(k)), mem: Object.keys(MEM).map(Number).filter(m => mem.has(m)), apigwCache, ddbProv, ...(level.allow || {}) };
     Object.defineProperty(level, '_allow', { value: a, enumerable: false, configurable: true });
     return a;
   }
@@ -157,6 +162,8 @@
     for (const n of d.nodes) {
       const s = n.s || {};
       if (['app', 'worker', 'ecs'].includes(n.type) && !ok.buy.includes(s.buy || 'od')) errs.push(tr(`Màn này chỉ cho mua EC2 theo ${ok.buy.map(k => BUY[k].n).join(', ')}.`, `This level only offers ${ok.buy.map(k => BUY[k].n).join(', ')} for compute.`));
+      if (n.type === 'ddb' && s.mode === 'prov' && !ok.ddbProv) errs.push(tr('Màn này chỉ có DynamoDB on-demand: lưu lượng khó đoán nên không đặt trước capacity được.', 'This level only offers DynamoDB on-demand: traffic is unpredictable, so capacity cannot be planned ahead.'));
+      if (n.type === 'lambda' && !ok.mem.includes(+(s.mem || 1024))) errs.push(tr(`Màn này chỉ cho Lambda ${ok.mem.join(' / ')} MB.`, `This level only offers Lambda with ${ok.mem.join(' / ')} MB.`));
       if (n.type === 'apigw' && s.cache && !ok.apigwCache) errs.push(tr('Màn này không bật được cache của API Gateway: phản hồi là dữ liệu riêng của từng người dùng.', 'API Gateway caching is not available in this level: every response is specific to one user.'));
     }
     for (const e of d.edges) {
@@ -555,7 +562,8 @@
     // chi phí thật: phần cố định + phần theo lượng dùng (Lambda, API Gateway, DynamoDB, Aurora, Auto Scaling)
     const bill = {};
     for (const n of d.nodes) {
-      if (isAsg(n)) bill[n.id] = Math.round((n.type === 'ecs' ? TYPES.ecs.cost : tierOf(n).cost) * buyF(n) * n._sum / T);
+      if (isAsg(n)) { const unit = n.type === 'ecs' ? TYPES.ecs.cost : tierOf(n).cost, avg = n._sum / T, base = n.s.min || 1;
+        bill[n.id] = Math.round(n.s.buy === 'ri' ? unit * (BUY.ri.f * base + Math.max(0, avg - base)) : unit * buyF(n) * avg); }
       else if (usageOf(n)) bill[n.id] = Math.round(usageOf(n) * (used[n.id] || 0) / T) + costOf(n);
       else bill[n.id] = costOf(n);
       delete n._conn;

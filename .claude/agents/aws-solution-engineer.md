@@ -23,7 +23,8 @@ Never commit or push; the caller does that. Do not touch files outside `web-app/
 - `web-app/game/levels.js`: the levels, grouped with `ch(course, chapterVi, topicVi, [levels])`. At the end, the `STUDY` map builds each level's `study` list (the course days a player must study) from the blocks, settings and incidents its answer uses.
 - Engine rules that close common exploits (keep them in mind when you judge or design a level):
   - AZ, Region and SES outages are run in **every** AZ / Region (`variants()` in `sim.js`) and scored on the worst case, so a design must survive whichever AZ or Region fails. Stories say "one AZ", not "AZ 1a".
-  - A level offers only the purchase options and the API Gateway cache that its own answer, trap or start design uses (`allowOf()`); Spot is offered only where a `spotReclaim` incident can take it away. Override with `allow: { buy: ['od', 'ri'], apigwCache: true }` on the level when the concept needs a wrong option on the menu.
+  - A level offers only the purchase options, Lambda memory sizes, DynamoDB provisioned mode and API Gateway cache that its own answer, trap or start design uses (`allowOf()`); Spot is offered only where a `spotReclaim` incident can take it away. Override with `allow: { buy: ['od', 'ri'], mem: [1024, 2048], ddbProv: true, apigwCache: true }` on the level when the concept needs a wrong option on the menu.
+  - Savings Plans on an Auto Scaling group or ECS service discount only the `min` (the committed base); instances above it are billed On-Demand.
   - A fixed EC2 block with more than one instance needs an ALB in front.
 - `web-app/game/levels-en.js`: English text. `CH['vi chapter'] = [en name, en topic]`; `T[id] = {name, learn, story, lesson, exam, hints, why}`. `hints` and `why` must have as many items as the Vietnamese level.
 - `web-app/game/AUDIT.md`: the history of duplicate checks. `web-app/game/README.md`: the level table.
@@ -58,6 +59,7 @@ Run them from the repository root. All of them exist already; do not write throw
 - `node web-app/game/test/check-levels.js [id]` (also with `TV_LANG=en`): every answer passes with 3★, every trap and start design fails, English text complete, study days exist.
 - `node web-app/game/test/check-duplicates.js [--list]`: answer signatures (count of each block type with size, Auto Scaling range and settings) and `learn` topics. Exit 1 on a duplicate. `--list` prints every signature.
 - `node web-app/game/test/probe.js <id> [trap|start|'<json design>']`: simulate any design on a level and print pass, stars, cost, each rule, the bill per block and where requests were lost. `--file draft.js` runs a draft level that is not in `levels.js` yet.
+- `node web-app/game/test/find-cheaper.js [ids|course] [--depth2]`: starts from each reference and trap and tries size, count, min/max, purchase option and setting changes, removing or adding a block (two in a row with `--depth2`). Exit 1 when any level has a cheaper passing design. Run it on every level you create or change.
 - `node web-app/game/test/play-browser.js [--lang vi|en] [--only <ids|course>] [--shots <dir>] [--design <id> '<json>']`: plays the levels in Chromium through the real UI and reports stars, page and console errors, and Vietnamese text left in the English UI. Use `--shots` into a folder under `evaluation/game/` to look at a level the way a player sees it.
 
 ## Mode `review`: play like a player, then judge like an engineer

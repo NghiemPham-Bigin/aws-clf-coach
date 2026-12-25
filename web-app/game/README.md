@@ -27,7 +27,7 @@ No two levels share an answer (counted per service, size, Auto Scaling range and
 
 ## AWS mechanics in the simulator (`sim.js`)
 
-- **EC2**: instance types (t3.medium, m7g.large, c7g.xlarge), Availability Zone, purchase option (On-Demand, Savings Plans −40%, Spot −70% and switched off during `spotReclaim`). A level offers only the purchase options it teaches; Spot appears only where it can be reclaimed. More than one instance in a block needs an ALB in front.
+- **EC2**: instance types (t3.medium, m7g.large, c7g.xlarge), Availability Zone, purchase option (On-Demand, Savings Plans −40%, Spot −70% and switched off during `spotReclaim`). A level offers only the purchase options, Lambda memory sizes, DynamoDB capacity modes and API Gateway caching it teaches; Spot appears only where it can be reclaimed. Savings Plans on an Auto Scaling group discount only the min. More than one instance in a block needs an ALB in front.
 - **Outages hit any AZ or Region**: `zoneDown`, `regionDown` and `provOut` are simulated in every AZ / Region (both AZs, both Regions, SES in each Region) and the worst case is scored.
 - **Auto Scaling group**: target tracking at 60%, 20 s warm-up, 15 s scale-in cooldown, starts at min, needs an ALB in front. AZ 1a + 1b replaces lost instances when one AZ fails. Billed by average running instances.
 - **Lambda**: concurrency cap (50 / 200 / 1,000 / 5,000), throttling, cold-start latency, unaffected by an AZ outage, billed by work done. **API Gateway** and **DynamoDB on-demand** are billed by use as well.
@@ -49,6 +49,7 @@ node web-app/game/test/check-levels.js       # every answer passes with 3 stars,
 node web-app/game/test/check-duplicates.js   # no two levels share an answer signature or a concept (--list prints them)
 node web-app/game/test/probe.js <id> [trap|start|'<json design>']   # simulate any design on a level (--file draft.js for a draft level)
 node web-app/game/test/play-browser.js       # play every level in Chromium through the UI (--lang, --only, --shots, --design)
+node web-app/game/test/find-cheaper.js       # search for a design cheaper than each reference (--depth2 for two changes in a row)
 ```
 
 Progress is kept in this browser (`truvung-aws.v1`) and, on claude.ai, in the artifact store at `data/users/<id>/game`.
