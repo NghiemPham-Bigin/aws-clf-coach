@@ -13,11 +13,11 @@ Blocks use the official **AWS Architecture Icons** (release 01/30/2026, from the
 
 | Course | Levels | Chapters |
 |---|---|---|
-| CLF-C02 | 25 | EC2 · ELB · Region/AZ → Auto Scaling, EC2 pricing, serverless → S3/CloudFront, RDS, ElastiCache → SQS, Spot, multi-Region, Well-Architected → saving money (S3 website, Budgets, Aurora) → running without interruption (cold cache, Service Quotas, Route 53 failover) → containers, messaging and security (Fargate, SNS fan-out, WAF & Shield) |
-| SAA-C03 | 23 | Resilient (+ warm standby in a second Region) → High-performing (+ provisioned concurrency, Kinesis) → Auto Scaling deep dive (+ Fargate vs EC2 scaling speed) → Cost-optimized → advanced resilience → advanced performance → advanced cost (baseline commitments, Aurora Serverless v2) → Scenario mastery (capstones) |
-| DVA-C02 | 6 | Serverless for developers: ALB or API Gateway, API Gateway caching, Lambda memory and CPU, SQS event source mapping, DynamoDB provisioned capacity, SAM capstone |
-| SOA-C03 | 3 | Day-to-day operations: RDS Proxy for Lambda connections, CloudFront cache policy, FIS game day |
-| SAP-C02 | 5 | Improving existing systems: finding the bottleneck, cutting cost, replatforming onto Fargate and Aurora, multi-site active-active, Professional capstone |
+| CLF-C02 | 24 | EC2 · ELB · Region/AZ → Auto Scaling, EC2 pricing, serverless → S3/CloudFront, RDS, ElastiCache → SQS, Spot, multi-Region, Well-Architected → saving money (S3 website, Aurora) → running without interruption (cold cache, Service Quotas, Route 53 failover) → containers, messaging and security (Fargate, SNS fan-out, WAF & Shield) |
+| SAA-C03 | 21 | Resilient (+ warm standby in a second Region, multi-Region serverless active/active) → High-performing (+ provisioned concurrency, Kinesis, caching for DynamoDB) → Auto Scaling deep dive (+ Fargate vs EC2 scaling speed) → Cost-optimized (+ WAF against denial of wallet) → advanced resilience → advanced cost (baseline commitments, Aurora Serverless v2) → Scenario mastery (capstones) |
+| DVA-C02 | 7 | Serverless for developers: ALB or API Gateway, API Gateway caching, Lambda memory and CPU, SQS event source mapping, DynamoDB provisioned capacity, troubleshooting throttling (429), SAM capstone |
+| SOA-C03 | 4 | Day-to-day operations: RDS Proxy for Lambda connections, CloudFront cache policy, FIS game day, fixing a Route 53 failover configuration |
+| SAP-C02 | 6 | Improving existing systems: finding the bottleneck, cutting cost, replatforming onto Fargate and Aurora, refactoring to event-driven serverless, multi-site active-active, Professional capstone |
 
 Each level (`levels.js`) has a story, the lesson it teaches (`lesson`), an exam tip (`exam`), the related course day (`day`, linked to `../index.html#day-N` or `#saa-day-N`), tiered hints, a reference answer with the reasons, and often a `trap`: the design a learner tends to try first, which must fail or earn fewer stars. Star budgets come from the answer's cost (3★ = the answer, 2★ = up to 25% more).
 

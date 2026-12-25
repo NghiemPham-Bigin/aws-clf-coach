@@ -113,3 +113,77 @@ Báo cáo `evaluation/game/review-2026-12-25.md` tìm ra 4 lỗ hổng chung c�
 Màn đổi đáp án theo luật mới: clf-savings (một c7g.xlarge Savings Plans, $178), clf-instance-type (bẫy là một c7g.xlarge), clf-elasticache, clf-cache-flush, sap-bottleneck, sap-cost-cut (thêm ALB).
 Chạy lại 31 thiết kế lách luật trong báo cáo: mọi thiết kế dựa vào 4 lỗ hổng trên đều thua hoặc không hợp lệ. Còn lại các màn có đáp án chưa rẻ nhất vì lý do riêng của màn (saa-warm-standby, saa-spot-mix, sap-replatform...): xử lý ở bước sửa từng màn.
 
+
+## 2026-12-25: sửa từng màn
+
+Theo báo cáo `evaluation/game/review-2026-12-25.md`, sau khi sửa engine. Không đổi `sim.js` hay `js/`. Mỗi màn sửa xong đều được dò
+thiết kế rẻ hơn (đổi cỡ, bớt/thêm instance, bỏ/thêm khối, đổi min–max, đổi cách mua, đổi đường nối, hai bước liền nhau).
+Giá là giá đáp án ở trường hợp xấu nhất (cũ → mới).
+
+**Màn sửa đáp án để đáp án là thiết kế rẻ nhất và cần đúng kiến thức của màn:**
+
+| Màn | Thay đổi | Giá |
+|---|---|---|
+| clf-asg | thêm luật độ trễ ≤ 80 ms (max thấp hơn thì máy quá nóng); đáp án ASG min 1, max 5 | $277 → $253 |
+| clf-elasticache | một c7g.xlarge + ElastiCache + RDS nhỏ; gợi ý 2 nói đúng cách lazy loading (ứng dụng đọc cache, trượt thì hỏi RDS rồi ghi lại vào cache) | $215 → $190 |
+| clf-cache-flush | một c7g.xlarge thay hai khối EC2 | $275 → $250 |
+| clf-read-replica | chỉ dùng m7g.large; ba m7g.large + ba replica nhỏ | $415 → $355 |
+| clf-spot | bốn worker Spot (lời giải thích cũ nói năm) | $153 → $148 |
+| clf-region | bỏ ElastiCache khỏi bảng khối; day 75 → 27 (DR cơ bản) | $220 → $200 |
+| clf-final | ASG trải AZ 1a + 1b thay hai khối EC2; gợi ý 3 khớp số 495 việc/giây; day 82 → 12 (Well-Architected) | $510 → $470 |
+| clf-route53 | hai c7g.xlarge không cần ALB; thêm geoproximity, IP-based, multivalue vào bài học | $405 → $355 |
+| saa-warm-standby | viết lại: được mất 5%, Region dự phòng là ASG m7g min 1 max 2; bỏ luật chi phí; day 54 → 114 | $446 → $354 |
+| saa-spot-mix | viết lại: 620 việc/giây, chỉ m7g.large, Spot bị thu hồi 20 giây, được mất 3%; hai On-Demand làm nền + một Spot | $289 → $236 |
+| saa-black-friday | thêm luật đọc/ghi 99%, độ trễ đọc ≤ 75 ms, email trong 30 giây; worker chạy Spot (email chờ được trong SQS), ASG max 5 | $672 → $597 |
+| saa-3tier-capstone | luật đọc/ghi 99% và độ trễ đọc ≤ 70 ms; ASG trải AZ + ElastiCache + hai replica nhỏ + RDS nhỏ Multi-AZ | $540 → $410 |
+| soa-game-day | lượt đọc là báo cáo không cache được (bỏ ElastiCache và sự cố xoá cache); ASG trải AZ + hai replica + RDS nhỏ Multi-AZ + SES dự phòng | $575 → $425 |
+| saa-asg-warmup | thêm luật độ trễ ≤ 80 ms; max 8 → 6 (đủ 460 việc/giây lúc đông) | $490 → $454 |
+| saa-ecs-fast | thêm luật độ trễ ≤ 80 ms; max 8 → 5; sửa exam: Fargate cũng có Spot (Fargate Spot) | $192 → $167 |
+| saa-aurora-serverless | thêm luật độ trễ ≤ 80 ms để max 3 không còn qua; đáp án giữ nguyên | $369 |
+| saa-dax | hai c7g.xlarge thay bốn m7g.large; gợi ý nói khối ElastiCache đứng thay cho DAX | $353 → $333 |
+| sap-replatform | bỏ ElastiCache khỏi bảng khối; ECS max 8 → 7; sửa "Aurora gián đoạn 1 giây" (cần reader trong cụm, ngoài đời thường dưới 30 giây) | $329 → $318 |
+| sap-bottleneck | cache trúng 50% → 40% để RDS m7g không còn đủ; hai replica nhỏ; bỏ "không cần ALB" | $410 → $395 |
+| sap-cost-cut | năm worker Spot; bỏ "không cần ALB"; day 45 → 40 | $248 → $244 |
+| sap-capstone | luật đọc và ghi riêng (98,5% mỗi loại), email trong 20 giây, lượt đọc 400 → 330; một replica m7g; worker trộn On-Demand + Spot là bắt buộc | $800 → $725 |
+| dva-capstone | email bằng Lambda đọc SQS thay ba worker EC2 | $432 → $381 |
+| saa-lambda-vs-ec2 | giữ DynamoDB on-demand sau cache thay vì chuyển sang RDS m7g (bài học EC2 + Savings Plans giữ nguyên) | $261 → $236 |
+
+**Màn chỉ sửa chữ (sai kiến thức AWS):** clf-multi-az (AZ là một hoặc nhiều trung tâm dữ liệu riêng biệt; chỉ dùng m7g.large),
+clf-multi-az-rds (Multi-AZ là HA trong một Region, không phải DR; standby của DB cluster đọc được), clf-lambda-quota (200 lượt chạy
+đồng thời; mặc định 1.000 mỗi Region; Trusted Advisor có 6 nhóm kiểm tra), clf-aurora (failover nhanh cần reader ở AZ khác; bỏ
+ElastiCache khỏi bảng khối).
+
+**Bỏ 5 màn trùng** và thay bằng 5 màn dạy kiến thức chưa có:
+
+| Bỏ | Trùng với | Lý do |
+|---|---|---|
+| clf-budget | clf-elasticache | cùng bài "cache để dùng RDS nhỏ" |
+| saa-cache-saves | clf-elasticache | như trên |
+| saa-lambda-sqs | clf-sqs, dva-sqs-lambda | cùng bài "tách email khỏi request bằng SQS" |
+| saa-asg-max | clf-asg | cùng bài "đặt max đủ cho lúc đông" |
+| saa-dr | soa-game-day | là HA trong một Region, không phải DR; pilot light thật cần ASG min 0 mà engine chưa có |
+
+| Màn mới | Khoá, day | Kiến thức | Đáp án (chữ ký) | Bẫy |
+|---|---|---|---|---|
+| saa-serverless-dr | SAA 115 | DR multi-site active/active cho serverless, DynamoDB global tables | Route 53 → 2 × (API Gateway + Lambda) → DynamoDB, $318 | đường dự phòng (failover): mất 1,5% > 1%, thua |
+| saa-waf-api | SAA 97 | AWS WAF trên API Gateway chống "denial of wallet" | WAF → API Gateway → Lambda → DynamoDB, $210 | không WAF, thêm ElastiCache: $383 > $250, thua |
+| dva-troubleshoot | DVA 67 | tìm tầng throttle (429): DynamoDB provisioned, concurrency Lambda, bộ nhớ = CPU | API Gateway → Lambda 2048 MB, concurrency 5.000 → DynamoDB on-demand, $319 | DynamoDB provisioned 1.000: throttle, thua; thiết kế ban đầu thua |
+| soa-r53-failover | SOA 62 | sửa bản ghi Route 53 failover và ASG Region dự phòng | Route 53 (đường dự phòng) → ALB + 2 c7g.xlarge / ALB + ASG m7g 2–3 → DynamoDB, $630 | ASG dự phòng min 1: mất gần 7%, thua; thiết kế ban đầu thua |
+| sap-refactor | SAP 57 | refactor (7 R) sang serverless hướng sự kiện, SNS fan-out | API Gateway → Lambda → DynamoDB, Lambda → SNS → 2 SQS → 2 Lambda → SES, $340 | một hàng đợi: mất một nửa email, thua; hệ thống cũ $635 thua |
+
+saa-dax chuyển sang chương "Hiệu năng cao"; bỏ chương "Hiệu năng nâng cao" (chỉ còn một màn). Đổi chủ đề các chương
+"Tiết kiệm trên đám mây", "Bền bỉ nâng cao", "Tối ưu chi phí", "Serverless cho lập trình viên", "Vận hành hằng ngày".
+Bảng `STUDY` thêm `regionDown` cho SOA, `apigw` và `lambda` cho SAP. Sửa một chỗ định dạng `},    {` trong `levels.js`.
+
+**Kết quả: 62 màn** (CLF 24, SAA 21, DVA 7, SOA 4, SAP 6), 62 chữ ký khác nhau. `check-levels.js` (vi và en), `check-duplicates.js`
+và `play-browser.js` đều qua.
+
+**Còn lại, cần sửa engine:**
+- DynamoDB provisioned dùng được ở mọi màn: rẻ hơn đáp án ở khoảng 15 màn có DynamoDB (vd. saa-waf-api $170, saa-serverless-dr $239,
+  soa-r53-failover $499). Đề xuất `allowOf()` chỉ mở `mode=prov` ở màn dạy nó (dva-ddb-provisioned) hoặc khi đáp án, bẫy, thiết kế ban đầu dùng.
+- Bộ nhớ Lambda 2048 MB dùng được ở mọi màn: saa-provisioned-conc qua với 2048 MB không cần provisioned concurrency ($356 so với $376).
+  Đề xuất `allowOf()` cũng giới hạn `mem`.
+- ASG chọn Savings Plans được giảm giá cho mọi instance, kể cả phần tăng thêm: saa-baseline-ri toàn ASG Savings Plans rẻ hơn đáp án;
+  sap-capstone có thiết kế ASG Savings Plans $667. Đề xuất chỉ giảm giá cho phần `min`.
+- Khối Aurora nói có reader nhưng không tính tiền reader. Đề xuất tính thêm reader.
+- Mô tả khối ElastiCache trong `sim.js` ("lượt trượt và lượt ghi đi xuống CSDL") nên nói: ứng dụng hỏi CSDL khi trượt và khi ghi.
