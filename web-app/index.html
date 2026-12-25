@@ -43,8 +43,18 @@
 <div id="app"><p class="boot">Đang tải… / Loading…</p></div>
 
 <script src="vendor/vue-3.5.46.global.prod.js"></script>
-<script>window.TV = window.TV || {addLevels: l => { window.GAME_LEVELS = l; }, addText: (lang, t) => { window.GAME_EN = t.T; }};</script>
+<script>window.TV = window.TV || {addLevels: l => { window.GAME_LEVELS = l; }, addText: (lang, t) => { window.GAME_EN = Object.assign(window.GAME_EN || {}, t.T); }};</script>
+<script src="game/levels/clf.js"></script>
+<script src="game/levels/saa.js"></script>
+<script src="game/levels/dva.js"></script>
+<script src="game/levels/soa.js"></script>
+<script src="game/levels/sap.js"></script>
 <script src="game/levels.js"></script>
+<script src="game/levels/clf-en.js"></script>
+<script src="game/levels/saa-en.js"></script>
+<script src="game/levels/dva-en.js"></script>
+<script src="game/levels/soa-en.js"></script>
+<script src="game/levels/sap-en.js"></script>
 <script src="game/levels-en.js"></script>
 <script src="coach.js"></script>
 <script src="app.js"></script>

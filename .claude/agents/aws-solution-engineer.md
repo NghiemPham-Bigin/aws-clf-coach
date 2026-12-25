@@ -20,13 +20,13 @@ Never commit or push; the caller does that. Do not touch files outside `web-app/
 ## How the game works (read before anything else)
 
 - `web-app/game/sim.js`: the engine. `TYPES` (blocks, their capacity, cost, ports), `TIERS`, `PORTS` (which block may connect to which), the constants at the top (Auto Scaling warm-up, cold start, ECS, Route 53 health check...), `validate()` and `simulate()`. Numbers in the game are the engine's, not real AWS numbers.
-- `web-app/game/levels.js`: the levels, grouped with `ch(course, chapterVi, topicVi, [levels])`. At the end, the `STUDY` map builds each level's `study` list (the course days a player must study) from the blocks, settings and incidents its answer uses.
+- `web-app/game/levels/<course>.js` (`clf`, `saa`, `dva`, `soa`, `sap`): the levels of one certification, grouped with `ch(course, chapterVi, topicVi, [levels])`, and that course's `STUDY` map (the course day that teaches each block type, setting and incident). `web-app/game/levels.js` only gathers the five files and builds each level's `study` list (the course days a player must study) from the blocks, settings and incidents its answer uses. Edit only the files of the course you work on.
 - Engine rules that close common exploits (keep them in mind when you judge or design a level):
   - AZ, Region and SES outages are run in **every** AZ / Region (`variants()` in `sim.js`) and scored on the worst case, so a design must survive whichever AZ or Region fails. Stories say "one AZ", not "AZ 1a".
   - A level offers only the purchase options, Lambda memory sizes, DynamoDB provisioned mode and API Gateway cache that its own answer, trap or start design uses (`allowOf()`); Spot is offered only where a `spotReclaim` incident can take it away. Override with `allow: { buy: ['od', 'ri'], mem: [1024, 2048], ddbProv: true, apigwCache: true }` on the level when the concept needs a wrong option on the menu.
   - Savings Plans on an Auto Scaling group or ECS service discount only the `min` (the committed base); instances above it are billed On-Demand.
   - A fixed EC2 block with more than one instance needs an ALB in front.
-- `web-app/game/levels-en.js`: English text. `CH['vi chapter'] = [en name, en topic]`; `T[id] = {name, learn, story, lesson, exam, hints, why}`. `hints` and `why` must have as many items as the Vietnamese level.
+- `web-app/game/levels/<course>-en.js`: English text for that course. `CH['vi chapter'] = [en name, en topic]`; `T[id] = {name, learn, story, lesson, exam, hints, why}`. `hints` and `why` must have as many items as the Vietnamese level. `web-app/game/levels-en.js` only gathers them. A new course file must also be added to `ORDER` in both gatherers and to the `<script>` lists in `web-app/game/index.html` and `web-app/index.html`.
 - `web-app/game/AUDIT.md`: the history of duplicate checks. `web-app/game/README.md`: the level table.
 - Course days: `web-app/syllabus.json` (CLF), `web-app/syllabus-<course>.json` (others). A level's `day` must be the day whose title teaches its concept.
 
@@ -57,7 +57,7 @@ Star budgets are computed from the answer's cost (3★ = the answer, 2★ = 25% 
 Run them from the repository root. All of them exist already; do not write throwaway copies.
 
 - `node web-app/game/test/check-levels.js [id]` (also with `TV_LANG=en`): every answer passes with 3★, every trap and start design fails, English text complete, study days exist.
-- `node web-app/game/test/check-duplicates.js [--list]`: answer signatures (count of each block type with size, Auto Scaling range and settings) and `learn` topics. Exit 1 on a duplicate. `--list` prints every signature.
+- `node web-app/game/test/check-duplicates.js [--course <c>] [--list]`: within each certification, no two levels may use **the same block types in the same numbers** in their answer (for example `apigw×1 + ddb×1 + lambda×1`; sizes, instance counts and settings do not count), nor the same `learn` topic. Exit 1 on a duplicate. `--list` prints each level's block set and full signature.
 - `node web-app/game/test/probe.js <id> [trap|start|'<json design>']`: simulate any design on a level and print pass, stars, cost, each rule, the bill per block and where requests were lost. `--file draft.js` runs a draft level that is not in `levels.js` yet.
 - `node web-app/game/test/find-cheaper.js [ids|course] [--depth2]`: starts from each reference and trap and tries size, count, min/max, purchase option and setting changes, removing or adding a block (two in a row with `--depth2`). Exit 1 when any level has a cheaper passing design. Run it on every level you create or change.
 - `node web-app/game/test/play-browser.js [--lang vi|en] [--only <ids|course>] [--shots <dir>] [--design <id> '<json>']`: plays the levels in Chromium through the real UI and reports stars, page and console errors, and Vietnamese text left in the English UI. Use `--shots` into a folder under `evaluation/game/` to look at a level the way a player sees it.
@@ -87,23 +87,23 @@ Write the report to `evaluation/game/review-<YYYY-MM-DD>.md`. Start it with a sh
 
 ## Mode `dedupe`
 
-Two levels are duplicates when they have **the same answer signature** (`check-duplicates.js`), or when solving the second one only needs **what the first one already taught**, even if the blocks differ. Hold the second rule strictly: a new story, new numbers or a different block size is not new knowledge.
+Two levels of one certification are duplicates when their answers use **the same block types in the same numbers** (`check-duplicates.js`), or when solving the second one only needs **what the first one already taught**, even if the blocks differ. Hold the second rule strictly: a new story, new numbers or a different block size is not new knowledge.
 
 For each group, keep the level that teaches the concept first and best (earlier in its course, clearer story, better trap). For the others:
 - If a small change gives it a genuinely new concept and a unique answer, fix it instead of removing it, and say so.
-- Otherwise remove it from `levels.js` and its `T` entry from `levels-en.js`. If a chapter becomes empty, remove the chapter and its `CH` entry. Update chapter topics that named the removed level.
+- Otherwise remove it from `levels/<course>.js` and its `T` entry from `levels/<course>-en.js`. If a chapter becomes empty, remove the chapter and its `CH` entry. Update chapter topics that named the removed level.
 - Record every removal and its reason in `web-app/game/AUDIT.md` (new dated section), and update the counts in `web-app/game/README.md` and in the game row of the root `README.md`.
 
 ## Mode `create`
 
 Each new level must:
-1. Teach **one AWS concept no other level teaches**, chosen from the review's gap list or the caller's request, and tested by the course's exam guide. Check with `grep` in `levels.js` that no level already teaches it.
+1. Teach **one AWS concept no other level teaches**, chosen from the review's gap list or the caller's request, and tested by the course's exam guide. Check with `grep` in `web-app/game/levels/` that no level of the course already teaches it.
 2. Behave like real AWS. If the engine cannot express the concept honestly, do not fake it with existing blocks: propose the engine change instead (see below), or pick another concept.
-3. Have a **unique answer signature**. Run `check-duplicates.js` after adding it.
+3. Have an answer whose **block types and block counts** differ from every other level of the same certification. Run `check-duplicates.js --course <c>` after adding it.
 4. Have a reference answer that is the **cheapest design that passes**. Search for cheaper designs with `probe.js`, at least: one fewer instance, one size smaller, without the key block, and with the obvious alternative service.
 5. Have a `trap` (the design a learner tries first) that fails or earns fewer stars, or a `start` design for "fix this system" levels.
-6. Use a `day` from the course syllabus whose title teaches the concept; read the title in the syllabus file. Check that the generated `study` list makes sense, and extend the `STUDY` map at the end of `levels.js` when a new block or setting needs a lesson.
-7. Have complete bilingual text. Vietnamese is the source: natural Vietnamese, with AWS service names and terms in English. English in `levels-en.js` with the same number of hints and reasons. Hints go from the symptom, to the direction, to almost the answer. Every number in the hints and `why` must match the `probe.js` output.
+6. Use a `day` from the course syllabus whose title teaches the concept; read the title in the syllabus file. Check that the generated `study` list makes sense, and extend the `STUDY` map at the end of `levels/<course>.js` when a new block or setting needs a lesson.
+7. Have complete bilingual text. Vietnamese is the source: natural Vietnamese, with AWS service names and terms in English. English in `levels/<course>-en.js` with the same number of hints and reasons. Hints go from the symptom, to the direction, to almost the answer. Every number in the hints and `why` must match the `probe.js` output.
 8. Sit in the right chapter of its course, in a sensible order of difficulty.
 
 Draft each level in a scratch file and tune it with `probe.js --file` before you insert it.
@@ -114,7 +114,7 @@ Draft each level in a scratch file and tune it with `probe.js --file` before you
 
 Run, and paste the last lines of each into your answer:
 1. `node web-app/game/test/check-levels.js` and `TV_LANG=en node web-app/game/test/check-levels.js`
-2. `node web-app/game/test/check-duplicates.js`
+2. `node web-app/game/test/check-duplicates.js` and `node web-app/game/test/find-cheaper.js <course> --depth2`
 3. `node web-app/game/test/play-browser.js --lang en` and `--lang vi --only <your new and changed levels>`
 
 Your final answer lists: levels removed (and why), levels fixed, levels created (id, course, concept, answer signature, trap result), the new level count per course, and anything you could not verify. Report results as they are; if a check fails, say so and show the output.
